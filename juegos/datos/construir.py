@@ -7,6 +7,9 @@ Salida (en esta misma carpeta):
   preguntas-canarias.json  Test de Canarias (motor: assets/juegos/test.js)
   sitios-canarias.json     «¿Dónde está?» (motor: assets/juegos/donde.js)
   islas.geojson            Contorno de las islas para el mapa
+  municipios-canarias.json «¿Más o menos?» (motor: assets/juegos/masmenos.js)
+
+Para generar solo una parte: python3 construir.py municipios   (o preguntas, sitios, islas)
 
 Fuentes:
   INE      Cifras oficiales del Padrón municipal (API Tempus, tablas 2889 y 2892)
@@ -359,6 +362,37 @@ def islas_geojson():
             "features": feats}
 
 
+def slug(texto):
+    import unicodedata
+    t = unicodedata.normalize("NFD", texto.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return "-".join("".join(c if c.isalnum() else " " for c in t).split())
+
+
+def municipios(pob, sup):
+    muni, _, anyo_p = pob
+    smuni, _, anyo_s = sup
+    smuni = {k.lower(): v for k, v in smuni.items()}      # el ISTAC escribe «de La Palma», el INE «de la Palma»
+    lista = []
+    for isla in ORDEN_ISLAS:
+        for m in ISLAS[isla]:
+            lista.append({"id": slug(m), "nombre": m, "isla": isla, "habitantes": muni[m],
+                          "superficie": smuni[m.lower()]})
+    assert len(lista) == 88 and len({x["id"] for x in lista}) == 88
+    return {
+        "titulo": "¿Más o menos?",
+        "url": "https://hbtdata.es/juegos/mas-o-menos/",
+        "medida": "habitantes",
+        "fuente": {"nombre": "INE · Cifras oficiales del Padrón municipal",
+                   "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+                   "fecha": f"1 de enero de {anyo_p}"},
+        "fuente_superficie": {"nombre": "ISTAC · Superficie", "url": f"{ISTAC}/indicators/v1.0/indicators/SUPERFICIE",
+                              "fecha": str(anyo_s)},
+        "actualizado": HOY.isoformat(),
+        "municipios": lista,
+    }
+
+
 def guarda(nombre, obj):
     with open(os.path.join(AQUI, nombre), "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":") if nombre.endswith("geojson") else None,
@@ -367,26 +401,13 @@ def guarda(nombre, obj):
     print("ok", nombre)
 
 
-if __name__ == "__main__":
-    pob, sup = poblacion(), superficie()
-    guarda("preguntas-canarias.json", {
-        "titulo": "Test de Canarias",
-        "url": "https://hbtdata.es/juegos/test/",
-        "partida": 10,
-        "actualizado": HOY.isoformat(),
-        "niveles": [
+NIVELES = [
             {"desde": 0, "titulo": "Recién llegado", "texto": "Hay mucha isla por descubrir. Repite y verás."},
             {"desde": 4, "titulo": "De guagua y paseo", "texto": "Te mueves bien, pero alguna isla se te escapa."},
             {"desde": 7, "titulo": "Canario de manual", "texto": "Te sabes las islas de punta a punta."},
             {"desde": 10, "titulo": "Enciclopedia isleña", "texto": "Ni un fallo. Esto ya es de ISTAC."},
-        ],
-        "preguntas": preguntas(pob, sup),
-    })
-    guarda("sitios-canarias.json", {
-        "titulo": "¿Dónde está?",
-        "url": "https://hbtdata.es/juegos/donde-esta/",
-        "categorias": CATEGORIAS,
-        "filtros_isla": [
+        ]
+FILTROS_ISLA = [
             {"id": "lanzarote", "nombre": "Lanzarote y La Graciosa", "islas": ["Lanzarote", "La Graciosa"]},
             {"id": "fuerteventura", "nombre": "Fuerteventura", "islas": ["Fuerteventura"]},
             {"id": "gran-canaria", "nombre": "Gran Canaria", "islas": ["Gran Canaria"]},
@@ -394,8 +415,32 @@ if __name__ == "__main__":
             {"id": "la-gomera", "nombre": "La Gomera", "islas": ["La Gomera"]},
             {"id": "la-palma", "nombre": "La Palma", "islas": ["La Palma"]},
             {"id": "el-hierro", "nombre": "El Hierro", "islas": ["El Hierro"]},
-        ],
-        "actualizado": HOY.isoformat(),
-        "sitios": sitios(),
-    })
-    guarda("islas.geojson", islas_geojson())
+        ]
+
+
+if __name__ == "__main__":
+    import sys
+    partes = set(sys.argv[1:]) or {"preguntas", "sitios", "islas", "municipios"}
+    pob, sup = poblacion(), superficie()
+    if "municipios" in partes:
+        guarda("municipios-canarias.json", municipios(pob, sup))
+    if "preguntas" in partes:
+        guarda("preguntas-canarias.json", {
+            "titulo": "Test de Canarias",
+            "url": "https://hbtdata.es/juegos/test/",
+            "partida": 10,
+            "actualizado": HOY.isoformat(),
+            "niveles": NIVELES,
+            "preguntas": preguntas(pob, sup),
+        })
+    if "sitios" in partes:
+        guarda("sitios-canarias.json", {
+            "titulo": "¿Dónde está?",
+            "url": "https://hbtdata.es/juegos/donde-esta/",
+            "categorias": CATEGORIAS,
+            "filtros_isla": FILTROS_ISLA,
+            "actualizado": HOY.isoformat(),
+            "sitios": sitios(),
+        })
+    if "islas" in partes:
+        guarda("islas.geojson", islas_geojson())

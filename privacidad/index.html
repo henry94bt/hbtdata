@@ -60,6 +60,7 @@
     <li>Ninguna cookie ni nada guardado en tu navegador para medir visitas.</li>
     <li>Las visitas se cuentan de forma anónima, en totales por día.</li>
     <li>El formulario de contacto no envía nada a ningún servidor.</li>
+    <li>El ranking de los juegos es opcional y solo guarda un alias que eliges tú y tus puntuaciones.</li>
   </ul>
 
   <h2>Quién está detrás</h2>
@@ -78,21 +79,30 @@
   <h2>El formulario de contacto</h2>
   <p>No envía nada a ningún servidor: con lo que rellenas, abre tu programa de correo con el mensaje ya escrito, y eres tú quien decide si lo manda. Si lo envías, el correo llega a la bandeja de hbtdataanalyst@gmail.com y solo se usa para responderte. Si quieres que se borre, basta con pedirlo.</p>
 
+  <h2>El ranking de los juegos</h2>
+  <p>Los <a href="../juegos/">juegos</a> se pueden jugar sin dar ningún dato. Solo si quieres salir en el ranking del reto del día eliges un alias (no hace falta que sea tu nombre: mejor que no lo sea) y se guarda esto:</p>
+  <ul>
+    <li><strong>Tu alias</strong> y un <strong>código de recuperación</strong>. El código se guarda cifrado, así que ni siquiera hbtdata puede leerlo; en tu navegador queda una copia (en el almacenamiento local, no en una cookie) para que no tengas que escribirlo cada vez.</li>
+    <li><strong>Tus partidas del reto</strong>: el juego, el día, la puntuación y el tiempo que tardaste. Es lo que se ve en el ranking, junto al alias.</li>
+    <li><strong>Un rastro cifrado de la conexión</strong> para frenar trampas y abusos (por ejemplo, crear cientos de alias). Se calcula con tu IP y una clave que cambia cada día, no permite saber cuál era la IP y se borra a los dos días.</li>
+  </ul>
+  <p>No se guarda tu correo, ni tu IP tal cual, ni nada que te identifique fuera del alias. Los datos están en Cloudflare (D1). Si quieres borrar tu alias y tus partidas, escribe a <a href="mailto:hbtdataanalyst@gmail.com">hbtdataanalyst@gmail.com</a> con tu alias. Los alias con insultos o de contenido político se ocultan.</p>
+
   <h2>Lo demás que carga la página</h2>
   <ul>
     <li><strong>Tipografías:</strong> Poppins y JetBrains Mono se sirven desde la propia web, sin conectarse a Google.</li>
-    <li><strong>Alojamiento:</strong> la web está en Hostinger, que, como cualquier servidor, registra datos técnicos de las conexiones (como la IP) por seguridad.</li>
+    <li><strong>Alojamiento:</strong> la web está en Cloudflare Pages, que, como cualquier servidor, registra datos técnicos de las conexiones (como la IP) por seguridad.</li>
     <li><strong>Mapas de los juegos:</strong> se dibujan con datos propios, sin servicios de mapas externos.</li>
   </ul>
 
   <h2>Tus derechos</h2>
   <p>Puedes pedir en cualquier momento qué datos tuyos hay, que se corrijan o que se borren, escribiendo a <a href="mailto:hbtdataanalyst@gmail.com">hbtdataanalyst@gmail.com</a>. Si crees que algo no se hace bien, puedes reclamar ante la <a href="https://www.aepd.es/" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
 
-  <p class="mono fecha">Última actualización: 26 de noviembre de 2026</p>
+  <p class="mono fecha">Última actualización: 1 de diciembre de 2026</p>
 
   <section class="en" lang="en">
     <h2>In English</h2>
-    <p>This site uses no cookies and no sign-up. Visits are counted anonymously with GoatCounter, which stores no IP address and nothing in your browser, only daily totals (pages, referrer or campaign, browser and screen type, approximate country) plus a few actions such as which option is picked in the contact form, never what is written. The contact form does not send anything to a server: it opens your own email app. Fonts are served from this site, not from Google, and the site is hosted by Hostinger. Questions or deletion requests: <a href="mailto:hbtdataanalyst@gmail.com">hbtdataanalyst@gmail.com</a>.</p>
+    <p>This site uses no cookies and no sign-up. Visits are counted anonymously with GoatCounter, which stores no IP address and nothing in your browser, only daily totals (pages, referrer or campaign, browser and screen type, approximate country) plus a few actions such as which option is picked in the contact form, never what is written. The contact form does not send anything to a server: it opens your own email app. Fonts are served from this site, not from Google, and the site is hosted on Cloudflare Pages. The games' daily ranking is optional: if you join it, only a nickname you choose, an encrypted recovery code and your daily scores are stored (on Cloudflare D1), plus a daily-rotating, irreversible hash of your connection to prevent abuse, deleted after two days. Email us your nickname to have it deleted. Questions or deletion requests: <a href="mailto:hbtdataanalyst@gmail.com">hbtdataanalyst@gmail.com</a>.</p>
   </section>
 </main>
 

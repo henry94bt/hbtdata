@@ -26,7 +26,8 @@
     zona: $('[data-zona]'), respuesta: $('.respuesta'), titRes: $('.respuesta h3'), dato: $('.respuesta p'), fuente: $('.respuesta .fuente'),
     comprobar: $('[data-accion=comprobar]'), siguiente: $('[data-accion=siguiente]'), empezar: $('[data-accion=empezar]'),
     otra: $('[data-accion=otra]'), marcador: $('[data-marcador]'), nivel: $('[data-nivel]'), textoNivel: $('[data-texto-nivel]'),
-    repaso: $('[data-repaso]'), compartir: $('.compartir')
+    repaso: $('[data-repaso]'), compartir: $('.compartir'), reto: $('[data-accion=reto]'), etiqueta: $('[data-modo]'),
+    bloqueRanking: $('[data-bloque-ranking]'), mensajeRanking: $('[data-mensaje-ranking]'), ranking: $('[data-ranking]'), guardar: $('[data-accion=guardar]')
   };
   var ETIQUETA = { opciones: '//curiosidad', isla: '//¿qué isla?', masmenos: '//¿más o menos?', ordena: '//ordena' };
   var BIEN = ['¡Eso es!', 'Bien visto.', 'Correcto.', 'Exacto.'];
@@ -34,10 +35,14 @@
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var datos = null, islas = null, partida = [], k = 0, aciertos = [], estado = null;
+  var modo = 'libre', retoHoy = null, respuestas = {};      // modo «reto»: las mismas preguntas para todos, cuenta para el ranking
+  var R = window.Ranking;
 
   // ---------- carga ----------
   fetch(raiz.dataset.preguntas).then(function (r) { return r.json(); }).then(function (d) {
     datos = d; el.empezar.disabled = false;
+    if (R && el.reto) R.preparaBoton(el.reto, 'test', function (r) { empieza('reto', r); }, verRanking);
+    else if (el.reto) el.reto.hidden = true;
   }).catch(function () {
     el.empezar.textContent = 'No se pudieron cargar las preguntas';
   });
@@ -60,8 +65,14 @@
     window.scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' });
   }
 
-  function empieza() {
-    partida = eligePartida(); k = 0; aciertos = [];
+  function empieza(m, r) {
+    modo = m === 'reto' ? 'reto' : 'libre'; retoHoy = modo === 'reto' ? r : null; respuestas = {};
+    if (modo === 'reto') {
+      var porId = {}; datos.preguntas.forEach(function (q) { porId[q.id] = q; });
+      partida = r.ids.map(function (id) { return porId[id]; }).filter(Boolean);
+    } else partida = eligePartida();
+    k = 0; aciertos = [];
+    if (el.etiqueta) el.etiqueta.textContent = modo === 'reto' ? 'Reto del ' + R.fechaCorta(r.fecha) : 'Partida libre';
     el.progreso.innerHTML = partida.map(function () { return '<i></i>'; }).join('');
     muestra('pregunta');
     pregunta();
@@ -199,6 +210,7 @@
     estado.respondida = true;
     var q = estado.q;
     aciertos[k] = ok;
+    respuestas[q.id] = q.tipo === 'ordena' ? estado.orden.slice() : (elegido ? elegido.dataset.valor : null);
     [].forEach.call(el.zona.querySelectorAll('.opcion'), function (b) {
       b.disabled = true;
       if (correcta != null && b.dataset.valor === correcta) { b.classList.add('correcta'); b.querySelector('.marca').textContent = 'Correcta'; }
@@ -273,6 +285,7 @@
 
   // ---------- resultado ----------
   function final() {
+    el.compartir.hidden = false;
     var n = aciertos.filter(Boolean).length, total = partida.length;
     var niveles = (datos.niveles || []).slice().sort(function (a, b) { return a.desde - b.desde; });
     var nivel = niveles.filter(function (v) { return n >= v.desde; }).pop() || { titulo: '', texto: '' };
@@ -291,13 +304,42 @@
     muestra('final');
     if (window.hbtMedir) window.hbtMedir('juego_fin', { juego: 'test', resultado: n + '/' + total });
     var casillas = aciertos.map(Boolean);
-    var texto = datos.titulo + ': ' + n + '/' + total + ' · ' + nivel.titulo + '\n' + casillas.map(function (c) { return c ? '🟧' : '⬛'; }).join('') + '\n¿Y tú cuánto sabes?';
+    var titulo = modo === 'reto' ? datos.titulo + ' · reto del ' + R.fechaCorta(retoHoy.fecha) : datos.titulo;
+    var texto = titulo + ': ' + n + '/' + total + ' · ' + nivel.titulo + '\n' + casillas.map(function (c) { return c ? '🟧' : '⬛'; }).join('') + '\n¿Y tú cuánto sabes?';
     J.fuentesListas().then(function () {
-      var cv = J.tarjeta({ juego: datos.titulo, marcador: String(n), de: '/' + total, nivel: nivel.titulo, casillas: casillas, url: datos.url, dibujo: islas ? dibujaIslas : null });
+      var cv = J.tarjeta({ juego: modo === 'reto' ? datos.titulo + ' · ' + R.fechaCorta(retoHoy.fecha) : datos.titulo, marcador: String(n), de: '/' + total, nivel: nivel.titulo, casillas: casillas, url: datos.url, dibujo: islas ? dibujaIslas : null });
       J.compartir({ lienzo: cv, texto: texto, url: datos.url, archivo: 'test-de-canarias-' + n + '-de-' + total + '.png', nodo: el.compartir });
     });
     el.marcador.focus({ preventScroll: true });
+    if (modo === 'reto') envia(); else el.bloqueRanking.hidden = true;
   }
+
+  // ---------- ranking ----------
+  function envia() {
+    el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.ranking.innerHTML = '';
+    el.mensajeRanking.textContent = 'Guardando tu resultado…';
+    R.enviar('test', retoHoy.token, respuestas).then(function (r) {
+      el.mensajeRanking.textContent = 'Quedas ' + r.dia.yo.puesto + 'º de ' + r.dia.total + ' hoy y ' + r.semana.yo.puesto + 'º esta semana.';
+      R.pinta(el.ranking, { juego: 'test', inicial: { dia: r.dia, semana: r.semana } });
+      R.preparaBoton(el.reto, 'test', function (x) { empieza('reto', x); }, verRanking);
+    }).catch(function (e) {
+      if (e.message === 'cancelado') {
+        el.mensajeRanking.textContent = 'Sin alias no sales en el ranking. Puedes guardarlo ahora (el reto vale durante dos horas).';
+        el.guardar.hidden = false;
+      } else el.mensajeRanking.textContent = e.message;
+    });
+  }
+  function verRanking(r) {
+    muestra('final');
+    el.marcador.innerHTML = '<b></b><span></span>';
+    el.marcador.firstChild.textContent = r.jugado.puntos; el.marcador.lastChild.textContent = '/10';
+    el.nivel.textContent = 'Reto del ' + R.fechaCorta(r.fecha) + ' hecho';
+    el.textoNivel.textContent = 'Mañana hay otro. Mientras, puedes jugar partidas libres.';
+    el.repaso.innerHTML = ''; el.compartir.hidden = true;
+    el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.mensajeRanking.textContent = '';
+    R.pinta(el.ranking, { juego: 'test' });
+  }
+  if (el.guardar) el.guardar.addEventListener('click', envia);
 
   // Silueta de las islas en la tarjeta.
   function dibujaIslas(ctx, caja) {
@@ -312,7 +354,7 @@
     });
   }
 
-  el.empezar.addEventListener('click', empieza);
-  el.otra.addEventListener('click', empieza);
+  el.empezar.addEventListener('click', function () { empieza('libre'); });
+  el.otra.addEventListener('click', function () { el.compartir.hidden = false; empieza('libre'); });
   J.cabecera();
 })();

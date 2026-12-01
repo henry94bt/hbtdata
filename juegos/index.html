@@ -35,7 +35,8 @@
       "isPartOf": { "@id": "https://hbtdata.es/#website" },
       "hasPart": [
         { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/test/#juego", "name": "Test de Canarias", "url": "https://hbtdata.es/juegos/test/" },
-        { "@type": "Game", "@id": "https://hbtdata.es/juegos/donde-esta/#juego", "name": "¿Dónde está?", "url": "https://hbtdata.es/juegos/donde-esta/" }
+        { "@type": "Game", "@id": "https://hbtdata.es/juegos/donde-esta/#juego", "name": "¿Dónde está?", "url": "https://hbtdata.es/juegos/donde-esta/" },
+        { "@type": "Game", "@id": "https://hbtdata.es/juegos/mas-o-menos/#juego", "name": "¿Más o menos?", "url": "https://hbtdata.es/juegos/mas-o-menos/" }
       ]
     },
     { "@type": "Person", "@id": "https://hbtdata.es/#person", "name": "Henry Barrios Thornhill", "url": "https://hbtdata.es/" }
@@ -65,7 +66,8 @@
   /* ---------- tarjetas de juego ---------- */
   .cabeza{margin-bottom:46px}
   .cabeza .titular{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:14px 0 16px}
-  .juegos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .juegos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  @media(max-width:1100px){.juegos{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .juego{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:22px;overflow:hidden;text-decoration:none;background:var(--panel);transition:border-color .2s,transform .2s}
   .juego:hover{border-color:rgba(240,168,64,.7);transform:translateY(-3px)}
   .juego .vista{aspect-ratio:16/10;position:relative;border-bottom:1px solid var(--linea);background:radial-gradient(ellipse at 50% 110%,rgba(10,52,64,.95),var(--fondo) 75%);display:grid;place-items:center;padding:26px}
@@ -81,6 +83,14 @@
   .muestra .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .muestra .ops span{border:1px solid rgba(247,243,236,.26);border-radius:12px;padding:10px 12px;font-size:.92rem;text-align:center}
   .muestra .ops span.si{border-color:var(--ocre);background:rgba(240,168,64,.14)}
+  .muestra .ops small{color:var(--tenue);font-size:.78rem}
+  .rankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .rankings h3{font-weight:300;text-transform:uppercase;font-size:1.25rem;margin-bottom:12px}
+  .rankings h3 a{text-decoration:none}
+  .rankings h3 a:hover{color:var(--ocre)}
+  .rankings .tabla li{grid-template-columns:2.2ch minmax(0,1fr) auto}
+  .rankings .tiempo{display:none}
+  @media(max-width:1000px){.rankings{grid-template-columns:1fr}}
   .muestra .dato{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--suave)}
   .vista svg{width:100%;height:100%;max-height:240px}
 
@@ -119,7 +129,8 @@
     <nav class="mono" aria-label="Juegos">
       <a href="test/">Test de Canarias</a>
       <a href="donde-esta/">¿Dónde está?</a>
-      <a href="#como-estan-hechos">Cómo están hechos</a>
+      <a href="mas-o-menos/">¿Más o menos?</a>
+      <a href="#ranking">Ranking</a>
     </nav>
     <a class="pildora" href="../">Portfolio</a>
   </div>
@@ -150,7 +161,8 @@
     <div class="envuelve">
       <div class="cabeza">
         <p class="mono"><b>//02</b> &nbsp;Elige</p>
-        <h2 class="titular">Dos juegos para empezar.</h2>
+        <h2 class="titular">Elige juego.</h2>
+        <p class="entrada">Cada juego tiene un reto del día, igual para todo el mundo, con ranking diario y semanal. Si solo quieres jugar, la partida libre no tiene límite.</p>
       </div>
       <div class="juegos">
         <a class="juego" href="test/">
@@ -190,10 +202,41 @@
             <div class="pie"><span class="mono">5 o 10 sitios · 7 islas</span><span class="pildora llena">Jugar</span></div>
           </div>
         </a>
+        <a class="juego" href="mas-o-menos/">
+          <div class="vista" aria-hidden="true">
+            <div class="muestra">
+              <span class="mono"><b>//</b>racha · 4</span>
+              <div class="ops"><span>Telde<br><small>104.168 hab.</small></span><span class="si">Arona<br><small>¿más o menos?</small></span></div>
+              <div class="ops"><span>▲ Más</span><span>▼ Menos</span></div>
+              <p class="dato">88 municipios · Padrón del INE, 1/1/2025</p>
+            </div>
+          </div>
+          <div class="texto">
+            <span class="mono"><b>//03</b> &nbsp;Racha</span>
+            <h3>¿Más o menos?</h3>
+            <p>Dos municipios: ¿el segundo tiene más o menos habitantes que el primero? Si aciertas, sigue otro. Hasta que falles.</p>
+            <div class="pie"><span class="mono">Sin fin · 88 municipios</span><span class="pildora llena">Jugar</span></div>
+          </div>
+        </a>
         <div class="proximamente">
-          <div><span class="mono"><b>//03</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
+          <div><span class="mono"><b>//04</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
           <a class="pildora" href="../#contacto">Proponer una idea</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking" class="ranking-portada" hidden>
+    <div class="envuelve">
+      <div class="cabeza">
+        <p class="mono"><b>//03</b> &nbsp;Ranking</p>
+        <h2 class="titular">Quién va primero.</h2>
+        <p class="entrada">Solo cuenta el reto del día. Para salir aquí basta un alias, sin cuentas ni correo.</p>
+      </div>
+      <div class="rankings">
+        <div><h3><a href="test/">Test de Canarias</a></h3><div data-ranking-juego="test"></div></div>
+        <div><h3><a href="donde-esta/">¿Dónde está?</a></h3><div data-ranking-juego="donde-esta"></div></div>
+        <div><h3><a href="mas-o-menos/">¿Más o menos?</a></h3><div data-ranking-juego="mas-o-menos"></div></div>
       </div>
     </div>
   </section>
@@ -201,14 +244,14 @@
   <section id="como-estan-hechos">
     <div class="envuelve">
       <div class="cabeza">
-        <p class="mono"><b>//03</b> &nbsp;Cómo están hechos</p>
+        <p class="mono"><b>//04</b> &nbsp;Cómo están hechos</p>
         <h2 class="titular">Jugar, sí. Inventar, no.</h2>
         <p class="entrada">Son juegos, pero con las mismas reglas que el resto de hbtdata: datos con fuente, fecha visible y nada que no se pueda comprobar.</p>
       </div>
       <ul class="principios">
         <li><span class="mono"><b>01</b></span><h3>Datos oficiales</h3><p>Habitantes del Padrón del INE, superficies del ISTAC y coordenadas del Instituto Geográfico Nacional. Si un dato no se encuentra en una fuente fiable, la pregunta no entra.</p></li>
         <li><span class="mono"><b>02</b></span><h3>Fuente y fecha en cada respuesta</h3><p>Después de responder ves el dato real, de dónde sale y a qué fecha se refiere. Los datos se regeneran con un script cuando sale un padrón nuevo.</p></li>
-        <li><span class="mono"><b>03</b></span><h3>Sin cookies ni registro</h3><p>No hay cuentas. Las visitas se cuentan de forma anónima con GoatCounter, sin cookies. El mapa se dibuja con el contorno de las islas, sin servicios de mapas externos.</p></li>
+        <li><span class="mono"><b>03</b></span><h3>Sin cookies ni registro</h3><p>No hay cuentas: para el ranking basta un alias, y es opcional. Las visitas se cuentan de forma anónima con GoatCounter, sin cookies. El mapa se dibuja con el contorno de las islas, sin servicios de mapas externos.</p></li>
       </ul>
     </div>
   </section>
@@ -228,6 +271,16 @@
 <script src="../assets/campo-datos.js"></script>
 <script src="../assets/campo.js"></script>
 <script src="../assets/juegos/comun.js"></script>
+<script src="../assets/juegos/ranking.js"></script>
+<script>
+// Ranking de hoy de cada juego. Si el servidor no responde, la sección no se enseña.
+fetch('/api/ranking?juego=test&periodo=dia').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  document.getElementById('ranking').hidden = false;
+  [].forEach.call(document.querySelectorAll('[data-ranking-juego]'), function (n) {
+    window.Ranking.pinta(n, { juego: n.dataset.rankingJuego, inicial: n.dataset.rankingJuego === 'test' ? { dia: d } : null });
+  });
+}).catch(function () {});
+</script>
 <script>
 (function () {
   'use strict';

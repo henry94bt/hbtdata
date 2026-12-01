@@ -5,7 +5,7 @@
 
   var C = { fondo: '#04161C', petroleo: '#0A3440', claro: '#F7F3EC', tenue: 'rgba(247,243,236,.62)', linea: 'rgba(247,243,236,.16)', ocre: '#F0A840', suave: '#96D6D6' };
 
-  function miles(n) { return Math.round(n).toLocaleString('es-ES'); }
+  function miles(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }   // 1.078, como en los textos de los datos (toLocaleString no agrupa 4 cifras)
   function decimal(n, d) { return n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 
   function baraja(lista) {

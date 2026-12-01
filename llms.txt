@@ -50,6 +50,8 @@ https://hbtdata.es/datos/ · Preguntas de Canarias respondidas con datos públic
 https://hbtdata.es/juegos/ · Juegos cortos con datos oficiales de Canarias, sin registro ni cookies:
 - **Test de Canarias** (https://hbtdata.es/juegos/test/): 10 preguntas sobre islas y municipios (Padrón del INE a 1 de enero de 2025, superficie del ISTAC, UNESCO, IGN). Cada respuesta enseña la fuente y la fecha.
 - **¿Dónde está?** (https://hbtdata.es/juegos/donde-esta/): localizar pueblos, roques, playas y lugares en un mapa de las islas; puntúa por kilómetros de distancia. Coordenadas del IGN (NGBE y BTN) y contorno de las islas del ISTAC.
+- **¿Más o menos?** (https://hbtdata.es/juegos/mas-o-menos/): racha con los 88 municipios de Canarias, ¿más o menos habitantes? (Padrón del INE).
+- Cada juego tiene un reto del día igual para todos, con ranking diario y semanal por alias (sin cuentas ni correo).
 
 ## Recursos de Claude
 
