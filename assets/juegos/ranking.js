@@ -35,7 +35,7 @@
   function valor(juego, puntos, dias) {
     var semana = dias != null && dias > 1;
     if (juego === 'test' || juego === 'canarismos') return semana ? puntos + ' aciertos' : puntos + '/10';
-    if (juego === 'donde-esta') return J.miles(puntos) + ' pts';
+    if (juego === 'donde-esta' || juego === 'cuanto-crees') return J.miles(puntos) + ' pts';
     return (semana ? 'Suma ' : 'Racha ') + puntos;
   }
   function fechaCorta(f) { var p = f.split('-'); return +p[2] + '/' + +p[1]; }

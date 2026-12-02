@@ -37,7 +37,8 @@
         { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/test/#juego", "name": "Test de Canarias", "url": "https://hbtdata.es/juegos/test/" },
         { "@type": "Game", "@id": "https://hbtdata.es/juegos/donde-esta/#juego", "name": "¿Dónde está?", "url": "https://hbtdata.es/juegos/donde-esta/" },
         { "@type": "Game", "@id": "https://hbtdata.es/juegos/mas-o-menos/#juego", "name": "¿Más o menos?", "url": "https://hbtdata.es/juegos/mas-o-menos/" },
-        { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/canarismos/#juego", "name": "Canarismos", "url": "https://hbtdata.es/juegos/canarismos/" }
+        { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/canarismos/#juego", "name": "Canarismos", "url": "https://hbtdata.es/juegos/canarismos/" },
+        { "@type": "Game", "@id": "https://hbtdata.es/juegos/cuanto-crees/#juego", "name": "¿Cuánto crees?", "url": "https://hbtdata.es/juegos/cuanto-crees/" }
       ]
     },
     { "@type": "Person", "@id": "https://hbtdata.es/#person", "name": "Henry Barrios Thornhill", "url": "https://hbtdata.es/" }
@@ -91,6 +92,10 @@
   .rankings .tabla li{grid-template-columns:2.2ch minmax(0,1fr) auto}
   .rankings .tiempo{display:none}
   @media(max-width:1000px){.rankings{grid-template-columns:1fr}}
+  .cifra-muestra{font-weight:200;font-size:2.4rem;line-height:1;color:var(--ocre)}
+  .cifra-muestra small{font-size:.9rem;color:var(--tenue);font-weight:300}
+  .riel{height:6px;border-radius:6px;background:rgba(247,243,236,.15);position:relative}
+  .riel i{position:absolute;left:58%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ocre)}
   .muestra .dato{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--suave)}
   .vista svg{width:100%;height:100%;max-height:240px}
 
@@ -127,10 +132,11 @@
       <span class="mono" style="color:var(--claro)">hbt<b>data</b><span> / Juegos</span></span>
     </a>
     <nav class="mono" aria-label="Juegos">
-      <a href="test/">Test de Canarias</a>
+      <a href="test/">Test</a>
       <a href="donde-esta/">¿Dónde está?</a>
       <a href="mas-o-menos/">¿Más o menos?</a>
       <a href="canarismos/">Canarismos</a>
+      <a href="cuanto-crees/">¿Cuánto crees?</a>
       <a href="#ranking">Ranking</a>
     </nav>
     <a class="pildora" href="../">Portfolio</a>
@@ -235,8 +241,25 @@
             <div class="pie"><span class="mono">10 palabras · 2 min</span><span class="pildora llena">Jugar</span></div>
           </div>
         </a>
+        <a class="juego" href="cuanto-crees/">
+          <div class="vista" aria-hidden="true">
+            <div class="muestra">
+              <span class="mono"><b>//</b>cifra · 2 de 5</span>
+              <p class="q">¿Cuántas cabras había en Fuerteventura en 2025?</p>
+              <p class="cifra-muestra">60.000 <small>cabras</small></p>
+              <div class="riel"><i></i></div>
+              <p class="dato">Real: 68.174 · ISTAC, censo ganadero</p>
+            </div>
+          </div>
+          <div class="texto">
+            <span class="mono"><b>//05</b> &nbsp;Cifras</span>
+            <h3>¿Cuánto crees?</h3>
+            <p>Turistas, cabras, coches, bebés… Cinco cifras oficiales para adivinar con un deslizador. Cuanto más cerca, más puntos.</p>
+            <div class="pie"><span class="mono">5 cifras · ISTAC e INE</span><span class="pildora llena">Jugar</span></div>
+          </div>
+        </a>
         <div class="proximamente">
-          <div><span class="mono"><b>//05</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
+          <div><span class="mono"><b>//06</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
           <a class="pildora" href="../#contacto">Proponer una idea</a>
         </div>
       </div>
@@ -255,6 +278,7 @@
         <div><h3><a href="donde-esta/">¿Dónde está?</a></h3><div data-ranking-juego="donde-esta"></div></div>
         <div><h3><a href="mas-o-menos/">¿Más o menos?</a></h3><div data-ranking-juego="mas-o-menos"></div></div>
         <div><h3><a href="canarismos/">Canarismos</a></h3><div data-ranking-juego="canarismos"></div></div>
+        <div><h3><a href="cuanto-crees/">¿Cuánto crees?</a></h3><div data-ranking-juego="cuanto-crees"></div></div>
       </div>
     </div>
   </section>
@@ -267,7 +291,7 @@
         <p class="entrada">Son juegos, pero con las mismas reglas que el resto de hbtdata: datos con fuente, fecha visible y nada que no se pueda comprobar.</p>
       </div>
       <ul class="principios">
-        <li><span class="mono"><b>01</b></span><h3>Datos oficiales</h3><p>Habitantes del Padrón del INE, superficies del ISTAC, coordenadas del Instituto Geográfico Nacional y palabras del diccionario de la Academia Canaria de la Lengua. Si un dato no se encuentra en una fuente fiable, la pregunta no entra.</p></li>
+        <li><span class="mono"><b>01</b></span><h3>Datos oficiales</h3><p>Habitantes del Padrón del INE, superficies y otras cifras del ISTAC, coordenadas del Instituto Geográfico Nacional y palabras del diccionario de la Academia Canaria de la Lengua. Si un dato no se encuentra en una fuente fiable, la pregunta no entra.</p></li>
         <li><span class="mono"><b>02</b></span><h3>Fuente y fecha en cada respuesta</h3><p>Después de responder ves el dato real, de dónde sale y a qué fecha se refiere. Los datos se regeneran con un script cuando sale un padrón nuevo.</p></li>
         <li><span class="mono"><b>03</b></span><h3>Sin cookies ni registro</h3><p>No hay cuentas: para el ranking basta un alias, y es opcional. Las visitas se cuentan de forma anónima con GoatCounter, sin cookies. El mapa se dibuja con el contorno de las islas, sin servicios de mapas externos.</p></li>
       </ul>

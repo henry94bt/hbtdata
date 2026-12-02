@@ -11,6 +11,7 @@ export const JUEGOS = {
   'canarismos': { nombre: 'Canarismos', datos: '/juegos/datos/canarismos.json', minMs: 8000, tipo: 'quiz' },
   'donde-esta': { nombre: '¿Dónde está?', datos: '/juegos/datos/sitios-canarias.json', minMs: 5000 },
   'mas-o-menos': { nombre: '¿Más o menos?', datos: '/juegos/datos/municipios-canarias.json', minMs: 0 },
+  'cuanto-crees': { nombre: '¿Cuánto crees?', datos: '/juegos/datos/cifras-canarias.json', minMs: 5000, tipo: 'cifra' },
 };
 const ZONA = 'Atlantic/Canary';
 const DURACION_MAX = 2 * 60 * 60 * 1000;     // un reto empezado vale durante 2 horas
@@ -152,6 +153,17 @@ export async function retoDelDia(contexto, juego, fecha) {
     }
     return out;
   }
+  if (JUEGOS[juego].tipo === 'cifra') {
+    // 5 cifras sin repetir tema (el tema es lo que va antes del primer guion: turistas, cabras…)
+    const out = [], vistos = new Set();
+    for (const q of baraja(d.preguntas, rnd)) {
+      const tema = q.id.split('-')[0];
+      if (vistos.has(tema)) continue;
+      vistos.add(tema); out.push(q.id);
+      if (out.length === (d.partida || 5)) break;
+    }
+    return out;
+  }
   return baraja(d.municipios, rnd).map((m) => m.id);       // mas-o-menos: los 88 en un orden
 }
 
@@ -186,6 +198,17 @@ export function puntua(juego, d, ids, respuestas) {
       const s = porId[id], r = respuestas[id];
       if (!s || !r || !isFinite(r.lat) || !isFinite(r.lng)) return 0;
       return puntosDistancia(km([+r.lat, +r.lng], [s.lat, s.lng]));
+    });
+    return { puntos: pts.reduce((a, b) => a + b, 0), detalle: pts, max: ids.length * 1000 };
+  }
+  if (JUEGOS[juego].tipo === 'cifra') {
+    // Misma fórmula que assets/juegos/cuanto.js
+    const porId = Object.fromEntries(d.preguntas.map((q) => [q.id, q]));
+    const pts = ids.map((id) => {
+      const q = porId[id], g = Number(respuestas[id]);
+      if (!q || !(g > 0) || !(q.valor > 0)) return 0;
+      const e = Math.abs(Math.log(g / q.valor));
+      return e <= 0.01 ? 1000 : Math.round(1000 * Math.exp(-3 * e));
     });
     return { puntos: pts.reduce((a, b) => a + b, 0), detalle: pts, max: ids.length * 1000 };
   }

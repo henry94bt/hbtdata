@@ -1,0 +1,415 @@
+{
+ "titulo": "¿Cuánto crees?",
+ "url": "https://hbtdata.es/juegos/cuanto-crees/",
+ "partida": 5,
+ "actualizado": "2026-12-02",
+ "preguntas": [
+  {
+   "id": "turistas-canarias",
+   "enunciado": "¿Cuántos turistas llegaron en avión a Canarias en 2024?",
+   "valor": 17767833.0,
+   "unidad": "turistas",
+   "decimales": 0,
+   "escala": "log",
+   "min": 1400000,
+   "max": 110400000,
+   "dato": "17.767.833 turistas en 2024, sin contar a los residentes en Canarias.",
+   "fuente": {
+    "nombre": "ISTAC · Turistas recibidos por vía aérea, sin residentes en Canarias",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/TURISTAS",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "turistas-tenerife",
+   "enunciado": "¿Cuántos turistas llegaron en avión a Tenerife en 2024?",
+   "valor": 7237603.0,
+   "unidad": "turistas",
+   "decimales": 0,
+   "escala": "log",
+   "min": 590000,
+   "max": 50790000,
+   "dato": "7.237.603 turistas en 2024, sin contar a los residentes en Canarias.",
+   "fuente": {
+    "nombre": "ISTAC · Turistas recibidos por vía aérea, sin residentes en Canarias",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/TURISTAS",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "turistas-lanzarote",
+   "enunciado": "¿Cuántos turistas llegaron en avión a Lanzarote en 2024?",
+   "valor": 3238045.0,
+   "unidad": "turistas",
+   "decimales": 0,
+   "escala": "log",
+   "min": 350000,
+   "max": 57630000,
+   "dato": "3.238.045 turistas en 2024, sin contar a los residentes en Canarias.",
+   "fuente": {
+    "nombre": "ISTAC · Turistas recibidos por vía aérea, sin residentes en Canarias",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/TURISTAS",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "gasto-turista",
+   "enunciado": "¿Cuánto gastó de media cada turista en su viaje a Canarias en 2025?",
+   "valor": 1437.5,
+   "unidad": "€",
+   "decimales": 2,
+   "escala": "lineal",
+   "min": 300,
+   "max": 4000,
+   "dato": "1.437,50 € por turista y viaje, contando lo pagado antes y durante el viaje (turistas de 16 años o más).",
+   "fuente": {
+    "nombre": "ISTAC · Gasto medio por turista",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/GASTO_TURISTICO_TURISTA",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "cabras-canarias",
+   "enunciado": "¿Cuántas cabras había en Canarias en 2025?",
+   "valor": 182465.0,
+   "unidad": "cabras",
+   "decimales": 0,
+   "escala": "log",
+   "min": 12000,
+   "max": 1321000,
+   "dato": "182.465 cabras según el censo ganadero de 2025.",
+   "fuente": {
+    "nombre": "ISTAC · Censo ganadero, ganado caprino",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/GANADO_CAPRINO",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "cabras-fuerteventura",
+   "enunciado": "¿Cuántas cabras había en Fuerteventura en 2025?",
+   "valor": 68174.0,
+   "unidad": "cabras",
+   "decimales": 0,
+   "escala": "log",
+   "min": 9900,
+   "max": 348000,
+   "dato": "68.174 cabras según el censo ganadero de 2025.",
+   "fuente": {
+    "nombre": "ISTAC · Censo ganadero, ganado caprino",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/GANADO_CAPRINO",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "ovejas-canarias",
+   "enunciado": "¿Cuántas ovejas había en Canarias en 2025?",
+   "valor": 39759.0,
+   "unidad": "ovejas",
+   "decimales": 0,
+   "escala": "log",
+   "min": 3700,
+   "max": 425300,
+   "dato": "39.759 ovejas según el censo ganadero de 2025.",
+   "fuente": {
+    "nombre": "ISTAC · Censo ganadero, ganado ovino",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/GANADO_OVINO",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "vacas-gran-canaria",
+   "enunciado": "¿Cuántas vacas había en Gran Canaria en 2025?",
+   "valor": 13865.0,
+   "unidad": "vacas",
+   "decimales": 0,
+   "escala": "log",
+   "min": 1300,
+   "max": 123400,
+   "dato": "13.865 cabezas de ganado bovino según el censo de 2025.",
+   "fuente": {
+    "nombre": "ISTAC · Censo ganadero, ganado bovino",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/GANADO_BOVINO",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "coches-canarias",
+   "enunciado": "¿Cuántos coches (turismos) había en Canarias a 31 de diciembre de 2025?",
+   "valor": 1287290.0,
+   "unidad": "coches",
+   "decimales": 0,
+   "escala": "log",
+   "min": 110000,
+   "max": 22650000,
+   "dato": "1.287.290 turismos en circulación.",
+   "fuente": {
+    "nombre": "ISTAC · Parque de vehículos, turismos",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/PARQUE_VEHICULOS_TURISMOS",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "coches-el-hierro",
+   "enunciado": "¿Cuántos coches (turismos) había en El Hierro a 31 de diciembre de 2025?",
+   "valor": 6353.0,
+   "unidad": "coches",
+   "decimales": 0,
+   "escala": "log",
+   "min": 430,
+   "max": 76950,
+   "dato": "6.353 turismos en circulación.",
+   "fuente": {
+    "nombre": "ISTAC · Parque de vehículos, turismos",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/PARQUE_VEHICULOS_TURISMOS",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "aviones-canarias",
+   "enunciado": "¿Cuántos pasajeros pasaron por los aeropuertos de Canarias en 2025, sumando llegadas y salidas?",
+   "valor": 54454206.0,
+   "unidad": "pasajeros",
+   "decimales": 0,
+   "escala": "log",
+   "min": 4400000,
+   "max": 329700000,
+   "dato": "54.454.206 pasajeros. Cada llegada y cada salida cuentan por separado.",
+   "fuente": {
+    "nombre": "ISTAC · Tráfico aéreo comercial, pasajeros",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/TRAFICO_AEREO_PASAJEROS",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "aviones-la-gomera",
+   "enunciado": "¿Cuántos pasajeros pasaron por el aeropuerto de La Gomera en 2025, sumando llegadas y salidas?",
+   "valor": 128197.0,
+   "unidad": "pasajeros",
+   "decimales": 0,
+   "escala": "log",
+   "min": 24000,
+   "max": 1768000,
+   "dato": "128.197 pasajeros. Cada llegada y cada salida cuentan por separado.",
+   "fuente": {
+    "nombre": "ISTAC · Tráfico aéreo comercial, pasajeros",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/TRAFICO_AEREO_PASAJEROS",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "nacimientos-canarias",
+   "enunciado": "¿Cuántos bebés nacieron en Canarias en 2024?",
+   "valor": 11699.0,
+   "unidad": "nacimientos",
+   "decimales": 0,
+   "escala": "log",
+   "min": 910,
+   "max": 132390,
+   "dato": "11.699 nacimientos de madres residentes en Canarias.",
+   "fuente": {
+    "nombre": "ISTAC · Nacimientos de madres residentes",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/NACIMIENTOS",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "nacimientos-el-hierro",
+   "enunciado": "¿Cuántos bebés nacieron en El Hierro en 2024?",
+   "valor": 60.0,
+   "unidad": "nacimientos",
+   "decimales": 0,
+   "escala": "log",
+   "min": 8,
+   "max": 308,
+   "dato": "60 nacimientos de madres residentes en El Hierro.",
+   "fuente": {
+    "nombre": "ISTAC · Nacimientos de madres residentes",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/NACIMIENTOS",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "edad-canarias",
+   "enunciado": "¿Cuál era la edad media de la gente de Canarias a 1 de enero de 2025?",
+   "valor": 44.3,
+   "unidad": "años",
+   "decimales": 1,
+   "escala": "lineal",
+   "min": 25,
+   "max": 65,
+   "dato": "44,3 años. La isla con la población de más edad es La Gomera (48,0 años).",
+   "fuente": {
+    "nombre": "ISTAC · Edad media de la población",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/POBLACION_EDAD_MEDIA",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "edad-la-gomera",
+   "enunciado": "¿Cuál era la edad media de la gente de La Gomera a 1 de enero de 2025?",
+   "valor": 48.0,
+   "unidad": "años",
+   "decimales": 1,
+   "escala": "lineal",
+   "min": 25,
+   "max": 65,
+   "dato": "48,0 años. Es la isla con la población de más edad; la media de Canarias es de 44,3 años.",
+   "fuente": {
+    "nombre": "ISTAC · Edad media de la población",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/POBLACION_EDAD_MEDIA",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "licencias-deporte",
+   "enunciado": "¿Cuántas licencias había en las federaciones deportivas de Canarias en 2025?",
+   "valor": 200809.0,
+   "unidad": "licencias",
+   "decimales": 0,
+   "escala": "log",
+   "min": 39000,
+   "max": 2503000,
+   "dato": "200.809 licencias federativas.",
+   "fuente": {
+    "nombre": "ISTAC · Licencias en federaciones deportivas",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/DEPORTE_FED_LICENCIAS",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "barcos-pasajeros",
+   "enunciado": "¿Cuántos pasajeros pasaron por los puertos del Estado en Canarias en 2025?",
+   "valor": 7974689.0,
+   "unidad": "pasajeros",
+   "decimales": 0,
+   "escala": "log",
+   "min": 400000,
+   "max": 147860000,
+   "dato": "7.974.689 pasajeros.",
+   "fuente": {
+    "nombre": "ISTAC · Tráfico marítimo, pasajeros en Puertos del Estado",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/TRAFICO_MARITIMO_PASAJEROS_E",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "hotel-canarias",
+   "enunciado": "¿Cuánto cobraban de media por noche los hoteles y apartamentos de Canarias en 2025?",
+   "valor": 127.26,
+   "unidad": "€",
+   "decimales": 2,
+   "escala": "lineal",
+   "min": 20,
+   "max": 400,
+   "dato": "127,26 € por habitación ocupada y noche, solo alojamiento.",
+   "fuente": {
+    "nombre": "ISTAC · Tarifa media diaria (ADR) por habitación ocupada",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/ALOJATUR_TARIFA_ADR",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "hotel-la-palma",
+   "enunciado": "¿Cuánto cobraban de media por noche los hoteles y apartamentos de La Palma en 2025?",
+   "valor": 79.1,
+   "unidad": "€",
+   "decimales": 2,
+   "escala": "lineal",
+   "min": 20,
+   "max": 400,
+   "dato": "79,10 € por habitación ocupada y noche, solo alojamiento.",
+   "fuente": {
+    "nombre": "ISTAC · Tarifa media diaria (ADR) por habitación ocupada",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/ALOJATUR_TARIFA_ADR",
+    "fecha": "2025"
+   }
+  },
+  {
+   "id": "pib-habitante",
+   "enunciado": "¿Cuál fue el PIB por habitante de Canarias en 2024?",
+   "valor": 25877.0,
+   "unidad": "€",
+   "decimales": 0,
+   "escala": "lineal",
+   "min": 5000,
+   "max": 60000,
+   "dato": "25.877 € por habitante.",
+   "fuente": {
+    "nombre": "ISTAC · PIB a precios de mercado por habitante",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/PIB_PM_PER_CAPITA_ISLAS",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "protegido",
+   "enunciado": "¿Qué porcentaje del territorio de Canarias es espacio natural protegido?",
+   "valor": 40.5,
+   "unidad": "%",
+   "decimales": 1,
+   "escala": "lineal",
+   "min": 0,
+   "max": 100,
+   "dato": "El 40,5 %: 301.666 hectáreas protegidas (2022) de 744.559 hectáreas en total.",
+   "fuente": [
+    {
+     "nombre": "ISTAC · Superficie de espacios naturales protegidos",
+     "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/ENP_SUPERFICIE",
+     "fecha": "2022"
+    },
+    {
+     "nombre": "ISTAC · Superficie",
+     "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
+     "fecha": "2024"
+    }
+   ]
+  },
+  {
+   "id": "habitantes-canarias",
+   "enunciado": "¿Cuántas personas vivían en Canarias a 1 de enero de 2025?",
+   "valor": 2249976,
+   "unidad": "habitantes",
+   "decimales": 0,
+   "escala": "log",
+   "min": 410000,
+   "max": 37940000,
+   "dato": "2.249.976 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "habitantes-betancuria",
+   "enunciado": "¿Cuántas personas vivían en Betancuria, el municipio menos poblado, a 1 de enero de 2025?",
+   "valor": 801,
+   "unidad": "habitantes",
+   "decimales": 0,
+   "escala": "log",
+   "min": 100,
+   "max": 12950,
+   "dato": "801 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "teide",
+   "enunciado": "¿Cuántos metros mide el Teide?",
+   "valor": 3715,
+   "unidad": "m",
+   "decimales": 0,
+   "escala": "lineal",
+   "min": 1500,
+   "max": 6000,
+   "dato": "3.715 metros, el pico más alto de España.",
+   "fuente": {
+    "nombre": "IGN y Grafcan · altitud oficial del Teide",
+    "url": "https://pre-web.grafcan.es/files/2019/11/20191022_Medicion_Teide_ElDia.pdf",
+    "fecha": "medición del IGN (1983), confirmada por Grafcan (2011)"
+   }
+  }
+ ]
+}
