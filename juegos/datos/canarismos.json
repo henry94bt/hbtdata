@@ -34,8 +34,8 @@
    "opciones": [
     "Canción de cuna",
     "Autobús",
-    "Curiosear, fisgonear",
-    "Liarse a golpes"
+    "Barreño de barro para amasar",
+    "Labio"
    ],
    "correcta": "Autobús",
    "dato": "«Guagua»: autobús. Es el vehículo de transporte colectivo de viajeros, urbano o interurbano.",
@@ -51,10 +51,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «fisco»?",
    "opciones": [
-    "Cuchillo grande",
+    "Chancla",
     "Una pizca, un poquito de algo",
-    "Salamanquesa",
-    "Judía verde"
+    "Venta de mercancías en los barcos del puerto",
+    "Agacharse o esconderse detrás de algo"
    ],
    "correcta": "Una pizca, un poquito de algo",
    "dato": "«Fisco»: una pizca, un poquito de algo. Se dice de una cantidad muy pequeña: un fisco de pan, un fisco de queso.",
@@ -71,9 +71,9 @@
    "enunciado": "¿Qué significa «millo»?",
    "opciones": [
     "Maíz",
-    "Liarse a golpes",
-    "Pescado de roca de gran tamaño",
-    "Arena"
+    "Canica",
+    "Postre de almendra, huevo y miel",
+    "De piernas torcidas"
    ],
    "correcta": "Maíz",
    "dato": "«Millo»: maíz. La planta y su grano. Con millo tostado se hace el gofio más común.",
@@ -89,10 +89,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «baifo»?",
    "opciones": [
+    "Palomita de maíz",
+    "Látigo",
     "Cría de la cabra",
-    "Persona simple y necia",
-    "Persona ridícula y de poco seso",
-    "Dulce de miel en forma de cono"
+    "Venta de mercancías en los barcos del puerto"
    ],
    "correcta": "Cría de la cabra",
    "dato": "«Baifo»: cría de la cabra. El cabrito. En algunas islas se precisa la edad: hasta que deja de mamar o hasta que le salen los cuernos.",
@@ -129,8 +129,8 @@
    "opciones": [
     "Persona del campo",
     "Palomita de maíz",
-    "Forma de llamar a alguien o de mostrar sorpresa",
-    "Dulce de miel en forma de cono"
+    "Agacharse o esconderse detrás de algo",
+    "Judía verde"
    ],
    "correcta": "Palomita de maíz",
    "dato": "«Cotufa»: palomita de maíz. El grano de millo que se abre al tostarlo. Se usa sobre todo en las islas occidentales.",
@@ -147,8 +147,8 @@
    "enunciado": "¿Qué significa «queque»?",
    "opciones": [
     "Bizcocho",
-    "Margarita silvestre",
-    "Forma de llamar a alguien o de mostrar sorpresa",
+    "Ruido o cantinela molesta",
+    "Persona tonta o simple",
     "Autobús"
    ],
    "correcta": "Bizcocho",
@@ -165,9 +165,9 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «arrorró»?",
    "opciones": [
-    "De piernas torcidas",
-    "Pescado con papas y batatas",
-    "Fiesta con comida, bebida y cantos",
+    "Trasto viejo que estorba",
+    "Forma de llamar a alguien o de mostrar sorpresa",
+    "Hambre",
     "Canción de cuna"
    ],
    "correcta": "Canción de cuna",
@@ -222,10 +222,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «guanajo»?",
    "opciones": [
-    "Chancla",
-    "Puñetazo",
+    "Venta de mercancías en los barcos del puerto",
+    "Curiosear, fisgonear",
     "Persona simple y necia",
-    "Pájaro de pecho amarillo y cola larga"
+    "Ruido o cantinela molesta"
    ],
    "correcta": "Persona simple y necia",
    "dato": "«Guanajo»: persona simple y necia. Se usa como sustantivo y como adjetivo.",
@@ -241,9 +241,9 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «jeito»?",
    "opciones": [
-    "Postre de almendra, huevo y miel",
+    "Dulce de miel en forma de cono",
     "Torcedura por un mal movimiento",
-    "Alimoche, ave rapaz",
+    "Pájaro de pecho amarillo y cola larga",
     "Cuchillo grande"
    ],
    "correcta": "Torcedura por un mal movimiento",
@@ -260,10 +260,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «magua»?",
    "opciones": [
-    "Arbusto de terrenos secos y volcánicos",
     "Millo o trigo tostado para picar",
-    "Calabacín",
-    "Pena por lo que no se pudo hacer"
+    "Pájaro de cabeza negra",
+    "Pena por lo que no se pudo hacer",
+    "Torcedura por un mal movimiento"
    ],
    "correcta": "Pena por lo que no se pudo hacer",
    "dato": "«Magua»: pena por lo que no se pudo hacer. Lástima o añoranza por algo que se perdió o que no se hizo.",
@@ -279,10 +279,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «naife»?",
    "opciones": [
-    "Ruido o cantinela molesta",
+    "Forma de llamar a alguien o de mostrar sorpresa",
     "Cuchillo grande",
     "Bizcocho",
-    "Niño pequeño"
+    "Curiosear, fisgonear"
    ],
    "correcta": "Cuchillo grande",
    "dato": "«Naife»: cuchillo grande. Cuchillo o navaja grande, sobre todo en Gran Canaria y Tenerife.",
@@ -298,10 +298,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «chola»?",
    "opciones": [
-    "Niño pequeño",
-    "Trasto viejo que estorba",
     "Chancla",
-    "Persona del campo"
+    "Tapa o aperitivo",
+    "Gofio con caldo caliente",
+    "Empapar de agua"
    ],
    "correcta": "Chancla",
    "dato": "«Chola»: chancla. Calzado ligero para estar en casa o ir a la playa. Antes también era el de lona con suela de esparto.",
@@ -317,10 +317,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «perenquén»?",
    "opciones": [
-    "Judía verde",
+    "Forma de llamar a alguien o de mostrar sorpresa",
     "Salamanquesa",
-    "Fiesta con comida, bebida y cantos",
-    "Dulce de miel en forma de cono"
+    "Alimoche, ave rapaz",
+    "Empapar de agua"
    ],
    "correcta": "Salamanquesa",
    "dato": "«Perenquén»: salamanquesa. Reptil pequeño, más que el lagarto, que se pega a paredes y techos de las casas.",
@@ -336,10 +336,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «cambullón»?",
    "opciones": [
-    "Forma de llamar a alguien o de mostrar sorpresa",
-    "Sol fuerte del mediodía",
-    "Venta de mercancías en los barcos del puerto",
-    "Niño pequeño"
+    "Empapar de agua",
+    "Arena",
+    "Curiosear, fisgonear",
+    "Venta de mercancías en los barcos del puerto"
    ],
    "correcta": "Venta de mercancías en los barcos del puerto",
    "dato": "«Cambullón»: venta de mercancías en los barcos del puerto. Comercio, a veces casi ilegal, con los tripulantes de barcos extranjeros atracados o fondeados.",
@@ -355,10 +355,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «bochinche»?",
    "opciones": [
-    "Persona simple y necia",
     "Bar o casa de comidas popular",
-    "Chancla",
-    "Trasto viejo que estorba"
+    "Ganado suelto y sin marcar",
+    "Canción de cuna",
+    "Liarse a golpes"
    ],
    "correcta": "Bar o casa de comidas popular",
    "dato": "«Bochinche»: bar o casa de comidas popular. Sitio sencillo donde se sirven comidas típicas y vino del país.",
@@ -374,10 +374,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «timple»?",
    "opciones": [
-    "Agacharse o esconderse detrás de algo",
+    "Sol fuerte del mediodía",
     "Persona simple y necia",
     "Guitarra pequeña de sonido agudo",
-    "Canica"
+    "Persona tonta o simple"
    ],
    "correcta": "Guitarra pequeña de sonido agudo",
    "dato": "«Timple»: guitarra pequeña de sonido agudo. Instrumento típico de cuatro o cinco cuerdas que acompaña a la guitarra en el folclore canario.",
@@ -393,7 +393,7 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «fleje»?",
    "opciones": [
-    "Judía verde",
+    "Forma de llamar a alguien o de mostrar sorpresa",
     "Empapar de agua",
     "Un montón, gran cantidad",
     "Venta de mercancías en los barcos del puerto"
@@ -412,10 +412,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «tenderete»?",
    "opciones": [
-    "Agacharse o esconderse detrás de algo",
+    "Margarita silvestre",
+    "Postre de almendra, huevo y miel",
     "Fiesta con comida, bebida y cantos",
-    "Calabacín",
-    "Gofio con caldo caliente"
+    "Harina de grano tostado"
    ],
    "correcta": "Fiesta con comida, bebida y cantos",
    "dato": "«Tenderete»: fiesta con comida, bebida y cantos. Ir de tenderete es irse de juerga.",
@@ -432,7 +432,7 @@
    "enunciado": "¿Qué significa «jilorio»?",
    "opciones": [
     "Hambre",
-    "Nervio de la hoja de palmera",
+    "Vasija que recoge el agua de la destiladera",
     "Arena",
     "Salamanquesa"
    ],
@@ -450,7 +450,7 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «enchumbar»?",
    "opciones": [
-    "Persona alta y corpulenta",
+    "Niño pequeño",
     "Empapar de agua",
     "Persona del campo",
     "Una pizca, un poquito de algo"
@@ -470,8 +470,8 @@
    "enunciado": "¿Qué significa «jable»?",
    "opciones": [
     "Guitarra pequeña de sonido agudo",
-    "Pájaro de cabeza negra",
-    "Ganado suelto y sin marcar",
+    "Judía verde",
+    "Alimoche, ave rapaz",
     "Arena"
    ],
    "correcta": "Arena",
@@ -488,7 +488,7 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «bubango»?",
    "opciones": [
-    "Gofio con caldo caliente",
+    "Caracol de mar pequeño",
     "Calabacín",
     "Liarse a golpes",
     "Millo o trigo tostado para picar"
@@ -526,10 +526,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «arretranco»?",
    "opciones": [
-    "Alimoche, ave rapaz",
-    "Margarita silvestre",
+    "Pájaro de cabeza negra",
+    "Postre de almendra, huevo y miel",
     "Trasto viejo que estorba",
-    "Gofio con caldo caliente"
+    "Pescado de roca de gran tamaño"
    ],
    "correcta": "Trasto viejo que estorba",
    "dato": "«Arretranco»: trasto viejo que estorba. También, de forma despectiva, una persona despreciable.",
@@ -545,10 +545,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «gofio»?",
    "opciones": [
-    "Asomarse echando el cuerpo hacia delante",
+    "Puñetazo",
     "Harina de grano tostado",
     "Canción de cuna",
-    "Cuchillo grande"
+    "Chancla"
    ],
    "correcta": "Harina de grano tostado",
    "dato": "«Gofio»: harina de grano tostado. Harina de millo, trigo, cebada u otros granos tostados.",
@@ -564,10 +564,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «enyesque»?",
    "opciones": [
-    "Guitarra pequeña de sonido agudo",
+    "Hambre",
     "Tapa o aperitivo",
-    "Labio",
-    "Una pizca, un poquito de algo"
+    "Sol fuerte del mediodía",
+    "Maíz"
    ],
    "correcta": "Tapa o aperitivo",
    "dato": "«Enyesque»: tapa o aperitivo. Lo que se pone para acompañar la bebida: queso, aceitunas, almendras…",
@@ -583,10 +583,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «rebenque»?",
    "opciones": [
-    "Pájaro de cabeza negra",
-    "Dulce de miel en forma de cono",
+    "Postre de almendra, huevo y miel",
+    "Ruido o cantinela molesta",
     "Látigo",
-    "Pescado con papas y batatas"
+    "Forma de llamar a alguien o de mostrar sorpresa"
    ],
    "correcta": "Látigo",
    "dato": "«Rebenque»: látigo. También es un juego infantil, en Lanzarote y Tenerife, en el que se busca un látigo escondido.",
@@ -602,10 +602,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «malpaís»?",
    "opciones": [
-    "Vasija que recoge el agua de la destiladera",
+    "Vasija de barro de origen aborigen",
     "Terreno cubierto de lava",
     "Tapa o aperitivo",
-    "Canica"
+    "Puñetazo"
    ],
    "correcta": "Terreno cubierto de lava",
    "dato": "«Malpaís»: terreno cubierto de lava. Terreno de lava o materiales volcánicos, como los de Lanzarote.",
@@ -621,10 +621,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «tafeña»?",
    "opciones": [
-    "Sol fuerte del mediodía",
+    "Nervio de la hoja de palmera",
     "Millo o trigo tostado para picar",
-    "Bizcocho",
-    "Coche viejo y destartalado"
+    "Canción de cuna",
+    "Persona informal e irresponsable"
    ],
    "correcta": "Millo o trigo tostado para picar",
    "dato": "«Tafeña»: millo o trigo tostado para picar. Grano tostado que se aparta para comerlo como golosina.",
@@ -660,9 +660,9 @@
    "enunciado": "¿Qué significa «alongarse»?",
    "opciones": [
     "Una pizca, un poquito de algo",
-    "Persona del campo",
+    "Liarse a golpes",
     "Asomarse echando el cuerpo hacia delante",
-    "Persona informal e irresponsable"
+    "Gofio con caldo caliente"
    ],
    "correcta": "Asomarse echando el cuerpo hacia delante",
    "dato": "«Alongarse»: asomarse echando el cuerpo hacia delante. Inclinar el tronco y la cabeza hacia delante, a veces desde un borde alto y con riesgo de caerse.",
@@ -698,7 +698,7 @@
    "enunciado": "¿Qué significa «fajarse»?",
    "opciones": [
     "Cría de la cabra",
-    "Bar o casa de comidas popular",
+    "Guitarra pequeña de sonido agudo",
     "Bizcocho",
     "Liarse a golpes"
    ],
@@ -716,7 +716,7 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «bemba»?",
    "opciones": [
-    "Alimoche, ave rapaz",
+    "Pájaro de pecho amarillo y cola larga",
     "Labio",
     "Salamanquesa",
     "Látigo"
@@ -735,10 +735,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «boliche»?",
    "opciones": [
-    "Canica",
-    "Cuchillo grande",
-    "Caracol de mar pequeño",
-    "Canción de cuna"
+    "Bizcocho",
+    "Cría de la cabra",
+    "Asomarse echando el cuerpo hacia delante",
+    "Canica"
    ],
    "correcta": "Canica",
    "dato": "«Boliche»: canica. Bolita de barro, vidrio u otro material duro, y el juego de lanzarlas.",
@@ -754,10 +754,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «piña»?",
    "opciones": [
-    "Persona simple y necia",
+    "Guitarra pequeña de sonido agudo",
     "Puñetazo",
-    "Margarita silvestre",
-    "Agacharse o esconderse detrás de algo"
+    "Ruido o cantinela molesta",
+    "Persona simple y necia"
    ],
    "correcta": "Puñetazo",
    "dato": "«Piña»: puñetazo. También es la mazorca del millo y el racimo de plátanos.",
@@ -773,10 +773,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «solajero»?",
    "opciones": [
-    "Sol fuerte del mediodía",
-    "Pescado con papas y batatas",
-    "Bar o casa de comidas popular",
-    "Canción de cuna"
+    "Ganado suelto y sin marcar",
+    "Canica",
+    "Persona atontada",
+    "Sol fuerte del mediodía"
    ],
    "correcta": "Sol fuerte del mediodía",
    "dato": "«Solajero»: sol fuerte del mediodía. El sol que pega a mediodía y da insolaciones.",
@@ -787,34 +787,15 @@
    }
   },
   {
-   "id": "cachorro",
-   "tipo": "opciones",
-   "etiqueta": "//canarismo",
-   "enunciado": "¿Qué significa «cachorro»?",
-   "opciones": [
-    "Persona alta y corpulenta",
-    "Trasto viejo que estorba",
-    "Chancla",
-    "Cría de la cabra"
-   ],
-   "correcta": "Persona alta y corpulenta",
-   "dato": "«Cachorro»: persona alta y corpulenta. Alguien fuerte y grande. También se llama así al mero pequeño.",
-   "fuente": {
-    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
-    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=cachorro",
-    "fecha": "consultado el 02/12/2026"
-   }
-  },
-  {
    "id": "chinijo",
    "tipo": "opciones",
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «chinijo»?",
    "opciones": [
-    "Agacharse o esconderse detrás de algo",
+    "Dulce de miel en forma de cono",
     "Niño pequeño",
-    "Postre de almendra, huevo y miel",
-    "Dulce de miel en forma de cono"
+    "Pájaro de cabeza negra",
+    "Pescado con papas y batatas"
    ],
    "correcta": "Niño pequeño",
    "dato": "«Chinijo»: niño pequeño. Palabra de Lanzarote; también se dice de las cosas pequeñas, como el Archipiélago Chinijo.",
@@ -830,9 +811,9 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «golisnear»?",
    "opciones": [
-    "Arena",
+    "Calabacín",
     "Autobús",
-    "Arbusto de terrenos secos y volcánicos",
+    "Pescado con papas y batatas",
     "Curiosear, fisgonear"
    ],
    "correcta": "Curiosear, fisgonear",
@@ -849,9 +830,9 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «fotingo»?",
    "opciones": [
+    "Ruido o cantinela molesta",
     "Pescado con papas y batatas",
-    "Postre de almendra, huevo y miel",
-    "Barreño de barro para amasar",
+    "Persona informal e irresponsable",
     "Coche viejo y destartalado"
    ],
    "correcta": "Coche viejo y destartalado",
@@ -868,10 +849,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «pírgano»?",
    "opciones": [
-    "Persona del campo",
-    "Ruido o cantinela molesta",
+    "Venta de mercancías en los barcos del puerto",
+    "Puñetazo",
     "Nervio de la hoja de palmera",
-    "Torcedura por un mal movimiento"
+    "Dulce de miel en forma de cono"
    ],
    "correcta": "Nervio de la hoja de palmera",
    "dato": "«Pírgano»: nervio de la hoja de palmera. Se usaba para palos de escoba y en cestería. También se dice de una persona alta y flaca.",
@@ -887,10 +868,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «bernegal»?",
    "opciones": [
-    "Gofio con caldo caliente",
     "Alimoche, ave rapaz",
+    "Margarita silvestre",
     "Vasija que recoge el agua de la destiladera",
-    "Asomarse echando el cuerpo hacia delante"
+    "Empalmar cuerdas o cables"
    ],
    "correcta": "Vasija que recoge el agua de la destiladera",
    "dato": "«Bernegal»: vasija que recoge el agua de la destiladera. Recipiente de barro que recibe el agua filtrada por la piedra de destilar.",
@@ -906,9 +887,9 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «lebrillo»?",
    "opciones": [
-    "Curiosear, fisgonear",
+    "Coche viejo y destartalado",
     "Fiesta con comida, bebida y cantos",
-    "Ganado suelto y sin marcar",
+    "Caracol de mar pequeño",
     "Barreño de barro para amasar"
    ],
    "correcta": "Barreño de barro para amasar",
@@ -926,8 +907,8 @@
    "enunciado": "¿Qué significa «gánigo»?",
    "opciones": [
     "Pena por lo que no se pudo hacer",
-    "Nervio de la hoja de palmera",
-    "Ruido o cantinela molesta",
+    "Persona informal e irresponsable",
+    "Agacharse o esconderse detrás de algo",
     "Vasija de barro de origen aborigen"
    ],
    "correcta": "Vasija de barro de origen aborigen",
@@ -946,7 +927,7 @@
    "opciones": [
     "Un montón, gran cantidad",
     "Torcedura por un mal movimiento",
-    "Dulce de miel en forma de cono",
+    "Pescado con papas y batatas",
     "Persona informal e irresponsable"
    ],
    "correcta": "Persona informal e irresponsable",
@@ -964,7 +945,7 @@
    "enunciado": "¿Qué significa «guanil»?",
    "opciones": [
     "Canción de cuna",
-    "Arbusto de terrenos secos y volcánicos",
+    "Postre de almendra, huevo y miel",
     "Arena",
     "Ganado suelto y sin marcar"
    ],
@@ -982,10 +963,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «escaldón»?",
    "opciones": [
-    "Postre de almendra, huevo y miel",
-    "Agacharse o esconderse detrás de algo",
-    "Judía verde",
-    "Gofio con caldo caliente"
+    "Gofio con caldo caliente",
+    "Asomarse echando el cuerpo hacia delante",
+    "Persona informal e irresponsable",
+    "Forma de llamar a alguien o de mostrar sorpresa"
    ],
    "correcta": "Gofio con caldo caliente",
    "dato": "«Escaldón»: gofio con caldo caliente. En algunas islas, también un guiso de papas o de pescado.",
@@ -1001,10 +982,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «burgado»?",
    "opciones": [
-    "Látigo",
+    "Terreno cubierto de lava",
     "Caracol de mar pequeño",
-    "Margarita silvestre",
-    "Empapar de agua"
+    "Postre de almendra, huevo y miel",
+    "Arena"
    ],
    "correcta": "Caracol de mar pequeño",
    "dato": "«Burgado»: caracol de mar pequeño. Caracol marino comestible, de concha oscura jaspeada de blanco.",
@@ -1023,7 +1004,7 @@
     "Pescado de roca de gran tamaño",
     "Autobús",
     "Guitarra pequeña de sonido agudo",
-    "Persona alta y corpulenta"
+    "Niño pequeño"
    ],
    "correcta": "Pescado de roca de gran tamaño",
    "dato": "«Cherne»: pescado de roca de gran tamaño. Pez pardo de los fondos rocosos profundos.",
@@ -1039,10 +1020,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «guirre»?",
    "opciones": [
-    "Persona alta y corpulenta",
-    "Canica",
+    "Nervio de la hoja de palmera",
+    "Niño pequeño",
     "Alimoche, ave rapaz",
-    "Vasija que recoge el agua de la destiladera"
+    "Gofio con caldo caliente"
    ],
    "correcta": "Alimoche, ave rapaz",
    "dato": "«Guirre»: alimoche, ave rapaz. Ave carroñera de pecho blanco, la subespecie canaria del alimoche.",
@@ -1058,10 +1039,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «alpispa»?",
    "opciones": [
-    "Agacharse o esconderse detrás de algo",
-    "Pájaro de pecho amarillo y cola larga",
-    "Persona informal e irresponsable",
-    "Autobús"
+    "Bar o casa de comidas popular",
+    "Pescado con papas y batatas",
+    "Autobús",
+    "Pájaro de pecho amarillo y cola larga"
    ],
    "correcta": "Pájaro de pecho amarillo y cola larga",
    "dato": "«Alpispa»: pájaro de pecho amarillo y cola larga. Pájaro de lugares húmedos que mueve la cola sin parar.",
@@ -1077,10 +1058,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «capirote»?",
    "opciones": [
-    "Canica",
-    "Vasija de barro de origen aborigen",
+    "Sol fuerte del mediodía",
+    "Gofio con caldo caliente",
     "Pájaro de cabeza negra",
-    "Coche viejo y destartalado"
+    "Barreño de barro para amasar"
    ],
    "correcta": "Pájaro de cabeza negra",
    "dato": "«Capirote»: pájaro de cabeza negra. Pájaro cantor de la laurisilva, los cultivos y los jardines.",
@@ -1097,9 +1078,9 @@
    "enunciado": "¿Qué significa «magarza»?",
    "opciones": [
     "Margarita silvestre",
-    "Dulce de miel en forma de cono",
+    "Ruido o cantinela molesta",
     "Trasto viejo que estorba",
-    "Pájaro de pecho amarillo y cola larga"
+    "Pájaro de cabeza negra"
    ],
    "correcta": "Margarita silvestre",
    "dato": "«Magarza»: margarita silvestre. Varias especies endémicas de margaritas, muy usadas como plantas ornamentales.",
@@ -1115,10 +1096,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «tabaiba»?",
    "opciones": [
-    "Guitarra pequeña de sonido agudo",
-    "Caracol de mar pequeño",
     "Arbusto de terrenos secos y volcánicos",
-    "Torcedura por un mal movimiento"
+    "Torcedura por un mal movimiento",
+    "Salamanquesa",
+    "Empapar de agua"
    ],
    "correcta": "Arbusto de terrenos secos y volcánicos",
    "dato": "«Tabaiba»: arbusto de terrenos secos y volcánicos. Varias especies de euforbias ramificadas de las zonas bajas de las islas.",
@@ -1154,9 +1135,9 @@
    "enunciado": "¿Qué significa «rapadura»?",
    "opciones": [
     "Pena por lo que no se pudo hacer",
-    "Pescado con papas y batatas",
+    "Forma de llamar a alguien o de mostrar sorpresa",
     "Dulce de miel en forma de cono",
-    "Vasija que recoge el agua de la destiladera"
+    "Barreño de barro para amasar"
    ],
    "correcta": "Dulce de miel en forma de cono",
    "dato": "«Rapadura»: dulce de miel en forma de cono. Dulce típico de La Palma, a base de miel, que puede llevar gofio.",
@@ -1174,8 +1155,8 @@
    "opciones": [
     "Persona tonta o simple",
     "Pescado con papas y batatas",
-    "Liarse a golpes",
-    "Empalmar cuerdas o cables"
+    "Puñetazo",
+    "Canica"
    ],
    "correcta": "Pescado con papas y batatas",
    "dato": "«Sancocho»: pescado con papas y batatas. Pescado guisado con papas o batatas, acompañado de mojo.",
@@ -1210,10 +1191,10 @@
    "etiqueta": "//canarismo",
    "enunciado": "¿Qué significa «guineo»?",
    "opciones": [
-    "Asomarse echando el cuerpo hacia delante",
-    "Niño pequeño",
-    "Calabacín",
-    "Ruido o cantinela molesta"
+    "Judía verde",
+    "Labio",
+    "Ruido o cantinela molesta",
+    "Vasija de barro de origen aborigen"
    ],
    "correcta": "Ruido o cantinela molesta",
    "dato": "«Guineo»: ruido o cantinela molesta. Un ruido continuo y desagradable, o algo que se repite hasta cansar.",
@@ -1230,9 +1211,9 @@
    "enunciado": "¿Qué significa «chacho»?",
    "opciones": [
     "Forma de llamar a alguien o de mostrar sorpresa",
-    "Alimoche, ave rapaz",
-    "Cuchillo grande",
-    "Bizcocho"
+    "Pájaro de pecho amarillo y cola larga",
+    "Cría de la cabra",
+    "Asomarse echando el cuerpo hacia delante"
    ],
    "correcta": "Forma de llamar a alguien o de mostrar sorpresa",
    "dato": "«Chacho»: forma de llamar a alguien o de mostrar sorpresa. Se usa entre iguales: «Chacho, devuélveme el libro».",
@@ -1249,7 +1230,7 @@
    "enunciado": "¿Qué significa «atorrarse»?",
    "opciones": [
     "Hambre",
-    "Gofio con caldo caliente",
+    "Caracol de mar pequeño",
     "Cuchillo grande",
     "Agacharse o esconderse detrás de algo"
    ],

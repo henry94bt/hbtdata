@@ -27,30 +27,32 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 HOY = datetime.date.today()
 BUSCAR = "https://www.academiacanarialengua.org/diccionario/buscar/?"
 
-# palabra, cómo se busca en el diccionario (si cambia), significado corto (opción), explicación, grupo
+# palabra, cómo se busca en el diccionario (si cambia), significado corto (opción), explicación, grupo[, grupos que evitar]
 # El grupo junta palabras con significados parecidos: nunca se usan como opción falsa unas de otras.
+# «Grupos que evitar»: por si la palabra tiene otros usos (aunque no estén en el diccionario) que podrían
+# hacer buena una opción falsa. Regla: en caso de duda, esa opción no se pone (y si la duda es la palabra, fuera).
 PALABRAS = [
     ("guagua", None, "Autobús", "Es el vehículo de transporte colectivo de viajeros, urbano o interurbano.", "transporte"),
     ("fisco", None, "Una pizca, un poquito de algo", "Se dice de una cantidad muy pequeña: un fisco de pan, un fisco de queso.", "cantidad"),
     ("millo", None, "Maíz", "La planta y su grano. Con millo tostado se hace el gofio más común.", "planta-comida"),
-    ("baifo", None, "Cría de la cabra", "El cabrito. En algunas islas se precisa la edad: hasta que deja de mamar o hasta que le salen los cuernos.", "animal"),
+    ("baifo", None, "Cría de la cabra", "El cabrito. En algunas islas se precisa la edad: hasta que deja de mamar o hasta que le salen los cuernos.", "animal", {"persona"}),
     ("machango", None, "Persona ridícula y de poco seso", "También se dice despectivamente de un niño, y de un muñeco hecho sin esmero.", "persona-tonta"),
     ("cotufa", None, "Palomita de maíz", "El grano de millo que se abre al tostarlo. Se usa sobre todo en las islas occidentales.", "comida"),
     ("queque", None, "Bizcocho", "Dulce de harina, huevo y azúcar, cocido al horno; en algunas recetas lleva pasas y almendras.", "dulce"),
     ("arrorró", None, "Canción de cuna", "Canto tradicional y lento con el que se duerme a los niños.", "musica"),
     ("totorota", None, "Persona atontada", "También se dice, en broma, de la cabeza: «usa esa totorota».", "persona-tonta"),
     ("tolete", None, "Persona tonta o simple", "Además puede ser alguien vanidoso y ridículo, o un palo corto y grueso.", "persona-tonta"),
-    ("guanajo", None, "Persona simple y necia", "Se usa como sustantivo y como adjetivo.", "persona-tonta"),
+    ("guanajo", None, "Persona simple y necia", "Se usa como sustantivo y como adjetivo.", "persona-tonta", {"pajaro", "animal"}),
     ("jeito", None, "Torcedura por un mal movimiento", "También es la maña o habilidad para hacer algo: tener jeito para el timple.", "cuerpo"),
     ("magua", None, "Pena por lo que no se pudo hacer", "Lástima o añoranza por algo que se perdió o que no se hizo.", "sentimiento"),
     ("naife", None, "Cuchillo grande", "Cuchillo o navaja grande, sobre todo en Gran Canaria y Tenerife.", "objeto-corte"),
-    ("chola", None, "Chancla", "Calzado ligero para estar en casa o ir a la playa. Antes también era el de lona con suela de esparto.", "ropa"),
+    ("chola", None, "Chancla", "Calzado ligero para estar en casa o ir a la playa. Antes también era el de lona con suela de esparto.", "ropa", {"objeto", "persona"}),
     ("perenquén", "perinquén", "Salamanquesa", "Reptil pequeño, más que el lagarto, que se pega a paredes y techos de las casas.", "animal"),
     ("cambullón", None, "Venta de mercancías en los barcos del puerto", "Comercio, a veces casi ilegal, con los tripulantes de barcos extranjeros atracados o fondeados.", "comercio"),
     ("bochinche", None, "Bar o casa de comidas popular", "Sitio sencillo donde se sirven comidas típicas y vino del país.", "lugar"),
     ("timple", None, "Guitarra pequeña de sonido agudo", "Instrumento típico de cuatro o cinco cuerdas que acompaña a la guitarra en el folclore canario.", "musica"),
     ("fleje", None, "Un montón, gran cantidad", "Un fleje de gente, un fleje de cosas. También es un haz o fajo.", "cantidad"),
-    ("tenderete", None, "Fiesta con comida, bebida y cantos", "Ir de tenderete es irse de juerga.", "fiesta"),
+    ("tenderete", None, "Fiesta con comida, bebida y cantos", "Ir de tenderete es irse de juerga.", "musica-fiesta"),
     ("jilorio", None, "Hambre", "El malestar en el estómago que dan las ganas de comer.", "cuerpo"),
     ("enchumbar", None, "Empapar de agua", "Llegar enchumbado es llegar calado hasta los huesos.", "accion-agua"),
     ("jable", None, "Arena", "Según la isla, arena blanca de playa, arena volcánica o terreno de cultivo cubierto de arena.", "terreno"),
@@ -58,7 +60,7 @@ PALABRAS = [
     ("cambado", None, "De piernas torcidas", "También se dice de quien está encorvado o jorobado.", "cuerpo-forma"),
     ("arretranco", None, "Trasto viejo que estorba", "También, de forma despectiva, una persona despreciable.", "objeto"),
     ("gofio", None, "Harina de grano tostado", "Harina de millo, trigo, cebada u otros granos tostados.", "comida"),
-    ("enyesque", None, "Tapa o aperitivo", "Lo que se pone para acompañar la bebida: queso, aceitunas, almendras…", "comida"),
+    ("enyesque", None, "Tapa o aperitivo", "Lo que se pone para acompañar la bebida: queso, aceitunas, almendras…", "comida", {"cantidad"}),
     ("rebenque", None, "Látigo", "También es un juego infantil, en Lanzarote y Tenerife, en el que se busca un látigo escondido.", "objeto-golpe"),
     ("malpaís", None, "Terreno cubierto de lava", "Terreno de lava o materiales volcánicos, como los de Lanzarote.", "terreno"),
     ("tafeña", None, "Millo o trigo tostado para picar", "Grano tostado que se aparta para comerlo como golosina.", "comida"),
@@ -70,11 +72,10 @@ PALABRAS = [
     ("boliche", None, "Canica", "Bolita de barro, vidrio u otro material duro, y el juego de lanzarlas.", "juego"),
     ("piña", None, "Puñetazo", "También es la mazorca del millo y el racimo de plátanos.", "pelea"),
     ("solajero", None, "Sol fuerte del mediodía", "El sol que pega a mediodía y da insolaciones.", "tiempo"),
-    ("cachorro", None, "Persona alta y corpulenta", "Alguien fuerte y grande. También se llama así al mero pequeño.", "persona"),
     ("chinijo", None, "Niño pequeño", "Palabra de Lanzarote; también se dice de las cosas pequeñas, como el Archipiélago Chinijo.", "persona-nino"),
     ("golisnear", None, "Curiosear, fisgonear", "Se suele pronunciar «golisniar».", "accion-mirar"),
     ("fotingo", None, "Coche viejo y destartalado", "Familiarmente, cualquier coche.", "transporte"),
-    ("pírgano", None, "Nervio de la hoja de palmera", "Se usaba para palos de escoba y en cestería. También se dice de una persona alta y flaca.", "planta"),
+    ("pírgano", None, "Nervio de la hoja de palmera", "Se usaba para palos de escoba y en cestería. También se dice de una persona alta y flaca.", "planta", {"persona"}),
     ("bernegal", None, "Vasija que recoge el agua de la destiladera", "Recipiente de barro que recibe el agua filtrada por la piedra de destilar.", "vasija"),
     ("lebrillo", None, "Barreño de barro para amasar", "Vasija más ancha por arriba que por abajo, para amasar el gofio o fregar la loza.", "vasija"),
     ("gánigo", None, "Vasija de barro de origen aborigen", "Recipiente de barro cocido de tradición prehispánica, a menudo de forma semiesférica.", "vasija"),
@@ -84,7 +85,7 @@ PALABRAS = [
     ("burgado", None, "Caracol de mar pequeño", "Caracol marino comestible, de concha oscura jaspeada de blanco.", "animal-mar"),
     ("cherne", None, "Pescado de roca de gran tamaño", "Pez pardo de los fondos rocosos profundos.", "animal-mar"),
     ("guirre", None, "Alimoche, ave rapaz", "Ave carroñera de pecho blanco, la subespecie canaria del alimoche.", "pajaro"),
-    ("alpispa", None, "Pájaro de pecho amarillo y cola larga", "Pájaro de lugares húmedos que mueve la cola sin parar.", "pajaro"),
+    ("alpispa", None, "Pájaro de pecho amarillo y cola larga", "Pájaro de lugares húmedos que mueve la cola sin parar.", "pajaro", {"persona"}),
     ("capirote", None, "Pájaro de cabeza negra", "Pájaro cantor de la laurisilva, los cultivos y los jardines.", "pajaro"),
     ("magarza", None, "Margarita silvestre", "Varias especies endémicas de margaritas, muy usadas como plantas ornamentales.", "planta"),
     ("tabaiba", None, "Arbusto de terrenos secos y volcánicos", "Varias especies de euforbias ramificadas de las zonas bajas de las islas.", "planta"),
@@ -113,7 +114,21 @@ def busca(palabra):
     plano = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cuerpo)))
     m = re.search(r"Resultado de la búsqueda en el DBC (.*?) Conoce el léxico", plano)
     encontrada = bool(m) and "No se ha encontrado la palabra" not in m.group(1)
-    return url, encontrada
+    return url, encontrada, (m.group(1) if encontrada else "")
+
+
+VACIAS = set("para como cosa algo algun alguna persona personas que con del los las una uno unos sobre muy mas por "
+             "entre otro otra cuando desde hasta tiene hace pequeno pequena grande gran forma hacia".split())
+
+
+def sin_tildes(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def choca(opcion, definicion):
+    """¿Alguna palabra con contenido de la opción aparece en la entrada completa del diccionario?"""
+    texto = sin_tildes(definicion)
+    return any(w[:5] in texto for w in re.findall(r"[a-zñ]+", sin_tildes(opcion)) if len(w) >= 4 and w not in VACIAS)
 
 
 def slug(texto):
@@ -124,12 +139,13 @@ def slug(texto):
 def main():
     consulta = "consultado el " + HOY.strftime("%d/%m/%Y")
     validas = []
-    for palabra, termino, corto, largo, grupo in PALABRAS:
-        url, ok = busca(termino or palabra)
+    for palabra, termino, corto, largo, grupo, *resto in PALABRAS:
+        url, ok, definicion = busca(termino or palabra)
         if not ok:
             print("FUERA (no está en el diccionario):", palabra)
             continue
-        validas.append(dict(palabra=palabra, url=url, corto=corto, largo=largo, grupo=grupo))
+        validas.append(dict(palabra=palabra, url=url, corto=corto, largo=largo, grupo=grupo,
+                            evitar=resto[0] if resto else set(), definicion=definicion))
         time.sleep(0.8)
     assert len({v["corto"] for v in validas}) == len(validas), "dos palabras con el mismo significado corto"
 
@@ -137,7 +153,9 @@ def main():
     for v in validas:
         rnd = random.Random(hashlib.sha256(v["palabra"].encode()).hexdigest())   # mismas opciones en cada generación
         base = v["grupo"].split("-")[0]
-        otras = [o["corto"] for o in validas if o["grupo"].split("-")[0] != base]
+        prohibidos = {base} | set(v["evitar"])
+        otras = [o["corto"] for o in validas
+                 if o["grupo"].split("-")[0] not in prohibidos and not choca(o["corto"], v["definicion"])]
         opciones = rnd.sample(otras, 3) + [v["corto"]]
         rnd.shuffle(opciones)
         preguntas.append({
