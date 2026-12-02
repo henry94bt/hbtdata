@@ -13,7 +13,8 @@
      copiar/<prompt|enlace>/<recurso>        botones de /recursos/
      filtro/<campo>/<valor>                  filtros de /recursos/
      juego-empieza/<juego>/<reto|libre>      botón de empezar (reto del día o partida libre)
-     juego-fin/<juego>/<resultado>           pantalla final (lo envían test.js y donde.js)
+     juego-fin/<juego>/<resultado>           pantalla final (lo envían los cinco juegos)
+     juego-comparte/<juego>/<canal>          compartir el resultado: imagen, texto, copia, descarga o retar
      salida/<web o correo>                   enlace a otra web
      descarga/<archivo>                      PDF
      profundidad/<página>/<25|50|75|100>     cuánto se baja */

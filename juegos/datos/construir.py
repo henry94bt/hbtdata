@@ -273,11 +273,77 @@ def preguntas(pob, sup):
                    ["Artenara", "Tejeda", "Valleseco", "Agaete"], gc_menos,
                    f"{gc_menos}, con {miles(muni[gc_menos])} habitantes. Tejeda tiene {miles(muni['Tejeda'])}.", F_INE),
     ]
+    q += preguntas_municipales(muni, smuni, ISLA_DE, F_INE, F_SUP)
     # comprobaciones de las respuestas fijas
     assert len(muni) == 88
     assert 78 < dos_grandes < 85
     assert 2.15e6 < total < 2.35e6
     return q
+
+
+# ---------------------------------------------------------------- más preguntas del test (solo con datos municipales)
+# Se añaden al test para que el reto diario tarde más en repetir preguntas (con 32 se repetían cada 2-3 días).
+# Solo usan el Padrón del INE y la superficie del ISTAC por municipio, así que también se pueden regenerar sin red
+# a partir de municipios-canarias.json:  python3 juegos/datos/construir.py municipales
+
+def preguntas_municipales(muni, smuni, isla_de, f_ine, f_sup):
+    sup = {k.lower(): v for k, v in smuni.items()}
+    S = lambda m: sup[m.lower()]
+
+    def isla(id_, m):
+        return {"id": id_, "tipo": "isla", "enunciado": f"¿En qué isla está el municipio de {m}?", "opciones": ORDEN_ISLAS,
+                "correcta": isla_de[m], "dato": f"{m} está en {isla_de[m]}. Tiene {miles(muni[m])} habitantes.", "fuente": f_ine}
+
+    def mm(id_, a, b, medida):
+        if medida == "habitantes":
+            va, vb, fmt, f, txt = muni[a], muni[b], (lambda v: miles(v) + " hab."), f_ine, "habitantes"
+        else:
+            va, vb, fmt, f, txt = S(a), S(b), km2, f_sup, "superficie"
+        assert va != vb, (a, b)
+        return {"id": id_, "tipo": "masmenos", "enunciado": f"¿{a} tiene más o menos {txt} que {b}?",
+                "a": {"nombre": a, "valor": va, "texto": fmt(va)}, "b": {"nombre": b, "valor": vb, "texto": fmt(vb)},
+                "correcta": "mas" if va > vb else "menos", "dato": f"{a}: {fmt(va)} · {b}: {fmt(vb)}", "fuente": f}
+
+    def ordena(id_, enunciado, nombres, medida):
+        vals = [muni[n] if medida == "habitantes" else S(n) for n in nombres]
+        assert len(set(vals)) == len(vals), nombres
+        fmt = (lambda v: miles(v) + " hab.") if medida == "habitantes" else km2
+        return {"id": id_, "tipo": "ordena", "enunciado": enunciado, "orden": "desc",
+                "elementos": [{"nombre": n, "valor": v, "texto": fmt(v)} for n, v in zip(nombres, vals)],
+                "fuente": f_ine if medida == "habitantes" else f_sup}
+
+    def mayor(id_, isla_, opciones):
+        de_isla = [m for m in muni if isla_de.get(m) == isla_]
+        top = max(de_isla, key=lambda m: muni[m])
+        assert top in opciones and all(isla_de[o] == isla_ for o in opciones), (isla_, opciones)
+        seg = sorted(de_isla, key=lambda m: -muni[m])[1]
+        return {"id": id_, "tipo": "opciones", "enunciado": f"¿Qué municipio de {isla_} tiene más habitantes?", "opciones": opciones,
+                "correcta": top, "dato": f"{top}, con {miles(muni[top])} habitantes. Le sigue {seg}, con {miles(muni[seg])}.", "fuente": f_ine}
+
+    return [
+        isla("mi-tazacorte", "Tazacorte"), isla("mi-tuineje", "Tuineje"), isla("mi-haria", "Haría"),
+        isla("mi-vallehermoso", "Vallehermoso"), isla("mi-frontera", "Frontera"), isla("mi-arico", "Arico"),
+        isla("mi-agaete", "Agaete"), isla("mi-tinajo", "Tinajo"), isla("mi-garafia", "Garafía"), isla("mi-antigua", "Antigua"),
+
+        mm("mm-ingenio", "Ingenio", "Arrecife", "habitantes"),
+        mm("mm-llanos", "Los Llanos de Aridane", "Santa Cruz de la Palma", "habitantes"),
+        mm("mm-puertocruz", "Puerto de la Cruz", "Gáldar", "habitantes"),
+        mm("mm-granadilla", "Granadilla de Abona", "Telde", "habitantes"),
+        mm("mm-oliva", "La Oliva", "Pájara", "habitantes"),
+        mm("mm-mogan", "Mogán", "Agüimes", "habitantes"),
+        mm("mm-teguise", "Teguise", "Tías", "habitantes"),
+        mm("mm-valverde", "Valverde", "Frontera", "habitantes"),
+        mm("mm-tejeda-sup", "Tejeda", "Telde", "superficie"),
+        mm("mm-puertocruz-sup", "Puerto de la Cruz", "Arrecife", "superficie"),
+
+        ordena("or-lanzarote", "Ordena estos municipios de Lanzarote de más a menos habitantes", ["Teguise", "Tías", "San Bartolomé", "Yaiza"], "habitantes"),
+        ordena("or-lapalma", "Ordena estos municipios de La Palma de más a menos habitantes", ["Los Llanos de Aridane", "El Paso", "Breña Alta", "Tazacorte"], "habitantes"),
+        ordena("or-fuerte-sup", "Ordena estos municipios de Fuerteventura de más a menos superficie", ["Pájara", "La Oliva", "Puerto del Rosario", "Tuineje"], "superficie"),
+
+        mayor("op-mayor-lanzarote", "Lanzarote", ["Arrecife", "Teguise", "Tías", "Yaiza"]),
+        mayor("op-mayor-lapalma", "La Palma", ["Los Llanos de Aridane", "Santa Cruz de la Palma", "El Paso", "Breña Alta"]),
+        mayor("op-mayor-fuerteventura", "Fuerteventura", ["Puerto del Rosario", "La Oliva", "Pájara", "Antigua"]),
+    ]
 
 
 # ---------------------------------------------------------------- sitios del mapa
@@ -421,6 +487,20 @@ FILTROS_ISLA = [
 if __name__ == "__main__":
     import sys
     partes = set(sys.argv[1:]) or {"preguntas", "sitios", "islas", "municipios"}
+    if partes == {"municipales"}:
+        # Sin red: rehace las preguntas municipales del test a partir de municipios-canarias.json.
+        mun = json.load(open(os.path.join(AQUI, "municipios-canarias.json"), encoding="utf-8"))
+        test = json.load(open(os.path.join(AQUI, "preguntas-canarias.json"), encoding="utf-8"))
+        muni = {m["nombre"]: m["habitantes"] for m in mun["municipios"]}
+        smuni = {m["nombre"]: m["superficie"] for m in mun["municipios"]}
+        isla_de = {m["nombre"]: m["isla"] for m in mun["municipios"]}
+        f_ine = dict(mun["fuente"]); f_sup = dict(mun["fuente_superficie"], nombre="ISTAC · Superficie (las islas incluyen sus islotes)")
+        nuevas = preguntas_municipales(muni, smuni, isla_de, f_ine, f_sup)
+        ids = {q["id"] for q in nuevas}
+        assert not ids & {q["id"] for q in test["preguntas"] if q["id"] not in ids} - ids
+        test["preguntas"] = [q for q in test["preguntas"] if q["id"] not in ids] + nuevas
+        guarda("preguntas-canarias.json", test)
+        sys.exit(0)
     pob, sup = poblacion(), superficie()
     if "municipios" in partes:
         guarda("municipios-canarias.json", municipios(pob, sup))

@@ -765,6 +765,589 @@
     "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
     "fecha": "1 de enero de 2025"
    }
+  },
+  {
+   "id": "mi-tazacorte",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Tazacorte?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "La Palma",
+   "dato": "Tazacorte está en La Palma. Tiene 4.549 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-tuineje",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Tuineje?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Fuerteventura",
+   "dato": "Tuineje está en Fuerteventura. Tiene 16.834 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-haria",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Haría?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Lanzarote",
+   "dato": "Haría está en Lanzarote. Tiene 5.623 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-vallehermoso",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Vallehermoso?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "La Gomera",
+   "dato": "Vallehermoso está en La Gomera. Tiene 2.938 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-frontera",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Frontera?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "El Hierro",
+   "dato": "Frontera está en El Hierro. Tiene 4.660 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-arico",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Arico?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Tenerife",
+   "dato": "Arico está en Tenerife. Tiene 9.505 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-agaete",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Agaete?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Gran Canaria",
+   "dato": "Agaete está en Gran Canaria. Tiene 5.683 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-tinajo",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Tinajo?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Lanzarote",
+   "dato": "Tinajo está en Lanzarote. Tiene 6.939 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-garafia",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Garafía?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "La Palma",
+   "dato": "Garafía está en La Palma. Tiene 2.015 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-antigua",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Antigua?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Fuerteventura",
+   "dato": "Antigua está en Fuerteventura. Tiene 14.164 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-ingenio",
+   "tipo": "masmenos",
+   "enunciado": "¿Ingenio tiene más o menos habitantes que Arrecife?",
+   "a": {
+    "nombre": "Ingenio",
+    "valor": 32905,
+    "texto": "32.905 hab."
+   },
+   "b": {
+    "nombre": "Arrecife",
+    "valor": 70811,
+    "texto": "70.811 hab."
+   },
+   "correcta": "menos",
+   "dato": "Ingenio: 32.905 hab. · Arrecife: 70.811 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-llanos",
+   "tipo": "masmenos",
+   "enunciado": "¿Los Llanos de Aridane tiene más o menos habitantes que Santa Cruz de la Palma?",
+   "a": {
+    "nombre": "Los Llanos de Aridane",
+    "valor": 20582,
+    "texto": "20.582 hab."
+   },
+   "b": {
+    "nombre": "Santa Cruz de la Palma",
+    "valor": 15690,
+    "texto": "15.690 hab."
+   },
+   "correcta": "mas",
+   "dato": "Los Llanos de Aridane: 20.582 hab. · Santa Cruz de la Palma: 15.690 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-puertocruz",
+   "tipo": "masmenos",
+   "enunciado": "¿Puerto de la Cruz tiene más o menos habitantes que Gáldar?",
+   "a": {
+    "nombre": "Puerto de la Cruz",
+    "valor": 31137,
+    "texto": "31.137 hab."
+   },
+   "b": {
+    "nombre": "Gáldar",
+    "valor": 25108,
+    "texto": "25.108 hab."
+   },
+   "correcta": "mas",
+   "dato": "Puerto de la Cruz: 31.137 hab. · Gáldar: 25.108 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-granadilla",
+   "tipo": "masmenos",
+   "enunciado": "¿Granadilla de Abona tiene más o menos habitantes que Telde?",
+   "a": {
+    "nombre": "Granadilla de Abona",
+    "valor": 58752,
+    "texto": "58.752 hab."
+   },
+   "b": {
+    "nombre": "Telde",
+    "valor": 104168,
+    "texto": "104.168 hab."
+   },
+   "correcta": "menos",
+   "dato": "Granadilla de Abona: 58.752 hab. · Telde: 104.168 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-oliva",
+   "tipo": "masmenos",
+   "enunciado": "¿La Oliva tiene más o menos habitantes que Pájara?",
+   "a": {
+    "nombre": "La Oliva",
+    "valor": 30022,
+    "texto": "30.022 hab."
+   },
+   "b": {
+    "nombre": "Pájara",
+    "valor": 21570,
+    "texto": "21.570 hab."
+   },
+   "correcta": "mas",
+   "dato": "La Oliva: 30.022 hab. · Pájara: 21.570 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-mogan",
+   "tipo": "masmenos",
+   "enunciado": "¿Mogán tiene más o menos habitantes que Agüimes?",
+   "a": {
+    "nombre": "Mogán",
+    "valor": 21172,
+    "texto": "21.172 hab."
+   },
+   "b": {
+    "nombre": "Agüimes",
+    "valor": 33800,
+    "texto": "33.800 hab."
+   },
+   "correcta": "menos",
+   "dato": "Mogán: 21.172 hab. · Agüimes: 33.800 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-teguise",
+   "tipo": "masmenos",
+   "enunciado": "¿Teguise tiene más o menos habitantes que Tías?",
+   "a": {
+    "nombre": "Teguise",
+    "valor": 24027,
+    "texto": "24.027 hab."
+   },
+   "b": {
+    "nombre": "Tías",
+    "valor": 21613,
+    "texto": "21.613 hab."
+   },
+   "correcta": "mas",
+   "dato": "Teguise: 24.027 hab. · Tías: 21.613 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-valverde",
+   "tipo": "masmenos",
+   "enunciado": "¿Valverde tiene más o menos habitantes que Frontera?",
+   "a": {
+    "nombre": "Valverde",
+    "valor": 5338,
+    "texto": "5.338 hab."
+   },
+   "b": {
+    "nombre": "Frontera",
+    "valor": 4660,
+    "texto": "4.660 hab."
+   },
+   "correcta": "mas",
+   "dato": "Valverde: 5.338 hab. · Frontera: 4.660 hab.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mm-tejeda-sup",
+   "tipo": "masmenos",
+   "enunciado": "¿Tejeda tiene más o menos superficie que Telde?",
+   "a": {
+    "nombre": "Tejeda",
+    "valor": 103.86,
+    "texto": "103,86 km²"
+   },
+   "b": {
+    "nombre": "Telde",
+    "valor": 100.33,
+    "texto": "100,33 km²"
+   },
+   "correcta": "mas",
+   "dato": "Tejeda: 103,86 km² · Telde: 100,33 km²",
+   "fuente": {
+    "nombre": "ISTAC · Superficie (las islas incluyen sus islotes)",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "mm-puertocruz-sup",
+   "tipo": "masmenos",
+   "enunciado": "¿Puerto de la Cruz tiene más o menos superficie que Arrecife?",
+   "a": {
+    "nombre": "Puerto de la Cruz",
+    "valor": 8.83,
+    "texto": "8,83 km²"
+   },
+   "b": {
+    "nombre": "Arrecife",
+    "valor": 24.28,
+    "texto": "24,28 km²"
+   },
+   "correcta": "menos",
+   "dato": "Puerto de la Cruz: 8,83 km² · Arrecife: 24,28 km²",
+   "fuente": {
+    "nombre": "ISTAC · Superficie (las islas incluyen sus islotes)",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "or-lanzarote",
+   "tipo": "ordena",
+   "enunciado": "Ordena estos municipios de Lanzarote de más a menos habitantes",
+   "orden": "desc",
+   "elementos": [
+    {
+     "nombre": "Teguise",
+     "valor": 24027,
+     "texto": "24.027 hab."
+    },
+    {
+     "nombre": "Tías",
+     "valor": 21613,
+     "texto": "21.613 hab."
+    },
+    {
+     "nombre": "San Bartolomé",
+     "valor": 19551,
+     "texto": "19.551 hab."
+    },
+    {
+     "nombre": "Yaiza",
+     "valor": 18842,
+     "texto": "18.842 hab."
+    }
+   ],
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "or-lapalma",
+   "tipo": "ordena",
+   "enunciado": "Ordena estos municipios de La Palma de más a menos habitantes",
+   "orden": "desc",
+   "elementos": [
+    {
+     "nombre": "Los Llanos de Aridane",
+     "valor": 20582,
+     "texto": "20.582 hab."
+    },
+    {
+     "nombre": "El Paso",
+     "valor": 8290,
+     "texto": "8.290 hab."
+    },
+    {
+     "nombre": "Breña Alta",
+     "valor": 7487,
+     "texto": "7.487 hab."
+    },
+    {
+     "nombre": "Tazacorte",
+     "valor": 4549,
+     "texto": "4.549 hab."
+    }
+   ],
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "or-fuerte-sup",
+   "tipo": "ordena",
+   "enunciado": "Ordena estos municipios de Fuerteventura de más a menos superficie",
+   "orden": "desc",
+   "elementos": [
+    {
+     "nombre": "Pájara",
+     "valor": 384.94,
+     "texto": "384,94 km²"
+    },
+    {
+     "nombre": "La Oliva",
+     "valor": 355.33,
+     "texto": "355,33 km²"
+    },
+    {
+     "nombre": "Puerto del Rosario",
+     "valor": 290.77,
+     "texto": "290,77 km²"
+    },
+    {
+     "nombre": "Tuineje",
+     "valor": 276.3,
+     "texto": "276,30 km²"
+    }
+   ],
+   "fuente": {
+    "nombre": "ISTAC · Superficie (las islas incluyen sus islotes)",
+    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
+    "fecha": "2024"
+   }
+  },
+  {
+   "id": "op-mayor-lanzarote",
+   "tipo": "opciones",
+   "enunciado": "¿Qué municipio de Lanzarote tiene más habitantes?",
+   "opciones": [
+    "Arrecife",
+    "Teguise",
+    "Tías",
+    "Yaiza"
+   ],
+   "correcta": "Arrecife",
+   "dato": "Arrecife, con 70.811 habitantes. Le sigue Teguise, con 24.027.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "op-mayor-lapalma",
+   "tipo": "opciones",
+   "enunciado": "¿Qué municipio de La Palma tiene más habitantes?",
+   "opciones": [
+    "Los Llanos de Aridane",
+    "Santa Cruz de la Palma",
+    "El Paso",
+    "Breña Alta"
+   ],
+   "correcta": "Los Llanos de Aridane",
+   "dato": "Los Llanos de Aridane, con 20.582 habitantes. Le sigue Santa Cruz de la Palma, con 15.690.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "op-mayor-fuerteventura",
+   "tipo": "opciones",
+   "enunciado": "¿Qué municipio de Fuerteventura tiene más habitantes?",
+   "opciones": [
+    "Puerto del Rosario",
+    "La Oliva",
+    "Pájara",
+    "Antigua"
+   ],
+   "correcta": "Puerto del Rosario",
+   "dato": "Puerto del Rosario, con 46.150 habitantes. Le sigue La Oliva, con 30.022.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
   }
  ]
 }

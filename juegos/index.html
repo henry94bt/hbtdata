@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos con datos de Canarias · hbtdata</title>
-<meta name="description" content="Juegos cortos con datos oficiales de Canarias: un test sobre las islas y un juego de mapa para localizar pueblos, roques y playas. Cada dato con su fuente y su fecha. Sin registro y sin cookies.">
+<meta name="description" content="Cinco juegos diarios con datos oficiales de Canarias: test, mapa, municipios, canarismos y cifras. Cada día el mismo reto para todo el mundo, con ranking diario y semanal. Sin registro y sin cookies.">
 <link rel="canonical" href="https://hbtdata.es/juegos/">
-<meta property="og:title" content="Juegos con datos de Canarias · hbtdata">
-<meta property="og:description" content="Un test sobre las islas y un juego de mapa, con datos oficiales y una tarjeta con tu resultado para retar a quien quieras.">
+<meta property="og:title" content="Retos diarios de Canarias · hbtdata">
+<meta property="og:description" content="Cinco juegos, el mismo reto para todo el mundo y un solo intento al día. ¿Quién de tu grupo sabe más de las islas?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hbtdata.es/juegos/">
 <meta property="og:image" content="https://hbtdata.es/assets/og-juegos.png">
@@ -30,7 +30,7 @@
       "url": "https://hbtdata.es/juegos/",
       "inLanguage": "es",
       "image": "https://hbtdata.es/assets/og-juegos.png",
-      "description": "Juegos cortos con datos oficiales de Canarias: un test sobre las islas y un juego de mapa.",
+      "description": "Cinco juegos diarios con datos oficiales de Canarias, con reto del día y ranking.",
       "author": { "@id": "https://hbtdata.es/#person" },
       "isPartOf": { "@id": "https://hbtdata.es/#website" },
       "hasPart": [
@@ -149,10 +149,15 @@
       <div>
         <p class="mono"><b>//juegos</b> &nbsp;Datos de Canarias</p>
         <h1 class="titular">Juegos con cosas de aquí.</h1>
-        <p class="entrada">Juegos cortos para poner a prueba lo que sabes de las islas. Los datos son oficiales y cada respuesta trae su fuente. Al final te llevas una tarjeta con tu resultado para retar a quien quieras.</p>
+        <p class="entrada">Cinco juegos cortos para poner a prueba lo que sabes de las islas. Cada día, el mismo reto para todo el mundo y un solo intento, con ranking diario y semanal. Los datos son oficiales y cada respuesta trae su fuente.</p>
         <div class="acciones">
-          <a class="pildora llena" href="test/">Hacer el test</a>
-          <a class="enlace" href="donde-esta/">Jugar con el mapa</a>
+          <a class="pildora llena" href="#juegos" data-ir-retos>Ver los retos de hoy</a>
+          <a class="enlace" href="#ranking">Quién va primero</a>
+        </div>
+        <div class="retos-hoy" data-retos-hoy hidden>
+          <p class="mono"><b>//hoy</b> &nbsp;<span data-retos-titulo></span></p>
+          <ol class="casillas-hoy" data-retos-lista></ol>
+          <p class="retos-nota" data-retos-nota></p>
         </div>
         <ul class="sellos mono">
           <li>Datos oficiales</li>
@@ -315,13 +320,46 @@
 <script src="../assets/juegos/comun.js"></script>
 <script src="../assets/juegos/ranking.js"></script>
 <script>
-// Ranking de hoy de cada juego. Si el servidor no responde, la sección no se enseña.
-fetch('/api/ranking?juego=test&periodo=dia').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-  document.getElementById('ranking').hidden = false;
-  [].forEach.call(document.querySelectorAll('[data-ranking-juego]'), function (n) {
-    window.Ranking.pinta(n, { juego: n.dataset.rankingJuego, inicial: n.dataset.rankingJuego === 'test' ? { dia: d } : null });
+// Retos de hoy: lo que este navegador ya jugó (sin llamar al servidor) y el ranking de los cinco juegos en una sola petición.
+(function () {
+  'use strict';
+  var J = window.Juegos, R = window.Ranking;
+  if (!J || !R) return;
+  var JUEGOS = [['test', 'Test de Canarias'], ['donde-esta', '¿Dónde está?'], ['mas-o-menos', '¿Más o menos?'], ['canarismos', 'Canarismos'], ['cuanto-crees', '¿Cuánto crees?']];
+  var hoy = J.hoy(), n = J.numeroReto(hoy), hechos = 0;
+  var caja = document.querySelector('[data-retos-hoy]'), lista = caja.querySelector('[data-retos-lista]');
+  JUEGOS.forEach(function (x) {
+    var g = R.retoGuardado(x[0], hoy);
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = x[0] + '/'; a.className = g ? 'hecho' : '';
+    a.innerHTML = '<span class="nombre"></span><span class="estado mono"></span>';
+    a.children[0].textContent = x[1];
+    a.children[1].textContent = g ? R.valor(x[0], g.puntos) : 'Pendiente';
+    li.appendChild(a); lista.appendChild(li);
+    if (g) {
+      hechos++;
+      var tarjeta = document.querySelector('.juego[href="' + x[0] + '/"] .pie .pildora');
+      if (tarjeta) { tarjeta.textContent = 'Hecho: ' + R.valor(x[0], g.puntos); tarjeta.classList.remove('llena'); }
+    }
   });
-}).catch(function () {});
+  caja.querySelector('[data-retos-titulo]').textContent = (n ? 'Reto #' + n : 'Retos de hoy') + ' · llevas ' + hechos + ' de 5';
+  var racha = R.lee('hbt-racha'), nota = '';
+  if (racha && racha.racha > 0 && (racha.fecha === hoy || racha.fecha === J.sumaDias(hoy, -1))) nota = 'Racha: ' + racha.racha + (racha.racha === 1 ? ' día' : ' días seguidos') + (racha.fecha === hoy || hechos ? '.' : '. Juega uno hoy para no perderla.');
+  else nota = hechos === 5 ? 'Los cinco hechos. Mañana, más.' : 'Los retos cambian a medianoche (hora de Canarias).';
+  caja.querySelector('[data-retos-nota]').textContent = nota;
+  if (R.jugador()) caja.appendChild(R.lineaJugador());
+  caja.hidden = false;
+
+  fetch('/api/ranking?juego=todos&periodo=dia', { headers: { accept: 'application/json' } })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      document.getElementById('ranking').hidden = false;
+      [].forEach.call(document.querySelectorAll('[data-ranking-juego]'), function (nodo) {
+        var j = nodo.dataset.rankingJuego, t = d.juegos[j] || { top: [], total: 0 };
+        R.pinta(nodo, { juego: j, sinJugador: true, inicial: { dia: { juego: j, periodo: 'dia', fecha: d.fecha, semana: d.semana, numero: d.numero, numeroSemana: d.numeroSemana, total: t.total, top: t.top, yo: null } } });
+      });
+    }).catch(function () {});
+})();
 </script>
 <script>
 (function () {

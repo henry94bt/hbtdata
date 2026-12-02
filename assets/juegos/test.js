@@ -36,7 +36,7 @@
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var datos = null, islas = null, partida = [], k = 0, aciertos = [], estado = null;
-  var modo = 'libre', retoHoy = null, respuestas = {};      // modo «reto»: las mismas preguntas para todos, cuenta para el ranking
+  var modo = 'libre', retoHoy = null, respuestas = {}, resultado = null;      // modo «reto»: las mismas preguntas para todos, cuenta para el ranking
   var R = window.Ranking;
 
   // ---------- carga ----------
@@ -73,7 +73,7 @@
       partida = r.ids.map(function (id) { return porId[id]; }).filter(Boolean);
     } else partida = eligePartida();
     k = 0; aciertos = [];
-    if (el.etiqueta) el.etiqueta.textContent = modo === 'reto' ? 'Reto del ' + R.fechaCorta(r.fecha) : 'Partida libre';
+    if (el.etiqueta) el.etiqueta.textContent = modo === 'reto' ? R.nombreReto(r.fecha) : 'Partida libre';
     el.progreso.innerHTML = partida.map(function () { return '<i></i>'; }).join('');
     muestra('pregunta');
     pregunta();
@@ -305,11 +305,11 @@
     muestra('final');
     if (window.hbtMedir) window.hbtMedir('juego_fin', { juego: JUEGO, resultado: n + '/' + total });
     var casillas = aciertos.map(Boolean);
-    var titulo = modo === 'reto' ? datos.titulo + ' · reto del ' + R.fechaCorta(retoHoy.fecha) : datos.titulo;
-    var texto = titulo + ': ' + n + '/' + total + ' · ' + nivel.titulo + '\n' + casillas.map(function (c) { return c ? '🟧' : '⬛'; }).join('') + '\n¿Y tú cuánto sabes?';
+    var base = resultado = { titulo: datos.titulo, fecha: modo === 'reto' ? retoHoy.fecha : null, linea: n + '/' + total,
+      cuadricula: casillas.map(function (c) { return c ? '🟧' : '⬛'; }).join(''), cierre: modo === 'reto' ? null : nivel.titulo + '. ¿Y tú cuánto sabes?' };
     J.fuentesListas().then(function () {
-      var cv = J.tarjeta({ juego: modo === 'reto' ? datos.titulo + ' · ' + R.fechaCorta(retoHoy.fecha) : datos.titulo, marcador: String(n), de: '/' + total, nivel: nivel.titulo, casillas: casillas, url: datos.url, dibujo: islas ? dibujaIslas : null });
-      J.compartir({ lienzo: cv, texto: texto, url: datos.url, archivo: (JUEGO === 'test' ? 'test-de-canarias' : JUEGO) + '-' + n + '-de-' + total + '.png', nodo: el.compartir });
+      var cv = J.tarjeta({ juego: modo === 'reto' ? datos.titulo + ' · ' + R.nombreReto(retoHoy.fecha) : datos.titulo, marcador: String(n), de: '/' + total, nivel: nivel.titulo, casillas: casillas, url: datos.url, dibujo: islas ? dibujaIslas : null });
+      J.compartir({ lienzo: cv, juego: JUEGO, texto: function () { return J.textoResultado(base); }, reto: function () { return J.textoReto(base); }, url: datos.url, archivo: (JUEGO === 'test' ? 'test-de-canarias' : JUEGO) + '-' + n + '-de-' + total + '.png', nodo: el.compartir });
     });
     el.marcador.focus({ preventScroll: true });
     if (modo === 'reto') envia(); else el.bloqueRanking.hidden = true;
@@ -317,30 +317,25 @@
 
   // ---------- ranking ----------
   function envia() {
-    el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.ranking.innerHTML = '';
-    el.mensajeRanking.textContent = 'Guardando tu resultado…';
-    R.enviar(JUEGO, retoHoy.token, respuestas).then(function (r) {
-      el.mensajeRanking.textContent = 'Quedas ' + r.dia.yo.puesto + 'º de ' + r.dia.total + ' hoy y ' + r.semana.yo.puesto + 'º esta semana.';
-      R.pinta(el.ranking, { juego: JUEGO, inicial: { dia: r.dia, semana: r.semana } });
-      R.preparaBoton(el.reto, JUEGO, function (x) { empieza('reto', x); }, verRanking);
-    }).catch(function (e) {
-      if (e.message === 'cancelado') {
-        el.mensajeRanking.textContent = 'Sin alias no sales en el ranking. Puedes guardarlo ahora (el reto vale durante dos horas).';
-        el.guardar.hidden = false;
-      } else el.mensajeRanking.textContent = e.message;
-    });
+    R.guardaReto({ juego: JUEGO, reto: retoHoy, respuestas: respuestas, el: el,
+      alJugar: function (x) { empieza('reto', x); }, alVer: verRanking,
+      alGuardar: function (r) {
+        if (r.dia.yo && !r.dia.yo.tope) { resultado.puesto = r.dia.yo.puesto; resultado.total = r.dia.total; }
+        resultado.racha = r.racha;
+        R.apuntaTexto(JUEGO, r.fecha, J.textoResultado(resultado), J.textoReto(resultado), datos.url);
+      } });
   }
   function verRanking(r) {
     muestra('final');
     el.marcador.innerHTML = '<b></b><span></span>';
     el.marcador.firstChild.textContent = r.jugado.puntos; el.marcador.lastChild.textContent = '/10';
-    el.nivel.textContent = 'Reto del ' + R.fechaCorta(r.fecha) + ' hecho';
+    el.nivel.textContent = R.nombreReto(r.fecha) + ': hecho';
     el.textoNivel.textContent = 'Mañana hay otro. Mientras, puedes jugar partidas libres.';
     el.repaso.innerHTML = ''; el.compartir.hidden = true;
     el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.mensajeRanking.textContent = '';
     R.pinta(el.ranking, { juego: JUEGO });
+    R.compartirGuardado(el.bloqueRanking, JUEGO, r.fecha);
   }
-  if (el.guardar) el.guardar.addEventListener('click', envia);
 
   // Silueta de las islas en la tarjeta.
   function dibujaIslas(ctx, caja) {

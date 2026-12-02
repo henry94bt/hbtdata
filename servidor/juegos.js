@@ -1,10 +1,23 @@
 // Lógica del servidor de los juegos de hbtdata.es (Cloudflare Pages Functions + D1).
 // La usan los archivos de functions/api/. No se ejecuta en el navegador.
 //
-// Necesita en Cloudflare (Pages → hbtdata → Configuración):
+// Necesita en Cloudflare (Pages → hbtdata → Configuración), ver servidor/LEEME.md:
 //   · Enlace D1 con el nombre de variable DB.
 //   · Secreto SAL: texto largo al azar. Firma los retos, cifra las IP y decide el orden de cada día.
-// Las tablas se crean solas la primera vez (ver ESQUEMA).
+//   · Secreto ADMIN (opcional): contraseña de la página de avisos /juegos/avisos/.
+// Las tablas se crean solas la primera vez (ver ESQUEMA). Sin DB los retos se pueden jugar igual;
+// solo falla guardar la puntuación y ver el ranking.
+//
+// Presupuesto del plan gratuito (lo que hay que cuidar):
+//   · 100.000 peticiones al día a /api/ (Pages Functions). Los archivos estáticos no cuentan.
+//   · D1: 5 millones de filas leídas y 100.000 escritas al día. Por eso el ranking se lee de una tabla
+//     ya sumada (totales) con su índice y se guarda en caché 30 s (unas 11 filas por lectura), y el puesto propio
+//     lee solo las filas que van por delante (con tope). Guardar una partida escribe unas 9 filas.
+//   Cuentas aproximadas: hasta ~1.000 jugadores al día caben de sobra. Por encima, el plan Workers Paid (5 $/mes)
+//   quita los dos límites. Ver servidor/LEEME.md.
+
+export const LANZAMIENTO = '2026-12-07';       // día del Reto #1 y de la Semana 1. Si se retrasa, cambiar aquí y en assets/juegos/comun.js
+const EPOCA = '2026-11-30';                     // lunes desde el que se cuentan los ciclos sin repetir preguntas
 
 export const JUEGOS = {
   'test': { nombre: 'Test de Canarias', datos: '/juegos/datos/preguntas-canarias.json', minMs: 8000, tipo: 'quiz' },
@@ -15,27 +28,79 @@ export const JUEGOS = {
 };
 const ZONA = 'Atlantic/Canary';
 const DURACION_MAX = 2 * 60 * 60 * 1000;     // un reto empezado vale durante 2 horas
+const TOPE_PUESTO = 2000;                    // a partir de aquí el puesto propio se da como «más allá del 2.000»
 
+// ---------------------------------------------------------------- base de datos
+
+const VERSION = '2';
 const ESQUEMA = [
+  `CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`,
   `CREATE TABLE IF NOT EXISTS jugadores (
      id TEXT PRIMARY KEY, alias TEXT NOT NULL, alias_norm TEXT NOT NULL UNIQUE,
-     codigo_hash TEXT NOT NULL UNIQUE, creado TEXT NOT NULL, oculto INTEGER NOT NULL DEFAULT 0)`,
+     codigo_hash TEXT NOT NULL UNIQUE, creado TEXT NOT NULL, oculto INTEGER NOT NULL DEFAULT 0,
+     racha INTEGER NOT NULL DEFAULT 0, mejor INTEGER NOT NULL DEFAULT 0, ultimo TEXT)`,
   `CREATE TABLE IF NOT EXISTS partidas (
      jugador TEXT NOT NULL, juego TEXT NOT NULL, fecha TEXT NOT NULL, semana TEXT NOT NULL,
      puntos INTEGER NOT NULL, ms INTEGER NOT NULL, detalle TEXT, creado TEXT NOT NULL,
      PRIMARY KEY (jugador, juego, fecha))`,
-  `CREATE INDEX IF NOT EXISTS partidas_dia ON partidas (juego, fecha, puntos DESC, ms)`,
-  `CREATE INDEX IF NOT EXISTS partidas_semana ON partidas (juego, semana)`,
+  // Los índices de la versión 1 ya no se usan (el ranking sale de totales) y cada uno costaba una escritura por partida.
+  `DROP INDEX IF EXISTS partidas_dia`,
+  `DROP INDEX IF EXISTS partidas_semana`,
+  // Ranking ya sumado: una fila por juego, periodo ('dia' | 'semana'), clave (fecha o lunes) y jugador.
+  `CREATE TABLE IF NOT EXISTS totales (
+     juego TEXT NOT NULL, periodo TEXT NOT NULL, clave TEXT NOT NULL, jugador TEXT NOT NULL, alias TEXT NOT NULL,
+     oculto INTEGER NOT NULL DEFAULT 0, puntos INTEGER NOT NULL, ms INTEGER NOT NULL, dias INTEGER NOT NULL DEFAULT 1,
+     PRIMARY KEY (juego, periodo, clave, jugador))`,
+  `CREATE INDEX IF NOT EXISTS totales_orden ON totales (juego, periodo, clave, oculto, puntos DESC, ms)`,
+  `CREATE TABLE IF NOT EXISTS conteos (juego TEXT NOT NULL, periodo TEXT NOT NULL, clave TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (juego, periodo, clave))`,
   `CREATE TABLE IF NOT EXISTS limites (clave TEXT NOT NULL, fecha TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (clave, fecha))`,
+  `CREATE TABLE IF NOT EXISTS avisos (
+     id INTEGER PRIMARY KEY AUTOINCREMENT, creado TEXT NOT NULL, tipo TEXT NOT NULL, juego TEXT, pagina TEXT,
+     texto TEXT NOT NULL, contexto TEXT, navegador TEXT, alias TEXT, estado TEXT NOT NULL DEFAULT 'nuevo', nota TEXT)`,
+  `CREATE INDEX IF NOT EXISTS avisos_estado ON avisos (estado, id)`,
 ];
-let esquemaListo = false;
+// Para bases creadas con la versión 1 (sin racha y sin totales). Si la columna ya existe, el ALTER falla y no pasa nada.
+const MIGRACIONES = [
+  `ALTER TABLE jugadores ADD COLUMN racha INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE jugadores ADD COLUMN mejor INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE jugadores ADD COLUMN ultimo TEXT`,
+];
+const RELLENO = [
+  `INSERT OR IGNORE INTO totales (juego, periodo, clave, jugador, alias, oculto, puntos, ms, dias)
+     SELECT p.juego, 'dia', p.fecha, p.jugador, j.alias, j.oculto, p.puntos, p.ms, 1 FROM partidas p JOIN jugadores j ON j.id = p.jugador`,
+  `INSERT OR IGNORE INTO totales (juego, periodo, clave, jugador, alias, oculto, puntos, ms, dias)
+     SELECT p.juego, 'semana', p.semana, p.jugador, j.alias, j.oculto, SUM(p.puntos), SUM(p.ms), COUNT(*) FROM partidas p JOIN jugadores j ON j.id = p.jugador GROUP BY p.juego, p.semana, p.jugador`,
+  `INSERT OR REPLACE INTO conteos (juego, periodo, clave, n) SELECT juego, periodo, clave, COUNT(*) FROM totales GROUP BY juego, periodo, clave`,
+];
+
+let esquema = null;
+async function preparaBD(env) {
+  if (!esquema) {
+    esquema = (async () => {
+      let v = null;
+      try { v = (await env.DB.prepare(`SELECT v FROM meta WHERE k = 'version'`).first())?.v ?? null; } catch { v = null; }
+      if (v === VERSION) return;
+      await env.DB.batch(ESQUEMA.map((s) => env.DB.prepare(s)));
+      for (const m of MIGRACIONES) { try { await env.DB.prepare(m).run(); } catch { /* ya estaba */ } }
+      await env.DB.batch(RELLENO.map((s) => env.DB.prepare(s)));
+      await env.DB.prepare(`INSERT INTO meta (k, v) VALUES ('version', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v`).bind(VERSION).run();
+    })().catch((e) => { esquema = null; throw e; });
+  }
+  return esquema;
+}
+// Devuelve la base de datos lista, o lanza un fallo 503 que el navegador entiende como «temporal».
+export async function bd(env) {
+  if (!env.DB) throw new Fallo(503, 'El ranking no está configurado todavía. El juego funciona igual.');
+  await preparaBD(env);
+  return env.DB;
+}
 
 // ---------------------------------------------------------------- respuestas
 
-export function json(datos, estado = 200) {
+export function json(datos, estado = 200, cabeceras = {}) {
   return new Response(JSON.stringify(datos), {
     status: estado,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff', ...cabeceras },
   });
 }
 export class Fallo extends Error {
@@ -43,20 +108,27 @@ export class Fallo extends Error {
 }
 export async function maneja(contexto, fn) {
   try {
-    const { env } = contexto;
-    if (!env.DB || !env.SAL) throw new Fallo(503, 'El ranking no está configurado todavía.');
-    if (!esquemaListo) { await env.DB.batch(ESQUEMA.map((s) => env.DB.prepare(s))); esquemaListo = true; }
+    if (!contexto.env.SAL) throw new Fallo(503, 'El ranking no está configurado todavía. El juego funciona igual.');
     return await fn(contexto);
   } catch (e) {
     if (e instanceof Fallo) return json({ error: e.message }, e.estado);
-    console.error(e);
-    return json({ error: 'Algo falló en el servidor.' }, 500);
+    // Casi siempre es la base de datos (límite diario del plan gratuito, corte momentáneo…): se trata como temporal.
+    console.error(e && e.stack ? e.stack : e);
+    return json({ error: 'El ranking no está disponible ahora mismo. El juego funciona igual; prueba a guardar dentro de un rato.' }, 503);
   }
 }
+// Lee el cuerpo JSON de un POST. Exige JSON y mismo origen: un formulario de otra web no puede crear alias ni partidas.
 export async function cuerpo(request, max = 20000) {
+  const tipo = request.headers.get('content-type') || '';
+  if (!tipo.includes('application/json')) throw new Fallo(415, 'Formato no admitido.');
+  const origen = request.headers.get('origin');
+  if (origen && origen !== new URL(request.url).origin) throw new Fallo(403, 'Origen no permitido.');
   const texto = await request.text();
   if (texto.length > max) throw new Fallo(413, 'Demasiados datos.');
-  try { return JSON.parse(texto || '{}'); } catch { throw new Fallo(400, 'Datos mal formados.'); }
+  let d;
+  try { d = JSON.parse(texto || '{}'); } catch { throw new Fallo(400, 'Datos mal formados.'); }
+  if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Fallo(400, 'Datos mal formados.');
+  return d;
 }
 
 // ---------------------------------------------------------------- fechas (hora de Canarias)
@@ -69,17 +141,32 @@ export function semanaDe(fecha) {                       // lunes de esa semana
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
   return d.toISOString().slice(0, 10);
 }
-function sumaDias(fecha, n) {
+export function sumaDias(fecha, n) {
   const d = new Date(fecha + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10);
 }
+export function diasEntre(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000); }
+export const esFecha = (f) => /^\d{4}-\d{2}-\d{2}$/.test(f || '') && !isNaN(Date.parse(f + 'T12:00:00Z'));
+// Reto #1 = día del lanzamiento. Antes: null (fase de pruebas).
+export function numeroReto(fecha) { const n = diasEntre(LANZAMIENTO, fecha) + 1; return n >= 1 ? n : null; }
+export function numeroSemana(lunes) { const n = Math.floor(diasEntre(semanaDe(LANZAMIENTO), lunes) / 7) + 1; return n >= 1 ? n : null; }
 
 // ---------------------------------------------------------------- cifrado
 
 const cod = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 export async function sha256(texto) { return hex(await crypto.subtle.digest('SHA-256', cod.encode(texto))); }
-async function clave(sal) { return crypto.subtle.importKey('raw', cod.encode(sal), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); }
+const claves = new Map();
+async function clave(sal) {
+  if (!claves.has(sal)) claves.set(sal, crypto.subtle.importKey('raw', cod.encode(sal), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']));
+  return claves.get(sal);
+}
 async function hmac(sal, texto) { return hex(await crypto.subtle.sign('HMAC', await clave(sal), cod.encode(texto))); }
+// Comparación de textos sin atajos (para firmas y contraseñas).
+export async function iguales(a, b) {
+  const [x, y] = await Promise.all([sha256('cmp:' + a), sha256('cmp:' + b)]);
+  let d = 0; for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return d === 0;
+}
 
 const b64 = (s) => btoa(String.fromCharCode(...cod.encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)));
@@ -89,12 +176,13 @@ export async function firmaReto(env, juego, fecha) {
   return carga + '.' + (await hmac(env.SAL, 'reto:' + carga));
 }
 export async function compruebaReto(env, token, juego) {
-  const [carga, firma] = String(token || '').split('.');
-  if (!carga || !firma || firma !== (await hmac(env.SAL, 'reto:' + carga))) throw new Fallo(400, 'Reto no válido.');
-  const d = JSON.parse(deB64(carga));
+  const [carga, firma, sobra] = String(token || '').split('.');
+  if (!carga || !firma || sobra !== undefined || !(await iguales(firma, await hmac(env.SAL, 'reto:' + carga)))) throw new Fallo(400, 'Reto no válido.');
+  let d;
+  try { d = JSON.parse(deB64(carga)); } catch { throw new Fallo(400, 'Reto no válido.'); }
   const ms = Date.now() - d.t;
   if (d.j !== juego) throw new Fallo(400, 'El reto es de otro juego.');
-  if (ms > DURACION_MAX) throw new Fallo(400, 'Este reto caducó. Vuelve a empezar el de hoy.');
+  if (!(ms >= 0) || ms > DURACION_MAX) throw new Fallo(400, 'Este reto caducó (dura dos horas). Vuelve a empezar el de hoy.');
   return { fecha: d.f, ms };
 }
 
@@ -121,50 +209,64 @@ export function baraja(lista, rnd) {
 const cache = {};
 export async function datos(contexto, juego) {
   if (!cache[juego]) {
-    const url = new URL(JUEGOS[juego].datos, contexto.request.url);
-    const r = await contexto.env.ASSETS.fetch(url);
-    if (!r.ok) throw new Fallo(500, 'No se pudieron leer los datos del juego.');
-    cache[juego] = await r.json();
+    cache[juego] = (async () => {
+      const url = new URL(JUEGOS[juego].datos, contexto.request.url);
+      const r = await contexto.env.ASSETS.fetch(url);
+      if (!r.ok) throw new Fallo(500, 'No se pudieron leer los datos del juego.');
+      return r.json();
+    })().catch((e) => { delete cache[juego]; throw e; });
   }
   return cache[juego];
 }
 
+// Reparte el banco de preguntas en ciclos: dentro de un ciclo nada se repite de un día a otro, y lo que salió
+// en los dos últimos días de un ciclo va al final del siguiente (así nada sale dos días seguidos al cambiar de ciclo).
+// Cada ciclo dura floor(banco / n) días y se baraja con su propia semilla. Se calcula día a día desde EPOCA y se
+// recuerda en memoria. cabe(elegidos, x) pone condiciones (por ejemplo, como mucho 2 sitios de la misma isla);
+// si un día no llega, se completa sin condiciones.
+const MEMO = {};
+async function seleccion(env, juego, fecha, lista, n, cabe) {
+  const idx = diasEntre(EPOCA, fecha);
+  if (idx < 0) return baraja(lista, await azar(env, juego + ':' + fecha)).slice(0, n);
+  const L = Math.max(1, Math.floor(lista.length / n)), G = Math.min(2, L - 1);
+  let m = MEMO[juego];
+  if (!m || m.sal !== env.SAL || m.lista !== lista) m = MEMO[juego] = { sal: env.SAL, lista, dias: [], resto: [] };
+  while (m.dias.length <= idx) {
+    const d = m.dias.length;
+    if (d % L === 0) {
+      const pool = baraja(lista, await azar(env, juego + ':ciclo:' + d / L));
+      const recientes = new Set(G > 0 ? m.dias.slice(-G).flat() : []);
+      m.resto = pool.filter((x) => !recientes.has(x)).concat(pool.filter((x) => recientes.has(x)));
+    }
+    const hoy = [];
+    for (const x of m.resto) if (hoy.length < n && cabe(hoy, x)) hoy.push(x);
+    for (const x of m.resto) if (hoy.length < n && !hoy.includes(x)) hoy.push(x);
+    m.resto = m.resto.filter((x) => !hoy.includes(x));
+    m.dias.push(hoy);
+  }
+  return baraja(m.dias[idx], await azar(env, juego + ':' + fecha));
+}
+
 // Qué toca hoy en cada juego (lista de identificadores, en orden).
 export async function retoDelDia(contexto, juego, fecha) {
-  const d = await datos(contexto, juego);
-  const rnd = await azar(contexto.env, juego + ':' + fecha);
+  const d = await datos(contexto, juego), env = contexto.env;
   if (JUEGOS[juego].tipo === 'quiz') {
-    // Igual que la partida libre: se reparten los tipos y se baraja.
-    const porTipo = {};
-    d.preguntas.forEach((q) => (porTipo[q.tipo] = porTipo[q.tipo] || []).push(q));
-    const montones = baraja(Object.keys(porTipo).sort(), rnd).map((t) => baraja(porTipo[t], rnd));
-    const n = Math.min(d.partida || 10, d.preguntas.length), out = [];
-    while (out.length < n) montones.forEach((m) => { if (out.length < n && m.length) out.push(m.pop()); });
-    return baraja(out, rnd).map((q) => q.id);
+    const n = Math.min(d.partida || 10, d.preguntas.length);
+    const tipos = new Set(d.preguntas.map((q) => q.tipo)).size;
+    const max = Math.ceil(n / tipos) + 1;                  // tipos repartidos: no más de 4 del mismo en el test
+    const hoy = await seleccion(env, juego, fecha, d.preguntas, n, (el, q) => el.filter((x) => x.tipo === q.tipo).length < max);
+    return hoy.map((q) => q.id);
   }
   if (juego === 'donde-esta') {
-    // 5 sitios, como mucho 2 de la misma isla.
-    const out = [], porIsla = {};
-    for (const s of baraja(d.sitios, rnd)) {
-      if ((porIsla[s.isla] || 0) >= 2) continue;
-      porIsla[s.isla] = (porIsla[s.isla] || 0) + 1;
-      out.push(s.id);
-      if (out.length === 5) break;
-    }
-    return out;
+    const hoy = await seleccion(env, juego, fecha, d.sitios, 5, (el, s) => el.filter((x) => x.isla === s.isla).length < 2);
+    return hoy.map((s) => s.id);
   }
   if (JUEGOS[juego].tipo === 'cifra') {
-    // 5 cifras sin repetir tema (el tema es lo que va antes del primer guion: turistas, cabras…)
-    const out = [], vistos = new Set();
-    for (const q of baraja(d.preguntas, rnd)) {
-      const tema = q.id.split('-')[0];
-      if (vistos.has(tema)) continue;
-      vistos.add(tema); out.push(q.id);
-      if (out.length === (d.partida || 5)) break;
-    }
-    return out;
+    const tema = (q) => q.id.split('-')[0];                  // turistas, cabras…: nunca dos del mismo tema el mismo día
+    const hoy = await seleccion(env, juego, fecha, d.preguntas, d.partida || 5, (el, q) => !el.some((x) => tema(x) === tema(q)));
+    return hoy.map((q) => q.id);
   }
-  return baraja(d.municipios, rnd).map((m) => m.id);       // mas-o-menos: los 88 en un orden
+  return baraja(d.municipios, await azar(env, juego + ':' + fecha)).map((m) => m.id);   // mas-o-menos: los 88 en un orden
 }
 
 // ---------------------------------------------------------------- puntuación (siempre en el servidor)
@@ -178,10 +280,11 @@ export function km(a, b) {
 export const puntosDistancia = (d) => (d <= 0.5 ? 1000 : Math.round(1000 * Math.exp(-(d - 0.5) / 25)));
 
 export function puntua(juego, d, ids, respuestas) {
+  if (!respuestas || typeof respuestas !== 'object') respuestas = {};
   if (JUEGOS[juego].tipo === 'quiz') {
     const porId = Object.fromEntries(d.preguntas.map((q) => [q.id, q]));
     const aciertos = ids.map((id) => {
-      const q = porId[id], r = respuestas[id];
+      const q = porId[id], r = Object.prototype.hasOwnProperty.call(respuestas, id) ? respuestas[id] : null;
       if (!q || r == null) return false;
       if (q.tipo === 'ordena') {
         if (!Array.isArray(r)) return false;
@@ -195,9 +298,11 @@ export function puntua(juego, d, ids, respuestas) {
   if (juego === 'donde-esta') {
     const porId = Object.fromEntries(d.sitios.map((s) => [s.id, s]));
     const pts = ids.map((id) => {
-      const s = porId[id], r = respuestas[id];
-      if (!s || !r || !isFinite(r.lat) || !isFinite(r.lng)) return 0;
-      return puntosDistancia(km([+r.lat, +r.lng], [s.lat, s.lng]));
+      const s = porId[id], r = Object.prototype.hasOwnProperty.call(respuestas, id) ? respuestas[id] : null;
+      if (!s || !r || typeof r !== 'object') return 0;
+      const lat = Number(r.lat), lng = Number(r.lng);
+      if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return 0;
+      return puntosDistancia(km([lat, lng], [s.lat, s.lng]));
     });
     return { puntos: pts.reduce((a, b) => a + b, 0), detalle: pts, max: ids.length * 1000 };
   }
@@ -205,8 +310,8 @@ export function puntua(juego, d, ids, respuestas) {
     // Misma fórmula que assets/juegos/cuanto.js
     const porId = Object.fromEntries(d.preguntas.map((q) => [q.id, q]));
     const pts = ids.map((id) => {
-      const q = porId[id], g = Number(respuestas[id]);
-      if (!q || !(g > 0) || !(q.valor > 0)) return 0;
+      const q = porId[id], g = Number(Object.prototype.hasOwnProperty.call(respuestas, id) ? respuestas[id] : NaN);
+      if (!q || !(g > 0) || !isFinite(g) || !(q.valor > 0)) return 0;
       const e = Math.abs(Math.log(g / q.valor));
       return e <= 0.01 ? 1000 : Math.round(1000 * Math.exp(-3 * e));
     });
@@ -227,57 +332,175 @@ export function puntua(juego, d, ids, respuestas) {
 
 // ---------------------------------------------------------------- jugadores
 
-const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';  // 32 símbolos: 256 es múltiplo, así que no hay sesgo
 export function nuevoCodigo() {
   const b = crypto.getRandomValues(new Uint8Array(16));
   const s = [...b].map((x) => LETRAS[x % LETRAS.length]).join('');
   return s.match(/.{4}/g).join('-');
 }
-export const limpiaCodigo = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-');
+export const limpiaCodigo = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16).replace(/(.{4})(?=.)/g, '$1-');
 
-export async function jugadorDe(contexto) {
+export async function jugadorDe(contexto, db) {
   const c = limpiaCodigo(contexto.request.headers.get('x-codigo'));
   if (c.length !== 19) return null;
-  return contexto.env.DB.prepare('SELECT id, alias, oculto FROM jugadores WHERE codigo_hash = ?').bind(await sha256('codigo:' + c)).first();
+  return db.prepare('SELECT id, alias, oculto, racha, mejor, ultimo FROM jugadores WHERE codigo_hash = ?').bind(await sha256('codigo:' + c)).first();
+}
+// La racha que se enseña: si el último día jugado no es hoy ni ayer, ya se rompió.
+export function rachaActual(j, hoy) {
+  if (!j || !j.ultimo) return { racha: 0, mejor: j ? j.mejor || 0 : 0, hoy: false };
+  const viva = j.ultimo === hoy || j.ultimo === sumaDias(hoy, -1);
+  return { racha: viva ? j.racha : 0, mejor: j.mejor || 0, hoy: j.ultimo === hoy };
 }
 
 // ---------------------------------------------------------------- límites por IP (cifrada y distinta cada día)
 
-export async function limite(contexto, tipo, max) {
+export async function limite(contexto, db, tipo, max) {
   const { env, request } = contexto;
   const hoy = fechaCanaria();
   const ip = request.headers.get('cf-connecting-ip') || 'local';
   const k = tipo + ':' + (await hmac(env.SAL, 'ip:' + hoy + ':' + ip)).slice(0, 32);
-  const fila = await env.DB.prepare(
+  const fila = await db.prepare(
     'INSERT INTO limites (clave, fecha, n) VALUES (?, ?, 1) ON CONFLICT (clave, fecha) DO UPDATE SET n = n + 1 RETURNING n'
   ).bind(k, hoy).first();
-  if (Math.random() < 0.05) await env.DB.prepare('DELETE FROM limites WHERE fecha < ?').bind(sumaDias(hoy, -2)).run();
+  if (Math.random() < 0.02) contexto.waitUntil?.(db.prepare('DELETE FROM limites WHERE fecha < ?').bind(sumaDias(hoy, -2)).run().catch(() => {}));
   if (fila.n > max) throw new Fallo(429, 'Demasiados intentos desde esta conexión hoy. Prueba mañana.');
+}
+
+// ---------------------------------------------------------------- guardar una partida
+
+// Todo en una transacción: la partida, los totales del día y de la semana, los contadores y la racha.
+// Si el jugador ya jugó ese reto, la clave primaria de partidas hace fallar el lote entero y no se toca nada.
+export async function guardaPartida(db, j, juego, fecha, puntos, ms, detalle) {
+  const semana = semanaDe(fecha), ayer = sumaDias(fecha, -1), ahora = new Date().toISOString();
+  const rachaNueva = `CASE WHEN ultimo = ? THEN racha + 1 ELSE 1 END`;
+  try {
+    const r = await db.batch([
+      db.prepare('INSERT INTO partidas (jugador, juego, fecha, semana, puntos, ms, detalle, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(j.id, juego, fecha, semana, puntos, ms, detalle ? JSON.stringify(detalle) : null, ahora),
+      db.prepare(`INSERT INTO totales (juego, periodo, clave, jugador, alias, oculto, puntos, ms, dias) VALUES (?, 'dia', ?, ?, ?, ?, ?, ?, 1)`)
+        .bind(juego, fecha, j.id, j.alias, j.oculto ? 1 : 0, puntos, ms),
+      db.prepare(`INSERT INTO totales (juego, periodo, clave, jugador, alias, oculto, puntos, ms, dias) VALUES (?, 'semana', ?, ?, ?, ?, ?, ?, 1)
+                  ON CONFLICT (juego, periodo, clave, jugador) DO UPDATE SET puntos = puntos + excluded.puntos, ms = ms + excluded.ms, dias = dias + 1`)
+        .bind(juego, semana, j.id, j.alias, j.oculto ? 1 : 0, puntos, ms),
+      db.prepare(`INSERT INTO conteos (juego, periodo, clave, n) VALUES (?, 'dia', ?, 1) ON CONFLICT (juego, periodo, clave) DO UPDATE SET n = n + 1`)
+        .bind(juego, fecha),
+      db.prepare(`INSERT INTO conteos (juego, periodo, clave, n) SELECT ?, 'semana', ?, 1
+                  WHERE (SELECT dias FROM totales WHERE juego = ? AND periodo = 'semana' AND clave = ? AND jugador = ?) = 1
+                  ON CONFLICT (juego, periodo, clave) DO UPDATE SET n = n + 1`)
+        .bind(juego, semana, juego, semana, j.id),
+      db.prepare(`UPDATE jugadores SET racha = ${rachaNueva}, mejor = MAX(mejor, ${rachaNueva}), ultimo = ?
+                  WHERE id = ? AND (ultimo IS NULL OR ultimo < ?)`)
+        .bind(ayer, ayer, fecha, j.id, fecha),
+      db.prepare('SELECT racha, mejor, ultimo FROM jugadores WHERE id = ?').bind(j.id),
+    ]);
+    return r[6].results[0] || null;
+  } catch (e) {
+    if (/UNIQUE|PRIMARY KEY|constraint/i.test(String(e && e.message))) throw new Fallo(409, 'Ya jugaste este reto. Mañana hay otro.');
+    throw e;
+  }
 }
 
 // ---------------------------------------------------------------- ranking
 
-export async function ranking(env, juego, periodo, fecha, jugador) {
-  const semana = semanaDe(fecha);
-  const filtro = periodo === 'semana' ? 'p.semana = ?' : 'p.fecha = ?';
-  const valor = periodo === 'semana' ? semana : fecha;
-  const base = `SELECT p.jugador, j.alias, SUM(p.puntos) AS puntos, SUM(p.ms) AS ms, COUNT(*) AS dias
-                FROM partidas p JOIN jugadores j ON j.id = p.jugador
-                WHERE p.juego = ? AND ${filtro} AND j.oculto = 0 GROUP BY p.jugador`;
-  const top = await env.DB.prepare(`${base} ORDER BY puntos DESC, ms ASC LIMIT 10`).bind(juego, valor).all();
-  const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM (${base})`).bind(juego, valor).first();
-  let yo = null;
-  if (jugador) {
-    const mia = await env.DB.prepare(`SELECT * FROM (${base}) WHERE jugador = ?`).bind(juego, valor, jugador.id).first();
-    if (mia) {
-      const antes = await env.DB.prepare(`SELECT COUNT(*) AS n FROM (${base}) WHERE puntos > ? OR (puntos = ? AND ms < ?)`)
-        .bind(juego, valor, mia.puntos, mia.puntos, mia.ms).first();
-      yo = { puesto: antes.n + 1, alias: mia.alias, puntos: mia.puntos, ms: mia.ms, dias: mia.dias };
+// Parte pública (top 10 y total): igual para todo el mundo, así que se guarda en caché.
+// Memoria del proceso 15 s y caché de Cloudflare 30 s. Leerla de D1 cuesta unas 11 filas.
+const MEM = new Map();
+const TTL_MEM = 15000, TTL_CACHE = 30;
+const urlCache = (juego, periodo, claveP) => `https://cache.hbtdata.invalid/ranking/${VERSION}/${juego}/${periodo}/${claveP}`;
+
+async function leePublica(db, juego, periodo, claveP) {
+  const [top, cnt] = await db.batch([
+    db.prepare(`SELECT jugador, alias, puntos, ms, dias FROM totales
+                WHERE juego = ? AND periodo = ? AND clave = ? AND oculto = 0 ORDER BY puntos DESC, ms ASC LIMIT 10`).bind(juego, periodo, claveP),
+    db.prepare('SELECT n FROM conteos WHERE juego = ? AND periodo = ? AND clave = ?').bind(juego, periodo, claveP),
+  ]);
+  return { top: top.results, total: cnt.results[0] ? cnt.results[0].n : 0 };
+}
+function cacheDefecto() { try { return typeof caches !== 'undefined' && caches.default ? caches.default : null; } catch { return null; } }
+
+export async function publica(contexto, juego, periodo, claveP, { fresca = false } = {}) {
+  const k = juego + '|' + periodo + '|' + claveP, ahora = Date.now(), cc = cacheDefecto();
+  if (!fresca) {
+    const m = MEM.get(k);
+    if (m && m.hasta > ahora) return m.datos;
+    if (cc) {
+      try {
+        const r = await cc.match(urlCache(juego, periodo, claveP));
+        if (r) { const d = await r.json(); MEM.set(k, { hasta: ahora + TTL_MEM, datos: d }); return d; }
+      } catch { /* sin caché */ }
     }
   }
+  const d = await leePublica(await bd(contexto.env), juego, periodo, claveP);
+  if (MEM.size > 300) MEM.clear();
+  MEM.set(k, { hasta: ahora + TTL_MEM, datos: d });
+  if (cc) {
+    const guarda = cc.put(urlCache(juego, periodo, claveP), new Response(JSON.stringify(d), {
+      headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=' + TTL_CACHE },
+    })).catch(() => {});
+    if (contexto.waitUntil) contexto.waitUntil(guarda); else await guarda;
+  }
+  return d;
+}
+
+// Puesto propio: dos recuentos sobre el índice, con tope para que nunca lean más de TOPE_PUESTO filas.
+async function miPuesto(db, juego, periodo, claveP, jugadorId) {
+  const mia = await db.prepare('SELECT alias, puntos, ms, dias FROM totales WHERE juego = ? AND periodo = ? AND clave = ? AND jugador = ?')
+    .bind(juego, periodo, claveP, jugadorId).first();
+  if (!mia) return null;
+  const [a, b] = await db.batch([
+    db.prepare(`SELECT COUNT(*) AS n FROM (SELECT 1 FROM totales WHERE juego = ? AND periodo = ? AND clave = ? AND oculto = 0 AND puntos > ? LIMIT ${TOPE_PUESTO})`)
+      .bind(juego, periodo, claveP, mia.puntos),
+    db.prepare(`SELECT COUNT(*) AS n FROM (SELECT 1 FROM totales WHERE juego = ? AND periodo = ? AND clave = ? AND oculto = 0 AND puntos = ? AND ms < ? AND jugador <> ? LIMIT ${TOPE_PUESTO})`)
+      .bind(juego, periodo, claveP, mia.puntos, mia.ms, jugadorId),
+  ]);
+  const delante = a.results[0].n + b.results[0].n;
+  return { puesto: delante + 1, tope: delante >= TOPE_PUESTO, alias: mia.alias, puntos: mia.puntos, ms: mia.ms, dias: mia.dias };
+}
+
+export async function ranking(contexto, juego, periodo, fecha, jugador, opciones = {}) {
+  const semana = semanaDe(fecha), claveP = periodo === 'semana' ? semana : fecha;
+  const p = await publica(contexto, juego, periodo, claveP, opciones);
+  let yo = null;
+  if (jugador) yo = await miPuesto(await bd(contexto.env), juego, periodo, claveP, jugador.id);
+  let total = p.total;
+  if (yo && yo.puesto > total) total = yo.puesto;                     // la caché puede ir unos segundos por detrás
+  const top = p.top.map((f, i) => ({ puesto: i + 1, alias: f.alias, puntos: f.puntos, ms: f.ms, dias: f.dias, yo: !!jugador && f.jugador === jugador.id }));
   return {
-    juego, periodo, fecha, semana, total: total.n,
-    top: top.results.map((f, i) => ({ puesto: i + 1, alias: f.alias, puntos: f.puntos, ms: f.ms, dias: f.dias, yo: !!jugador && f.jugador === jugador.id })),
-    yo,
+    juego, periodo, fecha, semana, numero: numeroReto(fecha), numeroSemana: numeroSemana(semana), total, top, yo,
   };
+}
+// Tras guardar una partida: el ranking de quien acaba de jugar, sin caché, y la caché renovada para los demás.
+export async function rankingTrasPartida(contexto, juego, fecha, jugador) {
+  const opciones = { fresca: true };
+  const [dia, semana] = await Promise.all([
+    ranking(contexto, juego, 'dia', fecha, jugador, opciones),
+    ranking(contexto, juego, 'semana', fecha, jugador, opciones),
+  ]);
+  return { dia, semana };
+}
+
+// ---------------------------------------------------------------- utilidades varias
+
+// Resumen del navegador para los avisos de fallos: tipo de aparato y navegador, nada más.
+export function navegadorDe(ua) {
+  ua = String(ua || '');
+  const aparato = /iPhone|iPod/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? (/Mobile/.test(ua) ? 'Android móvil' : 'Android tableta')
+    : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'Otro';
+  const nav = /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera'
+    : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Otro';
+  const dentro = /Instagram/.test(ua) ? ' (dentro de Instagram)' : /FBAN|FBAV/.test(ua) ? ' (dentro de Facebook)' : /WhatsApp/.test(ua) ? ' (dentro de WhatsApp)' : /TikTok|musical_ly|BytedanceWebview/.test(ua) ? ' (dentro de TikTok)' : '';
+  return aparato + ' · ' + nav + dentro;
+}
+export function texto(v, max) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
+}
+// Acceso a la página de avisos: cabecera Authorization: Bearer <ADMIN>.
+export async function compruebaAdmin(contexto) {
+  const { env, request } = contexto;
+  if (!env.ADMIN || String(env.ADMIN).length < 12) throw new Fallo(503, 'Falta configurar el secreto ADMIN en Cloudflare.');
+  const dada = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!dada || !(await iguales(dada, String(env.ADMIN)))) {
+    if (env.DB) await limite(contexto, await bd(env), 'admin-fallo', 20);   // probar contraseñas a ciegas: 20 intentos al día por conexión
+    throw new Fallo(401, 'Contraseña incorrecta.');
+  }
 }

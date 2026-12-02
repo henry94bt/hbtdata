@@ -128,3 +128,35 @@ footer .redes a:hover{color:var(--ocre)}
 .dialogo-alias .error-dlg{color:#F6BE62;font-size:.9rem;min-height:1.4em;margin-top:8px}
 .dialogo-alias .botones-dlg{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
 .dialogo-alias .codigo{font-family:var(--mono);font-size:1.25rem;letter-spacing:.08em;color:var(--ocre);background:rgba(4,22,28,.6);border:1px dashed rgba(240,168,64,.6);border-radius:12px;padding:14px;text-align:center;margin:16px 0 4px;user-select:all}
+
+/* ---------- fase de pruebas (BETA), avisos de fallos, jugador y retos de hoy ---------- */
+.etiqueta-beta{padding:3px 8px;border:1px solid var(--ocre);border-radius:999px;color:var(--ocre);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase}
+.franja-beta{margin:0 0 22px;border:1px dashed rgba(240,168,64,.55);border-radius:14px;padding:10px 14px;font-size:.86rem;line-height:1.45;color:var(--tenue);background:rgba(4,22,28,.55)}
+.franja-beta b{color:var(--ocre);font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;margin-right:8px}
+.avisar{margin-left:4px}
+.franja-beta + main .inicio, .franja-beta + main > section:first-child{padding-top:30px}
+#donde ~ .franja-beta, .franja-beta + #donde{margin-top:0}
+.avisar{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-transform:none;letter-spacing:.02em;font-size:.8rem}
+.pie-aviso{margin-top:26px;text-align:left}
+.pie-aviso .avisar{color:var(--tenue)}
+.dialogo-aviso textarea{width:100%;margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid rgba(247,243,236,.3);background:rgba(4,22,28,.6);color:var(--claro);font:inherit;font-size:1rem;resize:vertical;min-height:110px}
+.dialogo-aviso textarea:focus{outline:2px solid var(--ocre);outline-offset:2px}
+.marca-contexto{display:block;margin-top:12px;font-size:.85rem;color:var(--tenue);line-height:1.4}
+.marca-contexto input{accent-color:var(--ocre);margin-right:6px;vertical-align:-1px}
+.marca-contexto span{display:block;margin-top:4px;font-style:italic;opacity:.8}
+.linea-jugador{margin-top:12px;font-size:.86rem;color:var(--tenue)}
+.linea-jugador b{color:var(--claro);font-weight:500}
+.linea-jugador .enlace{background:none;border:0;padding:0;cursor:pointer;font-size:.7rem;text-decoration:underline;text-underline-offset:3px}
+.aviso-reto{flex-basis:100%;margin-top:10px;font-size:.88rem;color:#F6BE62}
+.compartir-guardado{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.compartir-guardado .aviso-copia{flex-basis:100%}
+.retos-hoy{margin-top:30px;border:1px solid var(--linea);border-radius:18px;padding:16px 18px;background:rgba(8,42,51,.55);max-width:520px}
+.casillas-hoy{list-style:none;display:grid;gap:6px;margin-top:10px}
+.casillas-hoy a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--linea);border-radius:12px;text-decoration:none;font-size:.94rem;transition:border-color .2s}
+.casillas-hoy a:hover{border-color:var(--ocre)}
+.casillas-hoy .estado{font-size:.7rem;letter-spacing:.1em;color:var(--tenue);align-self:center}
+.casillas-hoy a.hecho{border-color:rgba(240,168,64,.5)}
+.casillas-hoy a.hecho .estado{color:var(--ocre)}
+.casillas-hoy a.hecho .nombre::before{content:"✓ ";color:var(--ocre)}
+.retos-nota{margin-top:10px;font-size:.86rem;color:var(--tenue)}
+.retos-hoy .linea-jugador{margin-top:6px}

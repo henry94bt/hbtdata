@@ -20,7 +20,7 @@
   var NIVELES = [[0, 'Arrancando'], [3, 'Bien encaminado'], [7, 'Te conoces el padrón'], [13, 'Nivel ISTAC'], [21, 'Enciclopedia isleña']];
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var datos = null, islas = null, orden = [], k = 0, racha = 0, respuestas = [], modo = 'libre', retoHoy = null, ocupado = false, inicio = 0;
+  var datos = null, islas = null, orden = [], k = 0, racha = 0, respuestas = [], modo = 'libre', retoHoy = null, ocupado = false, inicio = 0, resultado = null;
 
   Promise.all([
     fetch(raiz.dataset.datos).then(function (r) { return r.json(); }),
@@ -43,7 +43,7 @@
       orden = r.ids.map(function (id) { return porId[id]; }).filter(Boolean);
     } else orden = J.baraja(datos.municipios);
     k = 1; racha = 0; respuestas = []; ocupado = false; inicio = Date.now();
-    el.modo.textContent = modo === 'reto' ? 'Reto del ' + R.fechaCorta(r.fecha) : 'Partida libre';
+    el.modo.textContent = modo === 'reto' ? R.nombreReto(r.fecha) : 'Partida libre';
     el.racha.textContent = '0';
     muestra('juego');
     pintaCarta(el.a, orden[0], true);
@@ -110,12 +110,13 @@
     el.nivel.textContent = a ? nivelDe(racha) : '¡Completaste todos!';
     el.fallo.textContent = a ? 'Fallaste con ' + b.nombre + ' (' + b.isla + '): tiene ' + unidad(b.habitantes) + ', y ' + a.nombre + ' tiene ' + unidad(a.habitantes) + '.' : 'Recorriste los ' + orden.length + ' municipios sin fallar.';
     el.compartir.hidden = false;
-    var titulo = modo === 'reto' ? datos.titulo + ' · ' + R.fechaCorta(retoHoy.fecha) : datos.titulo;
-    var texto = datos.titulo + (modo === 'reto' ? ' · reto del ' + R.fechaCorta(retoHoy.fecha) : '') + ': racha de ' + racha + ' · ' + el.nivel.textContent + '\n¿Llegas a más?';
+    var titulo = modo === 'reto' ? datos.titulo + ' · ' + R.nombreReto(retoHoy.fecha) : datos.titulo;
+    var base = resultado = { titulo: datos.titulo, fecha: modo === 'reto' ? retoHoy.fecha : null, linea: racha + (racha === 1 ? ' acierto seguido' : ' aciertos seguidos'),
+      cierre: modo === 'reto' ? 'Es el mismo orden para todo el mundo. ¿Llegas a más?' : el.nivel.textContent + '. ¿Llegas a más?' };
     J.fuentesListas().then(function () {
       var cv = J.tarjeta({ juego: titulo, marcador: String(racha), de: racha === 1 ? 'acierto seguido' : 'aciertos seguidos', nivel: el.nivel.textContent,
         url: datos.url, frase: '¿Llegas a más?', dibujo: islas ? dibujaIslas : null });
-      J.compartir({ lienzo: cv, texto: texto, url: datos.url, archivo: 'mas-o-menos-racha-' + racha + '.png', nodo: el.compartir });
+      J.compartir({ lienzo: cv, juego: 'mas-o-menos', texto: function () { return J.textoResultado(base); }, reto: function () { return J.textoReto(base); }, url: datos.url, archivo: 'mas-o-menos-racha-' + racha + '.png', nodo: el.compartir });
     });
     el.marcador.focus({ preventScroll: true });
     if (modo === 'reto') envia(); else el.bloqueRanking.hidden = true;
@@ -135,30 +136,25 @@
 
   // ---------- ranking ----------
   function envia() {
-    el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.ranking.innerHTML = '';
-    el.mensajeRanking.textContent = 'Guardando tu racha…';
-    R.enviar('mas-o-menos', retoHoy.token, respuestas).then(function (r) {
-      el.mensajeRanking.textContent = 'Quedas ' + r.dia.yo.puesto + 'º de ' + r.dia.total + ' hoy y ' + r.semana.yo.puesto + 'º esta semana.';
-      R.pinta(el.ranking, { juego: 'mas-o-menos', inicial: { dia: r.dia, semana: r.semana } });
-      R.preparaBoton(el.reto, 'mas-o-menos', function (x) { empieza('reto', x); }, verRanking);
-    }).catch(function (e) {
-      if (e.message === 'cancelado') {
-        el.mensajeRanking.textContent = 'Sin alias no sales en el ranking. Puedes guardarlo ahora (el reto vale durante dos horas).';
-        el.guardar.hidden = false;
-      } else el.mensajeRanking.textContent = e.message;
-    });
+    R.guardaReto({ juego: 'mas-o-menos', reto: retoHoy, respuestas: respuestas, el: el,
+      alJugar: function (x) { empieza('reto', x); }, alVer: verRanking,
+      alGuardar: function (r) {
+        if (r.dia.yo && !r.dia.yo.tope) { resultado.puesto = r.dia.yo.puesto; resultado.total = r.dia.total; }
+        resultado.racha = r.racha;
+        R.apuntaTexto('mas-o-menos', r.fecha, J.textoResultado(resultado), J.textoReto(resultado), datos.url);
+      } });
   }
   function verRanking(r) {
     muestra('final');
     el.marcador.innerHTML = '<b></b><span></span>';
-    el.marcador.firstChild.textContent = r.jugado.puntos; el.marcador.lastChild.textContent = ' aciertos seguidos';
-    el.nivel.textContent = 'Reto del ' + R.fechaCorta(r.fecha) + ' hecho';
+    el.marcador.firstChild.textContent = r.jugado.puntos; el.marcador.lastChild.textContent = r.jugado.puntos === 1 ? ' acierto seguido' : ' aciertos seguidos';
+    el.nivel.textContent = R.nombreReto(r.fecha) + ': hecho';
     el.fallo.textContent = 'Mañana hay otro orden. Mientras, puedes jugar partidas libres.';
     el.compartir.hidden = true;
     el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.mensajeRanking.textContent = '';
     R.pinta(el.ranking, { juego: 'mas-o-menos' });
+    R.compartirGuardado(el.bloqueRanking, 'mas-o-menos', r.fecha);
   }
-  if (el.guardar) el.guardar.addEventListener('click', envia);
 
   el.empezar.addEventListener('click', function () { empieza('libre'); });
   el.otra.addEventListener('click', function () { empieza('libre'); });

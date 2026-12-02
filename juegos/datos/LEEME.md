@@ -10,7 +10,7 @@ Solo usa la biblioteca estándar de Python. Si un dato cambia de forma que rompe
 
 | Archivo | Qué es | Fuente |
 | --- | --- | --- |
-| `preguntas-canarias.json` | 32 preguntas del Test de Canarias | INE (Padrón municipal, tablas 2889 y 2892), ISTAC (indicador `SUPERFICIE`), UNESCO, Gobierno de Canarias, MITECO, IGN/Grafcan |
+| `preguntas-canarias.json` | 58 preguntas del Test de Canarias (26 de ellas salen solo de los datos municipales: `construir.py municipales` las rehace sin red) | INE (Padrón municipal, tablas 2889 y 2892), ISTAC (indicador `SUPERFICIE`), UNESCO, Gobierno de Canarias, MITECO, IGN/Grafcan |
 | `sitios-canarias.json` | 34 sitios de «¿Dónde está?» | IGN: Nomenclátor Geográfico Básico de España (`ngbe_…`) y Base Topográfica Nacional (`BTN_…`), consultados con el geocodificador de CartoCiudad |
 | `municipios-canarias.json` | 88 municipios con habitantes y superficie para «¿Más o menos?» | INE (Padrón) e ISTAC; `construir.py municipios` |
 | `canarismos.json` | 64 palabras para «Canarismos» | Academia Canaria de la Lengua, Diccionario básico de canarismos; `canarismos.py` (significados propios, comprobación de cada palabra y de las opciones falsas) |

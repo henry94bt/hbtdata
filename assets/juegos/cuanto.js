@@ -22,7 +22,7 @@
     bloqueRanking: $('[data-bloque-ranking]'), mensajeRanking: $('[data-mensaje-ranking]'), ranking: $('[data-ranking]'), guardar: $('[data-accion=guardar]')
   };
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var datos = null, partida = [], k = 0, jugadas = [], respuestas = {}, modo = 'libre', retoHoy = null, respondida = false;
+  var datos = null, partida = [], k = 0, jugadas = [], respuestas = {}, modo = 'libre', retoHoy = null, respondida = false, resultado = null;
 
   fetch(raiz.dataset.datos).then(function (r) { return r.json(); }).then(function (d) {
     datos = d; el.empezar.disabled = false;
@@ -77,7 +77,7 @@
       partida = r.ids.map(function (id) { return porId[id]; }).filter(Boolean);
     } else partida = eligePartida();
     k = 0; jugadas = []; respuestas = {};
-    el.modo.textContent = modo === 'reto' ? 'Reto del ' + R.fechaCorta(r.fecha) : 'Partida libre';
+    el.modo.textContent = modo === 'reto' ? R.nombreReto(r.fecha) : 'Partida libre';
     el.progreso.innerHTML = partida.map(function () { return '<i></i>'; }).join('');
     muestra('pregunta');
     pregunta();
@@ -169,13 +169,13 @@
       el.lista.appendChild(li);
     });
     el.compartir.hidden = false;
-    var titulo = modo === 'reto' ? datos.titulo + ' · ' + R.fechaCorta(retoHoy.fecha) : datos.titulo;
-    var txt = titulo + ': ' + J.miles(total) + ' de ' + J.miles(max) + ' puntos · ' + nivel + '\n' +
-      jugadas.map(function (j) { return j.puntos >= 800 ? '🟧' : j.puntos >= 400 ? '🟫' : '⬛'; }).join('') + '\n¿Tú lo calculas mejor?';
+    var titulo = modo === 'reto' ? datos.titulo + ' · ' + R.nombreReto(retoHoy.fecha) : datos.titulo;
+    var base = resultado = { titulo: datos.titulo, fecha: modo === 'reto' ? retoHoy.fecha : null, linea: J.miles(total) + ' de ' + J.miles(max) + ' puntos',
+      cuadricula: jugadas.map(function (j) { return j.puntos >= 800 ? '🟧' : j.puntos >= 400 ? '🟫' : '⬛'; }).join(''), cierre: modo === 'reto' ? null : nivel + '. ¿Tú lo calculas mejor?' };
     J.fuentesListas().then(function () {
       var cv = J.tarjeta({ juego: titulo, marcador: J.miles(total), de: 'puntos', nivel: nivel, barras: jugadas.map(function (j) { return j.puntos / 1000; }),
         url: datos.url, frase: '¿Tú lo calculas mejor?' });
-      J.compartir({ lienzo: cv, texto: txt, url: datos.url, archivo: 'cuanto-crees-' + total + '-puntos.png', nodo: el.compartir });
+      J.compartir({ lienzo: cv, juego: 'cuanto-crees', texto: function () { return J.textoResultado(base); }, reto: function () { return J.textoReto(base); }, url: datos.url, archivo: 'cuanto-crees-' + total + '-puntos.png', nodo: el.compartir });
     });
     el.marcador.focus({ preventScroll: true });
     if (modo === 'reto') envia(); else el.bloqueRanking.hidden = true;
@@ -183,29 +183,24 @@
 
   // ---------- ranking ----------
   function envia() {
-    el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.ranking.innerHTML = '';
-    el.mensajeRanking.textContent = 'Guardando tu resultado…';
-    R.enviar('cuanto-crees', retoHoy.token, respuestas).then(function (r) {
-      el.mensajeRanking.textContent = 'Quedas ' + r.dia.yo.puesto + 'º de ' + r.dia.total + ' hoy y ' + r.semana.yo.puesto + 'º esta semana.';
-      R.pinta(el.ranking, { juego: 'cuanto-crees', inicial: { dia: r.dia, semana: r.semana } });
-      R.preparaBoton(el.reto, 'cuanto-crees', function (x) { empieza('reto', x); }, verRanking);
-    }).catch(function (e) {
-      if (e.message === 'cancelado') {
-        el.mensajeRanking.textContent = 'Sin alias no sales en el ranking. Puedes guardarlo ahora (el reto vale durante dos horas).';
-        el.guardar.hidden = false;
-      } else el.mensajeRanking.textContent = e.message;
-    });
+    R.guardaReto({ juego: 'cuanto-crees', reto: retoHoy, respuestas: respuestas, el: el,
+      alJugar: function (x) { empieza('reto', x); }, alVer: verRanking,
+      alGuardar: function (r) {
+        if (r.dia.yo && !r.dia.yo.tope) { resultado.puesto = r.dia.yo.puesto; resultado.total = r.dia.total; }
+        resultado.racha = r.racha;
+        R.apuntaTexto('cuanto-crees', r.fecha, J.textoResultado(resultado), J.textoReto(resultado), datos.url);
+      } });
   }
   function verRanking(r) {
     muestra('final');
     el.marcador.innerHTML = '<b></b><span></span>';
     el.marcador.firstChild.textContent = J.miles(r.jugado.puntos); el.marcador.lastChild.textContent = ' / 5.000';
-    el.nivel.textContent = 'Reto del ' + R.fechaCorta(r.fecha) + ' hecho. Mañana hay otras cifras.';
+    el.nivel.textContent = R.nombreReto(r.fecha) + ': hecho. Mañana hay otras cifras.';
     el.lista.innerHTML = ''; el.compartir.hidden = true;
     el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.mensajeRanking.textContent = '';
     R.pinta(el.ranking, { juego: 'cuanto-crees' });
+    R.compartirGuardado(el.bloqueRanking, 'cuanto-crees', r.fecha);
   }
-  if (el.guardar) el.guardar.addEventListener('click', envia);
 
   el.empezar.addEventListener('click', function () { empieza('libre'); });
   el.otra.addEventListener('click', function () { empieza('libre'); });
