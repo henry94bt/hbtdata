@@ -1,7 +1,7 @@
 # Pruebas de la API contra wrangler local (localhost:8788).
 import json, time, urllib.request, sys, os
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-B = "http://localhost:8788/api/"
+B = os.environ.get("BASE", "http://localhost:8788").rstrip("/") + "/api/"
 ADMIN = os.environ.get("ADMIN", "clave-de-pruebas-larga-123")
 fallos = 0
 def ok(c, m):

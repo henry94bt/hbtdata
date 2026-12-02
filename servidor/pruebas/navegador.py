@@ -1,7 +1,7 @@
 # Prueba de punta a punta en Chrome: móvil y escritorio, los cinco juegos, compartir, retar, avisos, BETA y fallos de la API.
 import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
-BASE = "http://localhost:8788"; OUT = os.path.join(os.path.dirname(__file__), "capturas"); os.makedirs(OUT, exist_ok=True)
+BASE = os.environ.get("BASE", "http://localhost:8788").rstrip("/"); OUT = os.path.join(os.path.dirname(__file__), "capturas"); os.makedirs(OUT, exist_ok=True)
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 D = RAIZ + "/juegos/datos/"
 PRE = {q["id"]: q for q in json.load(open(D + "preguntas-canarias.json"))["preguntas"]}
