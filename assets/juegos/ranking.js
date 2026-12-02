@@ -31,11 +31,10 @@
   }
 
   // ---------- formato de las puntuaciones ----------
-  var MAX = { 'test': 10, 'donde-esta': 5000 };
   function tiempo(ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function valor(juego, puntos, dias) {
     var semana = dias != null && dias > 1;
-    if (juego === 'test') return semana ? puntos + ' aciertos' : puntos + '/10';
+    if (juego === 'test' || juego === 'canarismos') return semana ? puntos + ' aciertos' : puntos + '/10';
     if (juego === 'donde-esta') return J.miles(puntos) + ' pts';
     return (semana ? 'Suma ' : 'Racha ') + puntos;
   }

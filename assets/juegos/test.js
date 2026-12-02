@@ -16,6 +16,7 @@
   var J = window.Juegos;
   var raiz = document.getElementById('test');
   if (!raiz || !J) return;
+  var JUEGO = raiz.dataset.juego || 'test';            // nombre del juego en el ranking y en la medición
 
   var $ = function (s, n) { return (n || raiz).querySelector(s); };
   var P = {
@@ -41,7 +42,7 @@
   // ---------- carga ----------
   fetch(raiz.dataset.preguntas).then(function (r) { return r.json(); }).then(function (d) {
     datos = d; el.empezar.disabled = false;
-    if (R && el.reto) R.preparaBoton(el.reto, 'test', function (r) { empieza('reto', r); }, verRanking);
+    if (R && el.reto) R.preparaBoton(el.reto, JUEGO, function (r) { empieza('reto', r); }, verRanking);
     else if (el.reto) el.reto.hidden = true;
   }).catch(function () {
     el.empezar.textContent = 'No se pudieron cargar las preguntas';
@@ -84,7 +85,7 @@
     estado = { q: q, respondida: false, orden: [] };
     [].forEach.call(el.progreso.children, function (i, n) { i.className = n < k ? (aciertos[n] ? 'bien' : 'mal') : (n === k ? 'ahora' : ''); });
     el.contador.textContent = (k + 1) + ' de ' + partida.length;
-    el.tipo.textContent = ETIQUETA[q.tipo] || '//pregunta';
+    el.tipo.textContent = q.etiqueta || ETIQUETA[q.tipo] || '//pregunta';
     el.enunciado.textContent = q.enunciado;
     el.respuesta.hidden = true;
     el.siguiente.hidden = true;
@@ -226,7 +227,7 @@
 
     el.titRes.textContent = (ok ? BIEN : MAL)[Math.floor(Math.random() * 4)];
     var dato = q.dato || '';
-    if (!ok && q.tipo !== 'ordena' && q.tipo !== 'masmenos') dato = 'Era «' + correcta + '». ' + dato;
+    if (!ok && q.tipo !== 'ordena' && q.tipo !== 'masmenos' && dato.toLowerCase().indexOf(String(correcta).toLowerCase()) < 0) dato = 'Era «' + correcta + '». ' + dato;
     if (!ok && q.tipo === 'masmenos') dato = 'Era «' + (q.correcta === 'mas' ? 'más' : 'menos') + '». ' + dato;
     el.dato.textContent = dato;
     el.dato.hidden = !dato;
@@ -302,13 +303,13 @@
       el.repaso.appendChild(li);
     });
     muestra('final');
-    if (window.hbtMedir) window.hbtMedir('juego_fin', { juego: 'test', resultado: n + '/' + total });
+    if (window.hbtMedir) window.hbtMedir('juego_fin', { juego: JUEGO, resultado: n + '/' + total });
     var casillas = aciertos.map(Boolean);
     var titulo = modo === 'reto' ? datos.titulo + ' · reto del ' + R.fechaCorta(retoHoy.fecha) : datos.titulo;
     var texto = titulo + ': ' + n + '/' + total + ' · ' + nivel.titulo + '\n' + casillas.map(function (c) { return c ? '🟧' : '⬛'; }).join('') + '\n¿Y tú cuánto sabes?';
     J.fuentesListas().then(function () {
       var cv = J.tarjeta({ juego: modo === 'reto' ? datos.titulo + ' · ' + R.fechaCorta(retoHoy.fecha) : datos.titulo, marcador: String(n), de: '/' + total, nivel: nivel.titulo, casillas: casillas, url: datos.url, dibujo: islas ? dibujaIslas : null });
-      J.compartir({ lienzo: cv, texto: texto, url: datos.url, archivo: 'test-de-canarias-' + n + '-de-' + total + '.png', nodo: el.compartir });
+      J.compartir({ lienzo: cv, texto: texto, url: datos.url, archivo: (JUEGO === 'test' ? 'test-de-canarias' : JUEGO) + '-' + n + '-de-' + total + '.png', nodo: el.compartir });
     });
     el.marcador.focus({ preventScroll: true });
     if (modo === 'reto') envia(); else el.bloqueRanking.hidden = true;
@@ -318,10 +319,10 @@
   function envia() {
     el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.ranking.innerHTML = '';
     el.mensajeRanking.textContent = 'Guardando tu resultado…';
-    R.enviar('test', retoHoy.token, respuestas).then(function (r) {
+    R.enviar(JUEGO, retoHoy.token, respuestas).then(function (r) {
       el.mensajeRanking.textContent = 'Quedas ' + r.dia.yo.puesto + 'º de ' + r.dia.total + ' hoy y ' + r.semana.yo.puesto + 'º esta semana.';
-      R.pinta(el.ranking, { juego: 'test', inicial: { dia: r.dia, semana: r.semana } });
-      R.preparaBoton(el.reto, 'test', function (x) { empieza('reto', x); }, verRanking);
+      R.pinta(el.ranking, { juego: JUEGO, inicial: { dia: r.dia, semana: r.semana } });
+      R.preparaBoton(el.reto, JUEGO, function (x) { empieza('reto', x); }, verRanking);
     }).catch(function (e) {
       if (e.message === 'cancelado') {
         el.mensajeRanking.textContent = 'Sin alias no sales en el ranking. Puedes guardarlo ahora (el reto vale durante dos horas).';
@@ -337,7 +338,7 @@
     el.textoNivel.textContent = 'Mañana hay otro. Mientras, puedes jugar partidas libres.';
     el.repaso.innerHTML = ''; el.compartir.hidden = true;
     el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.mensajeRanking.textContent = '';
-    R.pinta(el.ranking, { juego: 'test' });
+    R.pinta(el.ranking, { juego: JUEGO });
   }
   if (el.guardar) el.guardar.addEventListener('click', envia);
 

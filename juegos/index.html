@@ -36,7 +36,8 @@
       "hasPart": [
         { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/test/#juego", "name": "Test de Canarias", "url": "https://hbtdata.es/juegos/test/" },
         { "@type": "Game", "@id": "https://hbtdata.es/juegos/donde-esta/#juego", "name": "¿Dónde está?", "url": "https://hbtdata.es/juegos/donde-esta/" },
-        { "@type": "Game", "@id": "https://hbtdata.es/juegos/mas-o-menos/#juego", "name": "¿Más o menos?", "url": "https://hbtdata.es/juegos/mas-o-menos/" }
+        { "@type": "Game", "@id": "https://hbtdata.es/juegos/mas-o-menos/#juego", "name": "¿Más o menos?", "url": "https://hbtdata.es/juegos/mas-o-menos/" },
+        { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/canarismos/#juego", "name": "Canarismos", "url": "https://hbtdata.es/juegos/canarismos/" }
       ]
     },
     { "@type": "Person", "@id": "https://hbtdata.es/#person", "name": "Henry Barrios Thornhill", "url": "https://hbtdata.es/" }
@@ -66,8 +67,7 @@
   /* ---------- tarjetas de juego ---------- */
   .cabeza{margin-bottom:46px}
   .cabeza .titular{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:14px 0 16px}
-  .juegos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  @media(max-width:1100px){.juegos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .juegos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .juego{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:22px;overflow:hidden;text-decoration:none;background:var(--panel);transition:border-color .2s,transform .2s}
   .juego:hover{border-color:rgba(240,168,64,.7);transform:translateY(-3px)}
   .juego .vista{aspect-ratio:16/10;position:relative;border-bottom:1px solid var(--linea);background:radial-gradient(ellipse at 50% 110%,rgba(10,52,64,.95),var(--fondo) 75%);display:grid;place-items:center;padding:26px}
@@ -84,7 +84,7 @@
   .muestra .ops span{border:1px solid rgba(247,243,236,.26);border-radius:12px;padding:10px 12px;font-size:.92rem;text-align:center}
   .muestra .ops span.si{border-color:var(--ocre);background:rgba(240,168,64,.14)}
   .muestra .ops small{color:var(--tenue);font-size:.78rem}
-  .rankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .rankings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .rankings h3{font-weight:300;text-transform:uppercase;font-size:1.25rem;margin-bottom:12px}
   .rankings h3 a{text-decoration:none}
   .rankings h3 a:hover{color:var(--ocre)}
@@ -130,6 +130,7 @@
       <a href="test/">Test de Canarias</a>
       <a href="donde-esta/">¿Dónde está?</a>
       <a href="mas-o-menos/">¿Más o menos?</a>
+      <a href="canarismos/">Canarismos</a>
       <a href="#ranking">Ranking</a>
     </nav>
     <a class="pildora" href="../">Portfolio</a>
@@ -218,8 +219,24 @@
             <div class="pie"><span class="mono">Sin fin · 88 municipios</span><span class="pildora llena">Jugar</span></div>
           </div>
         </a>
+        <a class="juego" href="canarismos/">
+          <div class="vista" aria-hidden="true">
+            <div class="muestra">
+              <span class="mono"><b>//</b>canarismo</span>
+              <p class="q">¿Qué significa «jilorio»?</p>
+              <div class="ops"><span class="si">Hambre</span><span>Canica</span><span>Chancla</span><span>Látigo</span></div>
+              <p class="dato">Academia Canaria de la Lengua · Diccionario básico de canarismos</p>
+            </div>
+          </div>
+          <div class="texto">
+            <span class="mono"><b>//04</b> &nbsp;Palabras</span>
+            <h3>Canarismos</h3>
+            <p>Diez palabras canarias y cuatro significados para cada una. Del baifo al jilorio, todas comprobadas en el diccionario de la Academia Canaria de la Lengua.</p>
+            <div class="pie"><span class="mono">10 palabras · 2 min</span><span class="pildora llena">Jugar</span></div>
+          </div>
+        </a>
         <div class="proximamente">
-          <div><span class="mono"><b>//04</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
+          <div><span class="mono"><b>//05</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
           <a class="pildora" href="../#contacto">Proponer una idea</a>
         </div>
       </div>
@@ -237,6 +254,7 @@
         <div><h3><a href="test/">Test de Canarias</a></h3><div data-ranking-juego="test"></div></div>
         <div><h3><a href="donde-esta/">¿Dónde está?</a></h3><div data-ranking-juego="donde-esta"></div></div>
         <div><h3><a href="mas-o-menos/">¿Más o menos?</a></h3><div data-ranking-juego="mas-o-menos"></div></div>
+        <div><h3><a href="canarismos/">Canarismos</a></h3><div data-ranking-juego="canarismos"></div></div>
       </div>
     </div>
   </section>
@@ -249,7 +267,7 @@
         <p class="entrada">Son juegos, pero con las mismas reglas que el resto de hbtdata: datos con fuente, fecha visible y nada que no se pueda comprobar.</p>
       </div>
       <ul class="principios">
-        <li><span class="mono"><b>01</b></span><h3>Datos oficiales</h3><p>Habitantes del Padrón del INE, superficies del ISTAC y coordenadas del Instituto Geográfico Nacional. Si un dato no se encuentra en una fuente fiable, la pregunta no entra.</p></li>
+        <li><span class="mono"><b>01</b></span><h3>Datos oficiales</h3><p>Habitantes del Padrón del INE, superficies del ISTAC, coordenadas del Instituto Geográfico Nacional y palabras del diccionario de la Academia Canaria de la Lengua. Si un dato no se encuentra en una fuente fiable, la pregunta no entra.</p></li>
         <li><span class="mono"><b>02</b></span><h3>Fuente y fecha en cada respuesta</h3><p>Después de responder ves el dato real, de dónde sale y a qué fecha se refiere. Los datos se regeneran con un script cuando sale un padrón nuevo.</p></li>
         <li><span class="mono"><b>03</b></span><h3>Sin cookies ni registro</h3><p>No hay cuentas: para el ranking basta un alias, y es opcional. Las visitas se cuentan de forma anónima con GoatCounter, sin cookies. El mapa se dibuja con el contorno de las islas, sin servicios de mapas externos.</p></li>
       </ul>

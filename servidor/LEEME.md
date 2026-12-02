@@ -9,7 +9,7 @@ La web sigue siendo estática. Solo `/api/*` se ejecuta en servidor, con Cloudfl
 | `GET /api/ranking?juego=…&periodo=dia\|semana` | Top 10 y tu puesto si mandas `X-Codigo` |
 | `POST /api/jugador` / `GET /api/jugador` | Crea un alias (devuelve el código una sola vez) / recupera el alias con el código |
 
-Juegos: `test`, `donde-esta` y `mas-o-menos`. El día cambia a medianoche, hora de Canarias. La semana va de lunes a domingo.
+Juegos: `test`, `canarismos` (los dos usan el motor de test), `donde-esta` y `mas-o-menos`. El día cambia a medianoche, hora de Canarias. La semana va de lunes a domingo.
 
 - **Rutas:** `functions/api/*.js`
 - **Lógica:** `servidor/juegos.js`

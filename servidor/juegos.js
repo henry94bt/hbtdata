@@ -7,7 +7,8 @@
 // Las tablas se crean solas la primera vez (ver ESQUEMA).
 
 export const JUEGOS = {
-  'test': { nombre: 'Test de Canarias', datos: '/juegos/datos/preguntas-canarias.json', minMs: 8000 },
+  'test': { nombre: 'Test de Canarias', datos: '/juegos/datos/preguntas-canarias.json', minMs: 8000, tipo: 'quiz' },
+  'canarismos': { nombre: 'Canarismos', datos: '/juegos/datos/canarismos.json', minMs: 8000, tipo: 'quiz' },
   'donde-esta': { nombre: '¿Dónde está?', datos: '/juegos/datos/sitios-canarias.json', minMs: 5000 },
   'mas-o-menos': { nombre: '¿Más o menos?', datos: '/juegos/datos/municipios-canarias.json', minMs: 0 },
 };
@@ -131,7 +132,7 @@ export async function datos(contexto, juego) {
 export async function retoDelDia(contexto, juego, fecha) {
   const d = await datos(contexto, juego);
   const rnd = await azar(contexto.env, juego + ':' + fecha);
-  if (juego === 'test') {
+  if (JUEGOS[juego].tipo === 'quiz') {
     // Igual que la partida libre: se reparten los tipos y se baraja.
     const porTipo = {};
     d.preguntas.forEach((q) => (porTipo[q.tipo] = porTipo[q.tipo] || []).push(q));
@@ -165,7 +166,7 @@ export function km(a, b) {
 export const puntosDistancia = (d) => (d <= 0.5 ? 1000 : Math.round(1000 * Math.exp(-(d - 0.5) / 25)));
 
 export function puntua(juego, d, ids, respuestas) {
-  if (juego === 'test') {
+  if (JUEGOS[juego].tipo === 'quiz') {
     const porId = Object.fromEntries(d.preguntas.map((q) => [q.id, q]));
     const aciertos = ids.map((id) => {
       const q = porId[id], r = respuestas[id];

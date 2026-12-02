@@ -1,0 +1,1265 @@
+{
+ "titulo": "Canarismos",
+ "url": "https://hbtdata.es/juegos/canarismos/",
+ "partida": 10,
+ "actualizado": "2026-12-02",
+ "niveles": [
+  {
+   "desde": 0,
+   "titulo": "Recién llegado",
+   "texto": "Pregúntale a tu abuela y vuelve mañana."
+  },
+  {
+   "desde": 4,
+   "titulo": "Se te entiende",
+   "texto": "Tienes el oído hecho, pero alguna palabra se te escapa."
+  },
+  {
+   "desde": 7,
+   "titulo": "Hablas canario",
+   "texto": "Ni el diccionario de la Academia te pilla."
+  },
+  {
+   "desde": 10,
+   "titulo": "Académico de la lengua",
+   "texto": "Ni un fallo. Esto merece un enyesque."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "guagua",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «guagua»?",
+   "opciones": [
+    "Canción de cuna",
+    "Autobús",
+    "Curiosear, fisgonear",
+    "Liarse a golpes"
+   ],
+   "correcta": "Autobús",
+   "dato": "«Guagua»: autobús. Es el vehículo de transporte colectivo de viajeros, urbano o interurbano.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=guagua",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "fisco",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «fisco»?",
+   "opciones": [
+    "Cuchillo grande",
+    "Una pizca, un poquito de algo",
+    "Salamanquesa",
+    "Judía verde"
+   ],
+   "correcta": "Una pizca, un poquito de algo",
+   "dato": "«Fisco»: una pizca, un poquito de algo. Se dice de una cantidad muy pequeña: un fisco de pan, un fisco de queso.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=fisco",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "millo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «millo»?",
+   "opciones": [
+    "Maíz",
+    "Liarse a golpes",
+    "Pescado de roca de gran tamaño",
+    "Arena"
+   ],
+   "correcta": "Maíz",
+   "dato": "«Millo»: maíz. La planta y su grano. Con millo tostado se hace el gofio más común.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=millo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "baifo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «baifo»?",
+   "opciones": [
+    "Cría de la cabra",
+    "Persona simple y necia",
+    "Persona ridícula y de poco seso",
+    "Dulce de miel en forma de cono"
+   ],
+   "correcta": "Cría de la cabra",
+   "dato": "«Baifo»: cría de la cabra. El cabrito. En algunas islas se precisa la edad: hasta que deja de mamar o hasta que le salen los cuernos.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=baifo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "machango",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «machango»?",
+   "opciones": [
+    "Persona ridícula y de poco seso",
+    "Millo o trigo tostado para picar",
+    "De piernas torcidas",
+    "Gofio con caldo caliente"
+   ],
+   "correcta": "Persona ridícula y de poco seso",
+   "dato": "«Machango»: persona ridícula y de poco seso. También se dice despectivamente de un niño, y de un muñeco hecho sin esmero.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=machango",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "cotufa",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «cotufa»?",
+   "opciones": [
+    "Persona del campo",
+    "Palomita de maíz",
+    "Forma de llamar a alguien o de mostrar sorpresa",
+    "Dulce de miel en forma de cono"
+   ],
+   "correcta": "Palomita de maíz",
+   "dato": "«Cotufa»: palomita de maíz. El grano de millo que se abre al tostarlo. Se usa sobre todo en las islas occidentales.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=cotufa",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "queque",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «queque»?",
+   "opciones": [
+    "Bizcocho",
+    "Margarita silvestre",
+    "Forma de llamar a alguien o de mostrar sorpresa",
+    "Autobús"
+   ],
+   "correcta": "Bizcocho",
+   "dato": "«Queque»: bizcocho. Dulce de harina, huevo y azúcar, cocido al horno; en algunas recetas lleva pasas y almendras.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=queque",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "arrorro",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «arrorró»?",
+   "opciones": [
+    "De piernas torcidas",
+    "Pescado con papas y batatas",
+    "Fiesta con comida, bebida y cantos",
+    "Canción de cuna"
+   ],
+   "correcta": "Canción de cuna",
+   "dato": "«Arrorró»: canción de cuna. Canto tradicional y lento con el que se duerme a los niños.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=arrorr%C3%B3",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "totorota",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «totorota»?",
+   "opciones": [
+    "Persona atontada",
+    "Vasija que recoge el agua de la destiladera",
+    "Torcedura por un mal movimiento",
+    "Canica"
+   ],
+   "correcta": "Persona atontada",
+   "dato": "«Totorota»: persona atontada. También se dice, en broma, de la cabeza: «usa esa totorota».",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=totorota",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "tolete",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «tolete»?",
+   "opciones": [
+    "Pescado con papas y batatas",
+    "Persona tonta o simple",
+    "Empapar de agua",
+    "Millo o trigo tostado para picar"
+   ],
+   "correcta": "Persona tonta o simple",
+   "dato": "«Tolete»: persona tonta o simple. Además puede ser alguien vanidoso y ridículo, o un palo corto y grueso.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=tolete",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "guanajo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «guanajo»?",
+   "opciones": [
+    "Chancla",
+    "Puñetazo",
+    "Persona simple y necia",
+    "Pájaro de pecho amarillo y cola larga"
+   ],
+   "correcta": "Persona simple y necia",
+   "dato": "«Guanajo»: persona simple y necia. Se usa como sustantivo y como adjetivo.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=guanajo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "jeito",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «jeito»?",
+   "opciones": [
+    "Postre de almendra, huevo y miel",
+    "Torcedura por un mal movimiento",
+    "Alimoche, ave rapaz",
+    "Cuchillo grande"
+   ],
+   "correcta": "Torcedura por un mal movimiento",
+   "dato": "«Jeito»: torcedura por un mal movimiento. También es la maña o habilidad para hacer algo: tener jeito para el timple.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=jeito",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "magua",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «magua»?",
+   "opciones": [
+    "Arbusto de terrenos secos y volcánicos",
+    "Millo o trigo tostado para picar",
+    "Calabacín",
+    "Pena por lo que no se pudo hacer"
+   ],
+   "correcta": "Pena por lo que no se pudo hacer",
+   "dato": "«Magua»: pena por lo que no se pudo hacer. Lástima o añoranza por algo que se perdió o que no se hizo.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=magua",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "naife",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «naife»?",
+   "opciones": [
+    "Ruido o cantinela molesta",
+    "Cuchillo grande",
+    "Bizcocho",
+    "Niño pequeño"
+   ],
+   "correcta": "Cuchillo grande",
+   "dato": "«Naife»: cuchillo grande. Cuchillo o navaja grande, sobre todo en Gran Canaria y Tenerife.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=naife",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "chola",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «chola»?",
+   "opciones": [
+    "Niño pequeño",
+    "Trasto viejo que estorba",
+    "Chancla",
+    "Persona del campo"
+   ],
+   "correcta": "Chancla",
+   "dato": "«Chola»: chancla. Calzado ligero para estar en casa o ir a la playa. Antes también era el de lona con suela de esparto.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=chola",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "perenquen",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «perenquén»?",
+   "opciones": [
+    "Judía verde",
+    "Salamanquesa",
+    "Fiesta con comida, bebida y cantos",
+    "Dulce de miel en forma de cono"
+   ],
+   "correcta": "Salamanquesa",
+   "dato": "«Perenquén»: salamanquesa. Reptil pequeño, más que el lagarto, que se pega a paredes y techos de las casas.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=perinqu%C3%A9n",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "cambullon",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «cambullón»?",
+   "opciones": [
+    "Forma de llamar a alguien o de mostrar sorpresa",
+    "Sol fuerte del mediodía",
+    "Venta de mercancías en los barcos del puerto",
+    "Niño pequeño"
+   ],
+   "correcta": "Venta de mercancías en los barcos del puerto",
+   "dato": "«Cambullón»: venta de mercancías en los barcos del puerto. Comercio, a veces casi ilegal, con los tripulantes de barcos extranjeros atracados o fondeados.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=cambull%C3%B3n",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "bochinche",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «bochinche»?",
+   "opciones": [
+    "Persona simple y necia",
+    "Bar o casa de comidas popular",
+    "Chancla",
+    "Trasto viejo que estorba"
+   ],
+   "correcta": "Bar o casa de comidas popular",
+   "dato": "«Bochinche»: bar o casa de comidas popular. Sitio sencillo donde se sirven comidas típicas y vino del país.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=bochinche",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "timple",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «timple»?",
+   "opciones": [
+    "Agacharse o esconderse detrás de algo",
+    "Persona simple y necia",
+    "Guitarra pequeña de sonido agudo",
+    "Canica"
+   ],
+   "correcta": "Guitarra pequeña de sonido agudo",
+   "dato": "«Timple»: guitarra pequeña de sonido agudo. Instrumento típico de cuatro o cinco cuerdas que acompaña a la guitarra en el folclore canario.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=timple",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "fleje",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «fleje»?",
+   "opciones": [
+    "Judía verde",
+    "Empapar de agua",
+    "Un montón, gran cantidad",
+    "Venta de mercancías en los barcos del puerto"
+   ],
+   "correcta": "Un montón, gran cantidad",
+   "dato": "«Fleje»: un montón, gran cantidad. Un fleje de gente, un fleje de cosas. También es un haz o fajo.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=fleje",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "tenderete",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «tenderete»?",
+   "opciones": [
+    "Agacharse o esconderse detrás de algo",
+    "Fiesta con comida, bebida y cantos",
+    "Calabacín",
+    "Gofio con caldo caliente"
+   ],
+   "correcta": "Fiesta con comida, bebida y cantos",
+   "dato": "«Tenderete»: fiesta con comida, bebida y cantos. Ir de tenderete es irse de juerga.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=tenderete",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "jilorio",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «jilorio»?",
+   "opciones": [
+    "Hambre",
+    "Nervio de la hoja de palmera",
+    "Arena",
+    "Salamanquesa"
+   ],
+   "correcta": "Hambre",
+   "dato": "«Jilorio»: hambre. El malestar en el estómago que dan las ganas de comer.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=jilorio",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "enchumbar",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «enchumbar»?",
+   "opciones": [
+    "Persona alta y corpulenta",
+    "Empapar de agua",
+    "Persona del campo",
+    "Una pizca, un poquito de algo"
+   ],
+   "correcta": "Empapar de agua",
+   "dato": "«Enchumbar»: empapar de agua. Llegar enchumbado es llegar calado hasta los huesos.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=enchumbar",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "jable",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «jable»?",
+   "opciones": [
+    "Guitarra pequeña de sonido agudo",
+    "Pájaro de cabeza negra",
+    "Ganado suelto y sin marcar",
+    "Arena"
+   ],
+   "correcta": "Arena",
+   "dato": "«Jable»: arena. Según la isla, arena blanca de playa, arena volcánica o terreno de cultivo cubierto de arena.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=jable",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "bubango",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «bubango»?",
+   "opciones": [
+    "Gofio con caldo caliente",
+    "Calabacín",
+    "Liarse a golpes",
+    "Millo o trigo tostado para picar"
+   ],
+   "correcta": "Calabacín",
+   "dato": "«Bubango»: calabacín. Calabacita cilíndrica, verde por fuera y blanca por dentro, parecida al calabacín.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=bubango",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "cambado",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «cambado»?",
+   "opciones": [
+    "Autobús",
+    "Maíz",
+    "De piernas torcidas",
+    "Bar o casa de comidas popular"
+   ],
+   "correcta": "De piernas torcidas",
+   "dato": "«Cambado»: de piernas torcidas. También se dice de quien está encorvado o jorobado.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=cambado",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "arretranco",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «arretranco»?",
+   "opciones": [
+    "Alimoche, ave rapaz",
+    "Margarita silvestre",
+    "Trasto viejo que estorba",
+    "Gofio con caldo caliente"
+   ],
+   "correcta": "Trasto viejo que estorba",
+   "dato": "«Arretranco»: trasto viejo que estorba. También, de forma despectiva, una persona despreciable.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=arretranco",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "gofio",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «gofio»?",
+   "opciones": [
+    "Asomarse echando el cuerpo hacia delante",
+    "Harina de grano tostado",
+    "Canción de cuna",
+    "Cuchillo grande"
+   ],
+   "correcta": "Harina de grano tostado",
+   "dato": "«Gofio»: harina de grano tostado. Harina de millo, trigo, cebada u otros granos tostados.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=gofio",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "enyesque",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «enyesque»?",
+   "opciones": [
+    "Guitarra pequeña de sonido agudo",
+    "Tapa o aperitivo",
+    "Labio",
+    "Una pizca, un poquito de algo"
+   ],
+   "correcta": "Tapa o aperitivo",
+   "dato": "«Enyesque»: tapa o aperitivo. Lo que se pone para acompañar la bebida: queso, aceitunas, almendras…",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=enyesque",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "rebenque",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «rebenque»?",
+   "opciones": [
+    "Pájaro de cabeza negra",
+    "Dulce de miel en forma de cono",
+    "Látigo",
+    "Pescado con papas y batatas"
+   ],
+   "correcta": "Látigo",
+   "dato": "«Rebenque»: látigo. También es un juego infantil, en Lanzarote y Tenerife, en el que se busca un látigo escondido.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=rebenque",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "malpais",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «malpaís»?",
+   "opciones": [
+    "Vasija que recoge el agua de la destiladera",
+    "Terreno cubierto de lava",
+    "Tapa o aperitivo",
+    "Canica"
+   ],
+   "correcta": "Terreno cubierto de lava",
+   "dato": "«Malpaís»: terreno cubierto de lava. Terreno de lava o materiales volcánicos, como los de Lanzarote.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=malpa%C3%ADs",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "tafena",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «tafeña»?",
+   "opciones": [
+    "Sol fuerte del mediodía",
+    "Millo o trigo tostado para picar",
+    "Bizcocho",
+    "Coche viejo y destartalado"
+   ],
+   "correcta": "Millo o trigo tostado para picar",
+   "dato": "«Tafeña»: millo o trigo tostado para picar. Grano tostado que se aparta para comerlo como golosina.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=tafe%C3%B1a",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "mago",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «mago»?",
+   "opciones": [
+    "Persona del campo",
+    "Canica",
+    "Salamanquesa",
+    "Tapa o aperitivo"
+   ],
+   "correcta": "Persona del campo",
+   "dato": "«Mago»: persona del campo. Quien vive y trabaja en el campo. Desde la capital, también cualquiera de un pueblo de la isla.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=mago",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "alongarse",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «alongarse»?",
+   "opciones": [
+    "Una pizca, un poquito de algo",
+    "Persona del campo",
+    "Asomarse echando el cuerpo hacia delante",
+    "Persona informal e irresponsable"
+   ],
+   "correcta": "Asomarse echando el cuerpo hacia delante",
+   "dato": "«Alongarse»: asomarse echando el cuerpo hacia delante. Inclinar el tronco y la cabeza hacia delante, a veces desde un borde alto y con riesgo de caerse.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=alongar",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "empatar",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «empatar»?",
+   "opciones": [
+    "Maíz",
+    "Autobús",
+    "Persona tonta o simple",
+    "Empalmar cuerdas o cables"
+   ],
+   "correcta": "Empalmar cuerdas o cables",
+   "dato": "«Empatar»: empalmar cuerdas o cables. Unir dos cabos, cuerdas o alambres. También atar el anzuelo al sedal.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=empatar",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "fajarse",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «fajarse»?",
+   "opciones": [
+    "Cría de la cabra",
+    "Bar o casa de comidas popular",
+    "Bizcocho",
+    "Liarse a golpes"
+   ],
+   "correcta": "Liarse a golpes",
+   "dato": "«Fajarse»: liarse a golpes. Irse a las manos. En la lucha canaria, agarrarse los dos luchadores.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=fajarse",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "bemba",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «bemba»?",
+   "opciones": [
+    "Alimoche, ave rapaz",
+    "Labio",
+    "Salamanquesa",
+    "Látigo"
+   ],
+   "correcta": "Labio",
+   "dato": "«Bemba»: labio. Sobre todo el labio grueso. Se usa mucho en plural: las bembas.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=bemba",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "boliche",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «boliche»?",
+   "opciones": [
+    "Canica",
+    "Cuchillo grande",
+    "Caracol de mar pequeño",
+    "Canción de cuna"
+   ],
+   "correcta": "Canica",
+   "dato": "«Boliche»: canica. Bolita de barro, vidrio u otro material duro, y el juego de lanzarlas.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=boliche",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "pina",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «piña»?",
+   "opciones": [
+    "Persona simple y necia",
+    "Puñetazo",
+    "Margarita silvestre",
+    "Agacharse o esconderse detrás de algo"
+   ],
+   "correcta": "Puñetazo",
+   "dato": "«Piña»: puñetazo. También es la mazorca del millo y el racimo de plátanos.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=pi%C3%B1a",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "solajero",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «solajero»?",
+   "opciones": [
+    "Sol fuerte del mediodía",
+    "Pescado con papas y batatas",
+    "Bar o casa de comidas popular",
+    "Canción de cuna"
+   ],
+   "correcta": "Sol fuerte del mediodía",
+   "dato": "«Solajero»: sol fuerte del mediodía. El sol que pega a mediodía y da insolaciones.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=solajero",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "cachorro",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «cachorro»?",
+   "opciones": [
+    "Persona alta y corpulenta",
+    "Trasto viejo que estorba",
+    "Chancla",
+    "Cría de la cabra"
+   ],
+   "correcta": "Persona alta y corpulenta",
+   "dato": "«Cachorro»: persona alta y corpulenta. Alguien fuerte y grande. También se llama así al mero pequeño.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=cachorro",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "chinijo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «chinijo»?",
+   "opciones": [
+    "Agacharse o esconderse detrás de algo",
+    "Niño pequeño",
+    "Postre de almendra, huevo y miel",
+    "Dulce de miel en forma de cono"
+   ],
+   "correcta": "Niño pequeño",
+   "dato": "«Chinijo»: niño pequeño. Palabra de Lanzarote; también se dice de las cosas pequeñas, como el Archipiélago Chinijo.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=chinijo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "golisnear",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «golisnear»?",
+   "opciones": [
+    "Arena",
+    "Autobús",
+    "Arbusto de terrenos secos y volcánicos",
+    "Curiosear, fisgonear"
+   ],
+   "correcta": "Curiosear, fisgonear",
+   "dato": "«Golisnear»: curiosear, fisgonear. Se suele pronunciar «golisniar».",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=golisnear",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "fotingo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «fotingo»?",
+   "opciones": [
+    "Pescado con papas y batatas",
+    "Postre de almendra, huevo y miel",
+    "Barreño de barro para amasar",
+    "Coche viejo y destartalado"
+   ],
+   "correcta": "Coche viejo y destartalado",
+   "dato": "«Fotingo»: coche viejo y destartalado. Familiarmente, cualquier coche.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=fotingo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "pirgano",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «pírgano»?",
+   "opciones": [
+    "Persona del campo",
+    "Ruido o cantinela molesta",
+    "Nervio de la hoja de palmera",
+    "Torcedura por un mal movimiento"
+   ],
+   "correcta": "Nervio de la hoja de palmera",
+   "dato": "«Pírgano»: nervio de la hoja de palmera. Se usaba para palos de escoba y en cestería. También se dice de una persona alta y flaca.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=p%C3%ADrgano",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "bernegal",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «bernegal»?",
+   "opciones": [
+    "Gofio con caldo caliente",
+    "Alimoche, ave rapaz",
+    "Vasija que recoge el agua de la destiladera",
+    "Asomarse echando el cuerpo hacia delante"
+   ],
+   "correcta": "Vasija que recoge el agua de la destiladera",
+   "dato": "«Bernegal»: vasija que recoge el agua de la destiladera. Recipiente de barro que recibe el agua filtrada por la piedra de destilar.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=bernegal",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "lebrillo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «lebrillo»?",
+   "opciones": [
+    "Curiosear, fisgonear",
+    "Fiesta con comida, bebida y cantos",
+    "Ganado suelto y sin marcar",
+    "Barreño de barro para amasar"
+   ],
+   "correcta": "Barreño de barro para amasar",
+   "dato": "«Lebrillo»: barreño de barro para amasar. Vasija más ancha por arriba que por abajo, para amasar el gofio o fregar la loza.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=lebrillo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "ganigo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «gánigo»?",
+   "opciones": [
+    "Pena por lo que no se pudo hacer",
+    "Nervio de la hoja de palmera",
+    "Ruido o cantinela molesta",
+    "Vasija de barro de origen aborigen"
+   ],
+   "correcta": "Vasija de barro de origen aborigen",
+   "dato": "«Gánigo»: vasija de barro de origen aborigen. Recipiente de barro cocido de tradición prehispánica, a menudo de forma semiesférica.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=g%C3%A1nigo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "chafalmeja",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «chafalmeja»?",
+   "opciones": [
+    "Un montón, gran cantidad",
+    "Torcedura por un mal movimiento",
+    "Dulce de miel en forma de cono",
+    "Persona informal e irresponsable"
+   ],
+   "correcta": "Persona informal e irresponsable",
+   "dato": "«Chafalmeja»: persona informal e irresponsable. Alguien en quien no se puede confiar mucho.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=chafalmeja",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "guanil",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «guanil»?",
+   "opciones": [
+    "Canción de cuna",
+    "Arbusto de terrenos secos y volcánicos",
+    "Arena",
+    "Ganado suelto y sin marcar"
+   ],
+   "correcta": "Ganado suelto y sin marcar",
+   "dato": "«Guanil»: ganado suelto y sin marcar. Dicho del ganado que se cría suelto, sin marca del dueño.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=guanil",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "escaldon",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «escaldón»?",
+   "opciones": [
+    "Postre de almendra, huevo y miel",
+    "Agacharse o esconderse detrás de algo",
+    "Judía verde",
+    "Gofio con caldo caliente"
+   ],
+   "correcta": "Gofio con caldo caliente",
+   "dato": "«Escaldón»: gofio con caldo caliente. En algunas islas, también un guiso de papas o de pescado.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=escald%C3%B3n",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "burgado",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «burgado»?",
+   "opciones": [
+    "Látigo",
+    "Caracol de mar pequeño",
+    "Margarita silvestre",
+    "Empapar de agua"
+   ],
+   "correcta": "Caracol de mar pequeño",
+   "dato": "«Burgado»: caracol de mar pequeño. Caracol marino comestible, de concha oscura jaspeada de blanco.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=burgado",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "cherne",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «cherne»?",
+   "opciones": [
+    "Pescado de roca de gran tamaño",
+    "Autobús",
+    "Guitarra pequeña de sonido agudo",
+    "Persona alta y corpulenta"
+   ],
+   "correcta": "Pescado de roca de gran tamaño",
+   "dato": "«Cherne»: pescado de roca de gran tamaño. Pez pardo de los fondos rocosos profundos.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=cherne",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "guirre",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «guirre»?",
+   "opciones": [
+    "Persona alta y corpulenta",
+    "Canica",
+    "Alimoche, ave rapaz",
+    "Vasija que recoge el agua de la destiladera"
+   ],
+   "correcta": "Alimoche, ave rapaz",
+   "dato": "«Guirre»: alimoche, ave rapaz. Ave carroñera de pecho blanco, la subespecie canaria del alimoche.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=guirre",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "alpispa",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «alpispa»?",
+   "opciones": [
+    "Agacharse o esconderse detrás de algo",
+    "Pájaro de pecho amarillo y cola larga",
+    "Persona informal e irresponsable",
+    "Autobús"
+   ],
+   "correcta": "Pájaro de pecho amarillo y cola larga",
+   "dato": "«Alpispa»: pájaro de pecho amarillo y cola larga. Pájaro de lugares húmedos que mueve la cola sin parar.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=alpispa",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "capirote",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «capirote»?",
+   "opciones": [
+    "Canica",
+    "Vasija de barro de origen aborigen",
+    "Pájaro de cabeza negra",
+    "Coche viejo y destartalado"
+   ],
+   "correcta": "Pájaro de cabeza negra",
+   "dato": "«Capirote»: pájaro de cabeza negra. Pájaro cantor de la laurisilva, los cultivos y los jardines.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=capirote",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "magarza",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «magarza»?",
+   "opciones": [
+    "Margarita silvestre",
+    "Dulce de miel en forma de cono",
+    "Trasto viejo que estorba",
+    "Pájaro de pecho amarillo y cola larga"
+   ],
+   "correcta": "Margarita silvestre",
+   "dato": "«Magarza»: margarita silvestre. Varias especies endémicas de margaritas, muy usadas como plantas ornamentales.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=magarza",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "tabaiba",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «tabaiba»?",
+   "opciones": [
+    "Guitarra pequeña de sonido agudo",
+    "Caracol de mar pequeño",
+    "Arbusto de terrenos secos y volcánicos",
+    "Torcedura por un mal movimiento"
+   ],
+   "correcta": "Arbusto de terrenos secos y volcánicos",
+   "dato": "«Tabaiba»: arbusto de terrenos secos y volcánicos. Varias especies de euforbias ramificadas de las zonas bajas de las islas.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=tabaiba",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "bienmesabe",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «bienmesabe»?",
+   "opciones": [
+    "Tapa o aperitivo",
+    "Guitarra pequeña de sonido agudo",
+    "Asomarse echando el cuerpo hacia delante",
+    "Postre de almendra, huevo y miel"
+   ],
+   "correcta": "Postre de almendra, huevo y miel",
+   "dato": "«Bienmesabe»: postre de almendra, huevo y miel. Postre de yemas, almendras molidas y miel; famoso el de Tejeda.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=bienmesabe",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "rapadura",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «rapadura»?",
+   "opciones": [
+    "Pena por lo que no se pudo hacer",
+    "Pescado con papas y batatas",
+    "Dulce de miel en forma de cono",
+    "Vasija que recoge el agua de la destiladera"
+   ],
+   "correcta": "Dulce de miel en forma de cono",
+   "dato": "«Rapadura»: dulce de miel en forma de cono. Dulce típico de La Palma, a base de miel, que puede llevar gofio.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=rapadura",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "sancocho",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «sancocho»?",
+   "opciones": [
+    "Persona tonta o simple",
+    "Pescado con papas y batatas",
+    "Liarse a golpes",
+    "Empalmar cuerdas o cables"
+   ],
+   "correcta": "Pescado con papas y batatas",
+   "dato": "«Sancocho»: pescado con papas y batatas. Pescado guisado con papas o batatas, acompañado de mojo.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=sancocho",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "habichuela",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «habichuela»?",
+   "opciones": [
+    "Persona del campo",
+    "Venta de mercancías en los barcos del puerto",
+    "Judía verde",
+    "Guitarra pequeña de sonido agudo"
+   ],
+   "correcta": "Judía verde",
+   "dato": "«Habichuela»: judía verde. La planta y su vaina tierna, muy usada en la cocina canaria.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=habichuela",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "guineo",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «guineo»?",
+   "opciones": [
+    "Asomarse echando el cuerpo hacia delante",
+    "Niño pequeño",
+    "Calabacín",
+    "Ruido o cantinela molesta"
+   ],
+   "correcta": "Ruido o cantinela molesta",
+   "dato": "«Guineo»: ruido o cantinela molesta. Un ruido continuo y desagradable, o algo que se repite hasta cansar.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=guineo",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "chacho",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «chacho»?",
+   "opciones": [
+    "Forma de llamar a alguien o de mostrar sorpresa",
+    "Alimoche, ave rapaz",
+    "Cuchillo grande",
+    "Bizcocho"
+   ],
+   "correcta": "Forma de llamar a alguien o de mostrar sorpresa",
+   "dato": "«Chacho»: forma de llamar a alguien o de mostrar sorpresa. Se usa entre iguales: «Chacho, devuélveme el libro».",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=chacho",
+    "fecha": "consultado el 02/12/2026"
+   }
+  },
+  {
+   "id": "atorrarse",
+   "tipo": "opciones",
+   "etiqueta": "//canarismo",
+   "enunciado": "¿Qué significa «atorrarse»?",
+   "opciones": [
+    "Hambre",
+    "Gofio con caldo caliente",
+    "Cuchillo grande",
+    "Agacharse o esconderse detrás de algo"
+   ],
+   "correcta": "Agacharse o esconderse detrás de algo",
+   "dato": "«Atorrarse»: agacharse o esconderse detrás de algo. Encogerse para ocultarse. También quedarse al margen para pasar desapercibido.",
+   "fuente": {
+    "nombre": "Academia Canaria de la Lengua · Diccionario básico de canarismos",
+    "url": "https://www.academiacanarialengua.org/diccionario/buscar/?q=atorrar",
+    "fecha": "consultado el 02/12/2026"
+   }
+  }
+ ]
+}
