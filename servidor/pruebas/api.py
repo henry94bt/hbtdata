@@ -10,6 +10,7 @@ def ok(c, m):
     if not c: fallos += 1
 def pide(ruta, metodo="GET", cuerpo=None, codigo=None, cab=None, crudo=None):
     h = {"content-type": "application/json"} if cuerpo is not None or crudo is not None else {}
+    h["user-agent"] = "Mozilla/5.0 (pruebas hbtdata)"   # Cloudflare bloquea el de Python por defecto
     if codigo: h["x-codigo"] = codigo
     h.update(cab or {})
     data = crudo if crudo is not None else (json.dumps(cuerpo).encode() if cuerpo is not None else None)
