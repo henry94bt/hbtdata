@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Avisos y cifras de los juegos · hbtdata</title>
+<meta name="theme-color" content="#04161C">
+<link rel="stylesheet" href="../../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="../../assets/juegos/juegos.css">
+<style>
+  main{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-weight:300;font-size:2rem;margin:10px 0 20px}
+  h2{font-weight:300;font-size:1.3rem;margin:30px 0 12px}
+  .entrada-clave{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input,select,textarea{padding:11px 14px;border-radius:10px;border:1px solid rgba(247,243,236,.3);background:rgba(4,22,28,.6);color:var(--claro);font:inherit}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+  .filtros button[aria-pressed=true]{border-color:var(--ocre);color:var(--ocre)}
+  .aviso{border:1px solid var(--linea);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:rgba(8,42,51,.5)}
+  .aviso .cab{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--tenue);text-transform:uppercase}
+  .aviso .cab b{color:var(--ocre);font-weight:500}
+  .aviso .txt{margin:10px 0 6px;white-space:pre-wrap;font-size:1rem}
+  .aviso .ctx{font-size:.84rem;color:var(--tenue);white-space:pre-wrap;border-left:2px solid var(--linea);padding-left:10px;margin:6px 0}
+  .aviso .acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .aviso .acc input{flex:1;min-width:180px;padding:8px 12px;font-size:.9rem}
+  .aviso .acc .pildora{padding:9px 14px}
+  .aviso.auto{border-style:dashed}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--linea)}
+  th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);font-weight:500}
+  td.n{font-family:var(--mono);text-align:right}
+  th.n{text-align:right}
+  .estado{min-height:1.4em;color:var(--suave);font-size:.9rem;margin-top:8px}
+  .nota{color:var(--tenue);font-size:.86rem;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <p class="mono"><b>//juegos</b> &nbsp;Solo para administración</p>
+  <h1>Avisos, cifras y moderación</h1>
+
+  <form class="entrada-clave" data-clave>
+    <label class="solo-lector" for="clave">Contraseña (secreto ADMIN)</label>
+    <input id="clave" type="password" autocomplete="current-password" placeholder="Contraseña (secreto ADMIN de Cloudflare)" required>
+    <button class="pildora llena" type="submit">Entrar</button>
+    <button class="pildora" type="button" data-salir hidden>Salir</button>
+  </form>
+  <p class="estado" data-estado role="status"></p>
+
+  <div data-panel hidden>
+    <h2>Cifras</h2>
+    <div data-cifras></div>
+    <button class="pildora" type="button" data-detalle>Ver jugadores por día y vuelta al día siguiente</button>
+    <p class="nota">El detalle recorre la tabla de partidas: úsalo de vez en cuando, no lo recargues sin parar.</p>
+
+    <h2>Avisos de fallos</h2>
+    <div class="filtros" data-filtros>
+      <button class="pildora" type="button" data-f="nuevo">Nuevos</button>
+      <button class="pildora" type="button" data-f="visto">Vistos</button>
+      <button class="pildora" type="button" data-f="arreglado">Arreglados</button>
+      <button class="pildora" type="button" data-f="descartado">Descartados</button>
+      <button class="pildora" type="button" data-f="todos">Todos</button>
+    </div>
+    <div data-avisos></div>
+
+    <h2>Moderar un alias</h2>
+    <form class="entrada-clave" data-moderar>
+      <input name="alias" placeholder="Alias exacto" required maxlength="20">
+      <button class="pildora" type="submit" value="ocultar">Sacar del ranking</button>
+      <button class="pildora" type="submit" value="mostrar">Devolver al ranking</button>
+    </form>
+    <p class="nota">Sacar un alias lo quita de todas las tablas (el jugador sigue pudiendo jugar, pero nadie lo ve). La caché tarda hasta 30 segundos.</p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var clave = sessionStorage.getItem('hbt-admin') || '', filtro = 'nuevo';
+  var estado = $('[data-estado]');
+  function api(ruta, cuerpo) {
+    return fetch('/api/admin' + ruta, { method: cuerpo ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + clave, 'content-type': 'application/json', accept: 'application/json' }, body: cuerpo ? JSON.stringify(cuerpo) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Error ' + r.status); return d; }); });
+  }
+  function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; }
+  function fecha(iso) { try { return new Date(iso).toLocaleString('es-ES', { timeZone: 'Atlantic/Canary', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
+
+  function cifras(detalle) {
+    return api('?ver=cifras' + (detalle ? '&detalle=1' : '')).then(function (c) {
+      var caja = $('[data-cifras]'); caja.innerHTML = '';
+      var p = el('p', null, 'Jugadores con alias: ' + c.jugadores.total + ' (nuevos en las últimas 24 h: ' + (c.jugadores.nuevos_hoy || 0) + '). Avisos: ' +
+        (c.avisos.map(function (a) { return a.n + ' ' + a.estado + (a.n === 1 ? '' : 's'); }).join(', ') || 'ninguno') + '.');
+      caja.appendChild(p);
+      var t = el('table'), cab = el('tr');
+      ['Juego', 'Hoy (' + +c.hoy.slice(8) + '/' + +c.hoy.slice(5, 7) + ')', 'Ayer', 'Esta semana'].forEach(function (h, i) { cab.appendChild(el('th', i ? 'n' : null, h)); });
+      t.appendChild(cab);
+      c.juegos.forEach(function (j) {
+        var tr = el('tr'); tr.appendChild(el('td', null, j));
+        [['dia', c.hoy], ['dia', c.ayer], ['semana', c.semana]].forEach(function (x) {
+          var f = c.conteos.filter(function (k) { return k.juego === j && k.periodo === x[0] && k.clave === x[1]; })[0];
+          tr.appendChild(el('td', 'n', f ? f.n : 0));
+        });
+        t.appendChild(tr);
+      });
+      caja.appendChild(t);
+      if (c.detalle) {
+        var t2 = el('table'), c2 = el('tr');
+        ['Día', 'Jugadores distintos', 'Partidas'].forEach(function (h, i) { c2.appendChild(el('th', i ? 'n' : null, h)); }); t2.appendChild(c2);
+        c.dias.forEach(function (d) { var tr = el('tr'); tr.appendChild(el('td', null, d.fecha)); tr.appendChild(el('td', 'n', d.jugadores)); tr.appendChild(el('td', 'n', d.partidas)); t2.appendChild(tr); });
+        caja.appendChild(el('h2', null, 'Jugadores por día')); caja.appendChild(t2);
+        if (c.vuelta) caja.appendChild(el('p', null, 'De los ' + c.vuelta.ayer + ' que jugaron ayer, hoy han vuelto ' + c.vuelta.vuelven + (c.vuelta.ayer ? ' (' + Math.round(c.vuelta.vuelven / c.vuelta.ayer * 100) + ' %).' : '.')));
+      }
+    });
+  }
+  function avisos() {
+    [].forEach.call(document.querySelectorAll('[data-f]'), function (b) { b.setAttribute('aria-pressed', b.dataset.f === filtro ? 'true' : 'false'); });
+    return api('?ver=avisos&estado=' + filtro).then(function (r) {
+      var caja = $('[data-avisos]'); caja.innerHTML = '';
+      if (!r.avisos.length) caja.appendChild(el('p', 'nota', 'No hay avisos en este estado.'));
+      r.avisos.forEach(function (a) {
+        var d = el('div', 'aviso' + (a.tipo === 'auto' ? ' auto' : ''));
+        var cab = el('div', 'cab');
+        var n = el('b', null, '#' + a.id); cab.appendChild(n);
+        [fecha(a.creado), a.tipo === 'auto' ? 'error automático' : 'aviso', a.juego || a.pagina || '—', a.navegador || '', a.alias ? 'alias: ' + a.alias : 'sin alias', a.estado].forEach(function (x) { if (x) cab.appendChild(el('span', null, x)); });
+        d.appendChild(cab);
+        d.appendChild(el('p', 'txt', a.texto));
+        if (a.contexto) d.appendChild(el('p', 'ctx', a.contexto));
+        var acc = el('div', 'acc');
+        var nota = el('input'); nota.placeholder = 'Nota (opcional)'; nota.value = a.nota || ''; nota.maxLength = 500; acc.appendChild(nota);
+        ['visto', 'arreglado', 'descartado', 'nuevo'].filter(function (e) { return e !== a.estado; }).forEach(function (e) {
+          var b = el('button', 'pildora', { visto: 'Visto', arreglado: 'Arreglado', descartado: 'Descartar', nuevo: 'Volver a nuevo' }[e]); b.type = 'button';
+          b.onclick = function () { api('', { accion: 'aviso', id: a.id, estado: e, nota: nota.value }).then(function () { d.remove(); estado.textContent = 'Aviso #' + a.id + ': ' + e + '.'; }).catch(function (x) { estado.textContent = x.message; }); };
+          acc.appendChild(b);
+        });
+        d.appendChild(acc);
+        caja.appendChild(d);
+      });
+    });
+  }
+  function entra() {
+    estado.textContent = 'Cargando…';
+    Promise.all([cifras(false), avisos()]).then(function () {
+      estado.textContent = ''; $('[data-panel]').hidden = false; $('[data-salir]').hidden = false; $('#clave').hidden = true; $('[data-clave] [type=submit]').hidden = true;
+      sessionStorage.setItem('hbt-admin', clave);
+    }).catch(function (e) { estado.textContent = e.message; sessionStorage.removeItem('hbt-admin'); });
+  }
+  $('[data-clave]').onsubmit = function (e) { e.preventDefault(); clave = $('#clave').value.trim(); entra(); };
+  $('[data-salir]').onclick = function () { sessionStorage.removeItem('hbt-admin'); location.reload(); };
+  $('[data-detalle]').onclick = function () { cifras(true).catch(function (e) { estado.textContent = e.message; }); };
+  [].forEach.call(document.querySelectorAll('[data-f]'), function (b) { b.onclick = function () { filtro = b.dataset.f; avisos().catch(function (e) { estado.textContent = e.message; }); }; });
+  $('[data-moderar]').onsubmit = function (e) {
+    e.preventDefault();
+    var accion = e.submitter && e.submitter.value === 'mostrar' ? 'mostrar' : 'ocultar';
+    api('', { accion: accion, alias: e.target.alias.value }).then(function (r) { estado.textContent = r.alias + (r.oculto ? ' ya no sale en el ranking.' : ' vuelve a salir en el ranking.') + ' ' + r.nota; })
+      .catch(function (x) { estado.textContent = x.message; });
+  };
+  if (clave) entra();
+})();
+</script>
+</body>
+</html>

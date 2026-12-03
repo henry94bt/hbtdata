@@ -21,8 +21,11 @@
     instruccion: $('[data-instruccion]'), confirmar: $('[data-accion=confirmar]'), centro: $('[data-accion=centro]'),
     siguiente: $('[data-accion=siguiente]'), resultado: $('[data-resultado]'), km: $('[data-km]'), puntos: $('[data-puntos]'),
     donde: $('[data-donde]'), fuente: $('[data-fuente]'), total: $('[data-total]'), nivel: $('[data-nivel]'),
-    lista: $('[data-lista]'), otra: $('[data-accion=otra]'), compartir: $('.compartir'), progreso: $('.progreso'), marcador: $('[data-marcador-vivo]')
+    lista: $('[data-lista]'), otra: $('[data-accion=otra]'), compartir: $('.compartir'), progreso: $('.progreso'), marcador: $('[data-marcador-vivo]'),
+    reto: $('[data-accion=reto]'), bloqueRanking: $('[data-bloque-ranking]'), mensajeRanking: $('[data-mensaje-ranking]'), ranking: $('[data-ranking]'),
+    guardar: $('[data-accion=guardar]'), modo: $('[data-modo]')
   };
+  var R = window.Ranking, modo = 'libre', retoHoy = null, filtroLibre = null, resultado = null;
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var movil = function () { return window.matchMedia('(max-width: 760px)').matches; };
 
@@ -69,6 +72,8 @@
     mapa.setMaxBounds(L.latLngBounds([17, -29], [39, -3]));   // holgado: con el panel encima, el encuadre necesita margen
     pintaFiltros();
     encuadra(limitesFiltro(), 9);
+    if (R && el.reto) R.preparaBoton(el.reto, 'donde-esta', function (r) { empieza('reto', r); }, verRanking);
+    else if (el.reto) el.reto.hidden = true;
   }).catch(function () {
     el.cuantos.textContent = 'No se pudieron cargar los datos del juego.';
   });
@@ -110,8 +115,16 @@
   function muestra(nombre) { Object.keys(P).forEach(function (p) { P[p].hidden = p !== nombre; }); raiz.dataset.estado = nombre; }
 
   // ---------- partida ----------
-  function empieza() {
-    ronda = J.baraja(candidatos()).slice(0, filtro.largo); k = 0; jugadas = [];
+  function empieza(m, r) {
+    modo = m === 'reto' ? 'reto' : 'libre'; retoHoy = modo === 'reto' ? r : null;
+    if (filtroLibre) { filtro = filtroLibre; filtroLibre = null; }
+    if (modo === 'reto') {                         // el reto es igual para todos: sin filtros y sin decir la isla
+      filtroLibre = filtro; filtro = { isla: 'todas', categoria: 'todas', largo: r.ids.length };
+      var porId = {}; datos.sitios.forEach(function (s) { porId[s.id] = s; });
+      ronda = r.ids.map(function (id) { return porId[id]; }).filter(Boolean);
+    } else ronda = J.baraja(candidatos()).slice(0, filtro.largo);
+    if (el.modo) el.modo.textContent = modo === 'reto' ? R.nombreReto(r.fecha) + ' · ' : '';
+    k = 0; jugadas = [];
     el.progreso.innerHTML = ronda.map(function () { return '<i></i>'; }).join('');
     capaRonda.clearLayers();
     muestra('juego');
@@ -205,14 +218,39 @@
     });
     muestra('final');
     setTimeout(function () { encuadra(b.pad(0.1), 10); }, 30);
-    var texto = datos.titulo + ' en Canarias: ' + J.miles(total) + ' de ' + J.miles(max) + ' puntos · ' + nivel + '\n' +
-      jugadas.map(function (j) { return j.puntos >= 800 ? '🟧' : j.puntos >= 400 ? '🟫' : '⬛'; }).join('') + '\n¿Tú lo harías mejor?';
+    var base = resultado = { titulo: datos.titulo, fecha: modo === 'reto' ? retoHoy.fecha : null, linea: J.miles(total) + ' de ' + J.miles(max) + ' puntos',
+      cuadricula: jugadas.map(function (j) { return j.puntos >= 800 ? '🟧' : j.puntos >= 400 ? '🟫' : '⬛'; }).join(''), cierre: modo === 'reto' ? null : nivel + '. ¿Tú lo harías mejor?' };
     J.fuentesListas().then(function () {
-      var cv = J.tarjeta({ juego: datos.titulo, marcador: J.miles(total), de: 'puntos', nivel: nivel, barras: jugadas.map(function (j) { return j.puntos / 1000; }),
+      var cv = J.tarjeta({ juego: modo === 'reto' ? datos.titulo + ' · ' + R.nombreReto(retoHoy.fecha) : datos.titulo, marcador: J.miles(total), de: 'puntos', nivel: nivel, barras: jugadas.map(function (j) { return j.puntos / 1000; }),
         url: datos.url, frase: '¿Tú lo harías mejor?', dibujo: dibujo });
-      J.compartir({ lienzo: cv, texto: texto, url: datos.url, archivo: 'donde-esta-' + total + '-puntos.png', nodo: el.compartir });
+      J.compartir({ lienzo: cv, juego: 'donde-esta', texto: function () { return J.textoResultado(base); }, reto: function () { return J.textoReto(base); }, url: datos.url, archivo: 'donde-esta-' + total + '-puntos.png', nodo: el.compartir });
     });
     el.total.focus({ preventScroll: true });
+    el.compartir.hidden = false;
+    if (modo === 'reto') envia(); else el.bloqueRanking.hidden = true;
+  }
+
+  // ---------- ranking ----------
+  function envia() {
+    var respuestas = {};
+    jugadas.forEach(function (j) { respuestas[j.sitio.id] = { lat: +j.intento.lat.toFixed(5), lng: +j.intento.lng.toFixed(5) }; });
+    R.guardaReto({ juego: 'donde-esta', reto: retoHoy, respuestas: respuestas, el: el,
+      alJugar: function (x) { empieza('reto', x); }, alVer: verRanking,
+      alGuardar: function (r) {
+        if (r.dia.yo && !r.dia.yo.tope) { resultado.puesto = r.dia.yo.puesto; resultado.total = r.dia.total; }
+        resultado.racha = r.racha;
+        R.apuntaTexto('donde-esta', r.fecha, J.textoResultado(resultado), J.textoReto(resultado), datos.url);
+      } });
+  }
+  function verRanking(r) {
+    muestra('final');
+    el.total.innerHTML = '<b></b><span></span>';
+    el.total.firstChild.textContent = J.miles(r.jugado.puntos); el.total.lastChild.textContent = ' / ' + J.miles(5000);
+    el.nivel.textContent = R.nombreReto(r.fecha) + ': hecho. Mañana hay otro.';
+    el.lista.innerHTML = ''; el.compartir.hidden = true;
+    el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.mensajeRanking.textContent = '';
+    R.pinta(el.ranking, { juego: 'donde-esta' });
+    R.compartirGuardado(el.bloqueRanking, 'donde-esta', r.fecha);
   }
 
   // Islas, intentos (ocre) y sitios reales (turquesa) en la tarjeta.
@@ -238,7 +276,7 @@
     ctx.restore();
   }
 
-  el.empezar.addEventListener('click', empieza);
-  el.otra.addEventListener('click', function () { muestra('inicio'); capaRonda.clearLayers(); encuadra(limitesFiltro(), 10); });
+  el.empezar.addEventListener('click', function () { empieza('libre'); });
+  el.otra.addEventListener('click', function () { if (filtroLibre) { filtro = filtroLibre; filtroLibre = null; } muestra('inicio'); capaRonda.clearLayers(); encuadra(limitesFiltro(), 10); });
   window.addEventListener('resize', function () { mapa.invalidateSize(); });
 })();

@@ -1,0 +1,634 @@
+{
+ "titulo": "¿Más o menos?",
+ "url": "https://hbtdata.es/juegos/mas-o-menos/",
+ "medida": "habitantes",
+ "fuente": {
+  "nombre": "INE · Cifras oficiales del Padrón municipal",
+  "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+  "fecha": "1 de enero de 2025"
+ },
+ "fuente_superficie": {
+  "nombre": "ISTAC · Superficie",
+  "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
+  "fecha": "2024"
+ },
+ "actualizado": "2026-12-01",
+ "municipios": [
+  {
+   "id": "frontera",
+   "nombre": "Frontera",
+   "isla": "El Hierro",
+   "habitantes": 4660,
+   "superficie": 81.3
+  },
+  {
+   "id": "el-pinar-de-el-hierro",
+   "nombre": "El Pinar de El Hierro",
+   "isla": "El Hierro",
+   "habitantes": 2042,
+   "superficie": 82.74
+  },
+  {
+   "id": "valverde",
+   "nombre": "Valverde",
+   "isla": "El Hierro",
+   "habitantes": 5338,
+   "superficie": 103.68
+  },
+  {
+   "id": "barlovento",
+   "nombre": "Barlovento",
+   "isla": "La Palma",
+   "habitantes": 2108,
+   "superficie": 43.5
+  },
+  {
+   "id": "brena-alta",
+   "nombre": "Breña Alta",
+   "isla": "La Palma",
+   "habitantes": 7487,
+   "superficie": 30.89
+  },
+  {
+   "id": "brena-baja",
+   "nombre": "Breña Baja",
+   "isla": "La Palma",
+   "habitantes": 6159,
+   "superficie": 14.16
+  },
+  {
+   "id": "fuencaliente-de-la-palma",
+   "nombre": "Fuencaliente de la Palma",
+   "isla": "La Palma",
+   "habitantes": 1965,
+   "superficie": 55.9
+  },
+  {
+   "id": "garafia",
+   "nombre": "Garafía",
+   "isla": "La Palma",
+   "habitantes": 2015,
+   "superficie": 102.58
+  },
+  {
+   "id": "los-llanos-de-aridane",
+   "nombre": "Los Llanos de Aridane",
+   "isla": "La Palma",
+   "habitantes": 20582,
+   "superficie": 35.6
+  },
+  {
+   "id": "el-paso",
+   "nombre": "El Paso",
+   "isla": "La Palma",
+   "habitantes": 8290,
+   "superficie": 135.94
+  },
+  {
+   "id": "puntagorda",
+   "nombre": "Puntagorda",
+   "isla": "La Palma",
+   "habitantes": 2345,
+   "superficie": 30.81
+  },
+  {
+   "id": "puntallana",
+   "nombre": "Puntallana",
+   "isla": "La Palma",
+   "habitantes": 2790,
+   "superficie": 35.05
+  },
+  {
+   "id": "san-andres-y-sauces",
+   "nombre": "San Andrés y Sauces",
+   "isla": "La Palma",
+   "habitantes": 4350,
+   "superficie": 42.87
+  },
+  {
+   "id": "santa-cruz-de-la-palma",
+   "nombre": "Santa Cruz de la Palma",
+   "isla": "La Palma",
+   "habitantes": 15690,
+   "superficie": 43.41
+  },
+  {
+   "id": "tazacorte",
+   "nombre": "Tazacorte",
+   "isla": "La Palma",
+   "habitantes": 4549,
+   "superficie": 12.04
+  },
+  {
+   "id": "tijarafe",
+   "nombre": "Tijarafe",
+   "isla": "La Palma",
+   "habitantes": 2733,
+   "superficie": 53.55
+  },
+  {
+   "id": "villa-de-mazo",
+   "nombre": "Villa de Mazo",
+   "isla": "La Palma",
+   "habitantes": 5131,
+   "superficie": 70.67
+  },
+  {
+   "id": "agulo",
+   "nombre": "Agulo",
+   "isla": "La Gomera",
+   "habitantes": 1078,
+   "superficie": 25.0
+  },
+  {
+   "id": "alajero",
+   "nombre": "Alajeró",
+   "isla": "La Gomera",
+   "habitantes": 2061,
+   "superficie": 49.61
+  },
+  {
+   "id": "hermigua",
+   "nombre": "Hermigua",
+   "isla": "La Gomera",
+   "habitantes": 1961,
+   "superficie": 39.16
+  },
+  {
+   "id": "san-sebastian-de-la-gomera",
+   "nombre": "San Sebastián de la Gomera",
+   "isla": "La Gomera",
+   "habitantes": 9574,
+   "superficie": 113.13
+  },
+  {
+   "id": "valle-gran-rey",
+   "nombre": "Valle Gran Rey",
+   "isla": "La Gomera",
+   "habitantes": 4830,
+   "superficie": 32.21
+  },
+  {
+   "id": "vallehermoso",
+   "nombre": "Vallehermoso",
+   "isla": "La Gomera",
+   "habitantes": 2938,
+   "superficie": 108.54
+  },
+  {
+   "id": "adeje",
+   "nombre": "Adeje",
+   "isla": "Tenerife",
+   "habitantes": 50021,
+   "superficie": 105.95
+  },
+  {
+   "id": "arafo",
+   "nombre": "Arafo",
+   "isla": "Tenerife",
+   "habitantes": 5945,
+   "superficie": 34.36
+  },
+  {
+   "id": "arico",
+   "nombre": "Arico",
+   "isla": "Tenerife",
+   "habitantes": 9505,
+   "superficie": 178.93
+  },
+  {
+   "id": "arona",
+   "nombre": "Arona",
+   "isla": "Tenerife",
+   "habitantes": 87793,
+   "superficie": 81.6
+  },
+  {
+   "id": "buenavista-del-norte",
+   "nombre": "Buenavista del Norte",
+   "isla": "Tenerife",
+   "habitantes": 4695,
+   "superficie": 66.36
+  },
+  {
+   "id": "candelaria",
+   "nombre": "Candelaria",
+   "isla": "Tenerife",
+   "habitantes": 29023,
+   "superficie": 49.48
+  },
+  {
+   "id": "fasnia",
+   "nombre": "Fasnia",
+   "isla": "Tenerife",
+   "habitantes": 3145,
+   "superficie": 45.25
+  },
+  {
+   "id": "garachico",
+   "nombre": "Garachico",
+   "isla": "Tenerife",
+   "habitantes": 4940,
+   "superficie": 29.03
+  },
+  {
+   "id": "granadilla-de-abona",
+   "nombre": "Granadilla de Abona",
+   "isla": "Tenerife",
+   "habitantes": 58752,
+   "superficie": 162.5
+  },
+  {
+   "id": "la-guancha",
+   "nombre": "La Guancha",
+   "isla": "Tenerife",
+   "habitantes": 5667,
+   "superficie": 23.8
+  },
+  {
+   "id": "guia-de-isora",
+   "nombre": "Guía de Isora",
+   "isla": "Tenerife",
+   "habitantes": 22654,
+   "superficie": 144.1
+  },
+  {
+   "id": "guimar",
+   "nombre": "Güímar",
+   "isla": "Tenerife",
+   "habitantes": 22009,
+   "superficie": 102.89
+  },
+  {
+   "id": "icod-de-los-vinos",
+   "nombre": "Icod de los Vinos",
+   "isla": "Tenerife",
+   "habitantes": 24616,
+   "superficie": 95.94
+  },
+  {
+   "id": "la-matanza-de-acentejo",
+   "nombre": "La Matanza de Acentejo",
+   "isla": "Tenerife",
+   "habitantes": 9089,
+   "superficie": 14.05
+  },
+  {
+   "id": "la-orotava",
+   "nombre": "La Orotava",
+   "isla": "Tenerife",
+   "habitantes": 42514,
+   "superficie": 206.89
+  },
+  {
+   "id": "puerto-de-la-cruz",
+   "nombre": "Puerto de la Cruz",
+   "isla": "Tenerife",
+   "habitantes": 31137,
+   "superficie": 8.83
+  },
+  {
+   "id": "los-realejos",
+   "nombre": "Los Realejos",
+   "isla": "Tenerife",
+   "habitantes": 37867,
+   "superficie": 56.47
+  },
+  {
+   "id": "el-rosario",
+   "nombre": "El Rosario",
+   "isla": "Tenerife",
+   "habitantes": 17958,
+   "superficie": 39.31
+  },
+  {
+   "id": "san-cristobal-de-la-laguna",
+   "nombre": "San Cristóbal de La Laguna",
+   "isla": "Tenerife",
+   "habitantes": 161108,
+   "superficie": 102.45
+  },
+  {
+   "id": "san-juan-de-la-rambla",
+   "nombre": "San Juan de la Rambla",
+   "isla": "Tenerife",
+   "habitantes": 4987,
+   "superficie": 20.61
+  },
+  {
+   "id": "san-miguel-de-abona",
+   "nombre": "San Miguel de Abona",
+   "isla": "Tenerife",
+   "habitantes": 23960,
+   "superficie": 42.04
+  },
+  {
+   "id": "santa-cruz-de-tenerife",
+   "nombre": "Santa Cruz de Tenerife",
+   "isla": "Tenerife",
+   "habitantes": 211957,
+   "superficie": 150.44
+  },
+  {
+   "id": "santa-ursula",
+   "nombre": "Santa Úrsula",
+   "isla": "Tenerife",
+   "habitantes": 15429,
+   "superficie": 22.37
+  },
+  {
+   "id": "santiago-del-teide",
+   "nombre": "Santiago del Teide",
+   "isla": "Tenerife",
+   "habitantes": 12582,
+   "superficie": 52.11
+  },
+  {
+   "id": "el-sauzal",
+   "nombre": "El Sauzal",
+   "isla": "Tenerife",
+   "habitantes": 9345,
+   "superficie": 18.2
+  },
+  {
+   "id": "los-silos",
+   "nombre": "Los Silos",
+   "isla": "Tenerife",
+   "habitantes": 4773,
+   "superficie": 24.55
+  },
+  {
+   "id": "tacoronte",
+   "nombre": "Tacoronte",
+   "isla": "Tenerife",
+   "habitantes": 24619,
+   "superficie": 30.0
+  },
+  {
+   "id": "el-tanque",
+   "nombre": "El Tanque",
+   "isla": "Tenerife",
+   "habitantes": 2787,
+   "superficie": 24.22
+  },
+  {
+   "id": "tegueste",
+   "nombre": "Tegueste",
+   "isla": "Tenerife",
+   "habitantes": 11490,
+   "superficie": 26.44
+  },
+  {
+   "id": "la-victoria-de-acentejo",
+   "nombre": "La Victoria de Acentejo",
+   "isla": "Tenerife",
+   "habitantes": 9448,
+   "superficie": 18.09
+  },
+  {
+   "id": "vilaflor-de-chasna",
+   "nombre": "Vilaflor de Chasna",
+   "isla": "Tenerife",
+   "habitantes": 1930,
+   "superficie": 56.27
+  },
+  {
+   "id": "agaete",
+   "nombre": "Agaete",
+   "isla": "Gran Canaria",
+   "habitantes": 5683,
+   "superficie": 44.51
+  },
+  {
+   "id": "aguimes",
+   "nombre": "Agüimes",
+   "isla": "Gran Canaria",
+   "habitantes": 33800,
+   "superficie": 78.9
+  },
+  {
+   "id": "la-aldea-de-san-nicolas",
+   "nombre": "La Aldea de San Nicolás",
+   "isla": "Gran Canaria",
+   "habitantes": 7401,
+   "superficie": 123.71
+  },
+  {
+   "id": "artenara",
+   "nombre": "Artenara",
+   "isla": "Gran Canaria",
+   "habitantes": 1024,
+   "superficie": 66.42
+  },
+  {
+   "id": "arucas",
+   "nombre": "Arucas",
+   "isla": "Gran Canaria",
+   "habitantes": 39232,
+   "superficie": 32.84
+  },
+  {
+   "id": "firgas",
+   "nombre": "Firgas",
+   "isla": "Gran Canaria",
+   "habitantes": 7728,
+   "superficie": 16.03
+  },
+  {
+   "id": "galdar",
+   "nombre": "Gáldar",
+   "isla": "Gran Canaria",
+   "habitantes": 25108,
+   "superficie": 62.55
+  },
+  {
+   "id": "ingenio",
+   "nombre": "Ingenio",
+   "isla": "Gran Canaria",
+   "habitantes": 32905,
+   "superficie": 39.09
+  },
+  {
+   "id": "mogan",
+   "nombre": "Mogán",
+   "isla": "Gran Canaria",
+   "habitantes": 21172,
+   "superficie": 171.42
+  },
+  {
+   "id": "moya",
+   "nombre": "Moya",
+   "isla": "Gran Canaria",
+   "habitantes": 8007,
+   "superficie": 32.2
+  },
+  {
+   "id": "las-palmas-de-gran-canaria",
+   "nombre": "Las Palmas de Gran Canaria",
+   "isla": "Gran Canaria",
+   "habitantes": 381868,
+   "superficie": 103.32
+  },
+  {
+   "id": "san-bartolome-de-tirajana",
+   "nombre": "San Bartolomé de Tirajana",
+   "isla": "Gran Canaria",
+   "habitantes": 54291,
+   "superficie": 332.42
+  },
+  {
+   "id": "santa-brigida",
+   "nombre": "Santa Brígida",
+   "isla": "Gran Canaria",
+   "habitantes": 18766,
+   "superficie": 23.83
+  },
+  {
+   "id": "santa-lucia-de-tirajana",
+   "nombre": "Santa Lucía de Tirajana",
+   "isla": "Gran Canaria",
+   "habitantes": 78584,
+   "superficie": 62.53
+  },
+  {
+   "id": "santa-maria-de-guia-de-gran-canaria",
+   "nombre": "Santa María de Guía de Gran Canaria",
+   "isla": "Gran Canaria",
+   "habitantes": 14311,
+   "superficie": 42.62
+  },
+  {
+   "id": "tejeda",
+   "nombre": "Tejeda",
+   "isla": "Gran Canaria",
+   "habitantes": 1806,
+   "superficie": 103.86
+  },
+  {
+   "id": "telde",
+   "nombre": "Telde",
+   "isla": "Gran Canaria",
+   "habitantes": 104168,
+   "superficie": 100.33
+  },
+  {
+   "id": "teror",
+   "nombre": "Teror",
+   "isla": "Gran Canaria",
+   "habitantes": 13211,
+   "superficie": 25.81
+  },
+  {
+   "id": "valleseco",
+   "nombre": "Valleseco",
+   "isla": "Gran Canaria",
+   "habitantes": 3775,
+   "superficie": 22.13
+  },
+  {
+   "id": "valsequillo-de-gran-canaria",
+   "nombre": "Valsequillo de Gran Canaria",
+   "isla": "Gran Canaria",
+   "habitantes": 9869,
+   "superficie": 38.8
+  },
+  {
+   "id": "vega-de-san-mateo",
+   "nombre": "Vega de San Mateo",
+   "isla": "Gran Canaria",
+   "habitantes": 7899,
+   "superficie": 38.21
+  },
+  {
+   "id": "antigua",
+   "nombre": "Antigua",
+   "isla": "Fuerteventura",
+   "habitantes": 14164,
+   "superficie": 250.25
+  },
+  {
+   "id": "betancuria",
+   "nombre": "Betancuria",
+   "isla": "Fuerteventura",
+   "habitantes": 801,
+   "superficie": 103.71
+  },
+  {
+   "id": "la-oliva",
+   "nombre": "La Oliva",
+   "isla": "Fuerteventura",
+   "habitantes": 30022,
+   "superficie": 355.33
+  },
+  {
+   "id": "pajara",
+   "nombre": "Pájara",
+   "isla": "Fuerteventura",
+   "habitantes": 21570,
+   "superficie": 384.94
+  },
+  {
+   "id": "puerto-del-rosario",
+   "nombre": "Puerto del Rosario",
+   "isla": "Fuerteventura",
+   "habitantes": 46150,
+   "superficie": 290.77
+  },
+  {
+   "id": "tuineje",
+   "nombre": "Tuineje",
+   "isla": "Fuerteventura",
+   "habitantes": 16834,
+   "superficie": 276.3
+  },
+  {
+   "id": "arrecife",
+   "nombre": "Arrecife",
+   "isla": "Lanzarote",
+   "habitantes": 70811,
+   "superficie": 24.28
+  },
+  {
+   "id": "haria",
+   "nombre": "Haría",
+   "isla": "Lanzarote",
+   "habitantes": 5623,
+   "superficie": 106.63
+  },
+  {
+   "id": "san-bartolome",
+   "nombre": "San Bartolomé",
+   "isla": "Lanzarote",
+   "habitantes": 19551,
+   "superficie": 40.76
+  },
+  {
+   "id": "teguise",
+   "nombre": "Teguise",
+   "isla": "Lanzarote",
+   "habitantes": 24027,
+   "superficie": 263.03
+  },
+  {
+   "id": "tias",
+   "nombre": "Tías",
+   "isla": "Lanzarote",
+   "habitantes": 21613,
+   "superficie": 64.32
+  },
+  {
+   "id": "tinajo",
+   "nombre": "Tinajo",
+   "isla": "Lanzarote",
+   "habitantes": 6939,
+   "superficie": 135.78
+  },
+  {
+   "id": "yaiza",
+   "nombre": "Yaiza",
+   "isla": "Lanzarote",
+   "habitantes": 18842,
+   "superficie": 212.09
+  }
+ ]
+}

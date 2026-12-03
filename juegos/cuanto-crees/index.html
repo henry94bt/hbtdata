@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto crees? Adivina las cifras de Canarias · hbtdata</title>
+<meta name="description" content="Cinco cifras oficiales de Canarias (turistas, cabras, coches, bebés…) y un deslizador para adivinarlas. Cuanto más cerca, más puntos. Datos del ISTAC y del INE, reto diario con ranking y sin cookies.">
+<link rel="canonical" href="https://hbtdata.es/juegos/cuanto-crees/">
+<meta property="og:title" content="¿Cuánto crees? · Las cifras de Canarias">
+<meta property="og:description" content="¿Cuántas cabras hay en Fuerteventura? ¿Cuántos bebés nacieron en El Hierro? Adivina cinco cifras oficiales y compara tu puntuación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hbtdata.es/juegos/cuanto-crees/">
+<meta property="og:image" content="https://hbtdata.es/assets/og-juegos.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04161C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230A3440'/%3E%3Cg fill='%23F7F3EC'%3E%3Crect x='8' y='29.8' width='5.1' height='10.2' rx='1.4'/%3E%3Crect x='14.7' y='20.2' width='5.1' height='19.8' rx='1.4'/%3E%3Crect x='21.4' y='8' width='5.1' height='32' rx='1.4' fill='%23F0A840'/%3E%3Crect x='28.2' y='14.4' width='5.1' height='25.6' rx='1.4'/%3E%3Crect x='34.9' y='25.3' width='5.1' height='14.7' rx='1.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="../../assets/juegos/juegos.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Game",
+      "@id": "https://hbtdata.es/juegos/cuanto-crees/#juego",
+      "name": "¿Cuánto crees?",
+      "url": "https://hbtdata.es/juegos/cuanto-crees/",
+      "inLanguage": "es",
+      "description": "Juego de estimación con cifras oficiales de Canarias del ISTAC y del INE: turistas, ganado, coches, nacimientos, pasajeros y más.",
+      "about": { "@type": "Place", "name": "Canarias" },
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://hbtdata.es/#person" },
+      "isPartOf": { "@id": "https://hbtdata.es/juegos/#juegos" }
+    },
+    { "@type": "Person", "@id": "https://hbtdata.es/#person", "name": "Henry Barrios Thornhill", "url": "https://hbtdata.es/" }
+  ]
+}
+</script>
+<style>
+  .inicio h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:14px 0 20px}
+  .inicio .acciones{margin-top:30px}
+  .ejemplos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px}
+  .ejemplos div{border:1px solid var(--linea);border-radius:14px;padding:16px 18px;font-size:.95rem}
+  .ejemplos .mono{display:block;margin-bottom:6px}
+  @media(max-width:560px){.ejemplos{grid-template-columns:1fr}}
+
+  .cabeza-pregunta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  [data-enunciado]{font-weight:300;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.25;margin-bottom:28px;outline:none}
+  .lectura{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .lectura input{width:min(100%,12ch);font:inherit;font-weight:200;font-size:clamp(2.4rem,8vw,3.6rem);line-height:1.1;color:var(--ocre);background:none;border:0;border-bottom:1px solid rgba(240,168,64,.45);padding:2px 0;font-variant-numeric:tabular-nums}
+  .lectura input:focus{outline:none;border-bottom-color:var(--ocre)}
+  .lectura input:disabled{color:var(--claro);border-bottom-color:transparent}
+  [data-unidad]{color:var(--tenue);font-size:1.1rem}
+  .deslizador{width:100%;margin:10px 0 6px;accent-color:var(--ocre);height:34px}
+  .extremos{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.72rem;color:var(--tenue);letter-spacing:.06em}
+  .ayuda{font-size:.86rem;color:var(--tenue);margin-top:12px}
+  .acciones-pregunta{display:flex;gap:12px;margin-top:24px}
+  .cifras-res{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 4px}
+  .cifras-res dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);padding-top:5px}
+  .cifras-res dd{font-size:1.05rem}
+  [data-real]{color:var(--suave)}
+  .barras{display:grid;gap:10px;margin:14px 0}
+  .barras .fila{display:grid;grid-template-columns:4ch minmax(0,1fr) auto;gap:12px;align-items:center;font-size:.88rem}
+  .barras .pista{height:10px;border-radius:6px;background:rgba(247,243,236,.08);overflow:hidden}
+  .barras .pista i{display:block;height:100%;border-radius:6px;background:var(--suave)}
+  .barras .tuya .pista i{background:var(--ocre)}
+  .barras .valor{font-family:var(--mono);font-size:.8rem;color:var(--tenue)}
+
+  .final .marcador{font-weight:200;font-size:clamp(3.6rem,14vw,6.5rem);line-height:.95;margin:12px 0 6px;outline:none}
+  .final .marcador b{font-weight:300;color:var(--ocre)}
+  .final .marcador span{color:var(--tenue);font-size:.35em}
+  .final h2{font-weight:400;font-size:1.6rem}
+  .final .acciones{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:30px}
+  [data-lista]{list-style:none;margin-top:26px;border-top:1px solid var(--linea)}
+  [data-lista] li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:.92rem}
+  [data-lista] .v{grid-column:1;font-family:var(--mono);font-size:.74rem;color:var(--tenue)}
+  [data-lista] .pts{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--mono);color:var(--ocre)}
+  .bloque-ranking{margin-top:30px;display:grid;gap:14px}
+  .mensaje-ranking{font-size:1.05rem}
+  .bloque-ranking .pildora{justify-self:start}
+  .nota{margin-top:40px;font-size:.86rem;color:var(--tenue);max-width:60ch}
+  .nota a{color:var(--suave)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="volcan" viewBox="0 0 100 100">
+    <rect x="0"  y="68" width="16" height="32"  rx="4.5" fill="currentColor"/>
+    <rect x="21" y="38" width="16" height="62"  rx="4.5" fill="currentColor"/>
+    <rect x="42" y="0"  width="16" height="100" rx="4.5" fill="#F0A840"/>
+    <rect x="63" y="20" width="16" height="80"  rx="4.5" fill="currentColor"/>
+    <rect x="84" y="54" width="16" height="46"  rx="4.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-arriba" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+</svg>
+
+<header class="barra">
+  <div class="envuelve">
+    <a class="firma" href="../" aria-label="hbtdata, ir a los juegos">
+      <span class="sello"><svg viewBox="0 0 100 100" style="color:var(--claro)"><use href="#volcan"/></svg></span>
+      <span class="mono" style="color:var(--claro)">hbt<b>data</b><span> / Juegos</span></span>
+    </a>
+    <nav class="mono" aria-label="Juegos">
+      <a href="../test/">Test</a>
+      <a href="../donde-esta/">¿Dónde está?</a>
+      <a href="../mas-o-menos/">¿Más o menos?</a>
+      <a href="../canarismos/">Canarismos</a>
+      <a href="./" aria-current="page">¿Cuánto crees?</a>
+    </nav>
+    <a class="pildora" href="../../">Portfolio</a>
+  </div>
+</header>
+
+<main id="cuanto" class="tablero" data-datos="../datos/cifras-canarias.json">
+
+  <section class="inicio" data-pantalla="inicio">
+    <p class="mono"><b>//juegos</b> &nbsp;Cifras</p>
+    <h1 class="titular">¿Cuánto crees?</h1>
+    <p class="entrada">Cinco cifras oficiales de Canarias y un deslizador para adivinarlas. No hace falta acertar el número exacto: cuanto más cerca te quedes, más puntos. Después de cada una ves el dato real, su fuente y su año.</p>
+    <div class="acciones">
+      <div class="botones-inicio">
+        <button class="pildora llena" type="button" data-accion="reto">Reto de hoy</button>
+        <button class="pildora" type="button" data-accion="empezar" disabled>Partida libre</button>
+      </div>
+    </div>
+    <p class="reto-nota">El reto de hoy trae las mismas cinco cifras para todo el mundo y entra en el ranking del día y de la semana. Solo cuenta el primer intento.</p>
+    <div class="ejemplos">
+      <div><span class="mono"><b>//</b>ganado</span>¿Cuántas cabras hay en Fuerteventura?</div>
+      <div><span class="mono"><b>//</b>turismo</span>¿Cuánto gasta de media un turista?</div>
+      <div><span class="mono"><b>//</b>gente</span>¿Cuántos bebés nacen en El Hierro en un año?</div>
+      <div><span class="mono"><b>//</b>transporte</span>¿Cuántos coches hay en Canarias?</div>
+    </div>
+  </section>
+
+  <section class="pregunta" data-pantalla="pregunta" hidden>
+    <div class="cabeza-pregunta"><span class="mono"><span data-modo></span> · <span data-contador></span></span><span class="mono" data-puntos-vivos></span></div>
+    <div class="progreso" aria-hidden="true"></div>
+    <h2 data-enunciado tabindex="-1"></h2>
+    <div class="lectura">
+      <label class="solo-lector" for="cifra">Tu cifra</label>
+      <input id="cifra" data-cifra inputmode="decimal" autocomplete="off">
+      <span data-unidad></span>
+    </div>
+    <input class="deslizador" data-deslizador type="range" min="0" max="1000" step="1" value="500" aria-label="Mueve para elegir tu cifra">
+    <div class="extremos"><span data-min></span><span data-max></span></div>
+    <p class="ayuda">Mueve el deslizador o escribe la cifra.</p>
+    <div class="respuesta" hidden aria-live="polite">
+      <h3></h3>
+      <dl class="cifras-res"><dt>Real</dt><dd data-real></dd><dt>Tú</dt><dd data-tuya></dd></dl>
+      <div class="barras" data-barras></div>
+      <p class="dato-res"></p>
+      <div class="fuente"></div>
+    </div>
+    <div class="acciones-pregunta">
+      <button class="pildora llena" type="button" data-accion="responder">Responder</button>
+      <button class="pildora llena" type="button" data-accion="siguiente" hidden>Siguiente</button>
+    </div>
+  </section>
+
+  <section class="final" data-pantalla="final" hidden>
+    <p class="mono"><b>//resultado</b> &nbsp;¿Cuánto crees?</p>
+    <p class="marcador" data-marcador tabindex="-1"></p>
+    <h2 data-nivel></h2>
+    <div class="bloque-ranking" data-bloque-ranking hidden>
+      <p class="mensaje-ranking" data-mensaje-ranking role="status"></p>
+      <button class="pildora llena" type="button" data-accion="guardar" hidden>Guardar en el ranking</button>
+      <div data-ranking></div>
+    </div>
+    <ol data-lista></ol>
+    <div class="compartir">
+      <img alt="Tarjeta con tu resultado para compartir" width="1080" height="1350">
+      <div class="botones">
+        <button class="pildora llena" type="button" data-accion="compartir"><svg class="ico trazo"><use href="#i-compartir"/></svg>Compartir</button>
+        <button class="pildora" type="button" data-accion="descargar"><svg class="ico trazo"><use href="#i-bajar"/></svg>Descargar imagen</button>
+        <button class="pildora" type="button" data-accion="copiar"><svg class="ico trazo"><use href="#i-copiar"/></svg>Copiar texto</button>
+      </div>
+      <p class="aviso-copia" role="status"></p>
+    </div>
+    <div class="acciones">
+      <button class="pildora" type="button" data-accion="otra">Otra partida libre</button>
+      <a class="enlace" href="../">Más juegos</a>
+    </div>
+    <p class="nota">Cifras del <a href="https://www.gobiernodecanarias.org/istac/">ISTAC</a> y del <a href="https://www.ine.es/dynt3/inebase/index.htm?padre=517">Padrón municipal del INE</a>, del último año completo disponible. Puntos: 1.000 si te quedas a menos de un 1 %; con un 10 % de error, unos 750; si dices el doble o la mitad, unos 125.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="envuelve">
+    <span class="mono">hbt<b>data</b> / Juegos / Datos de Canarias</span>
+    <span class="mono"><a class="enlace" href="../../">© 2026 Henry Barrios Thornhill / Volver al portfolio</a> / <a class="enlace" href="../../privacidad/">Privacidad</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/juegos/comun.js"></script>
+<script src="../../assets/juegos/ranking.js"></script>
+<script src="../../assets/juegos/cuanto.js"></script>
+<script defer src="../../assets/medicion.js"></script>
+</body>
+</html>

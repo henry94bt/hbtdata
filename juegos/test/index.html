@@ -105,6 +105,9 @@
   .repaso .bien .marca{color:var(--ocre)}
   .nota{margin-top:44px;font-size:.86rem;color:var(--tenue);max-width:60ch}
   .nota a{color:var(--suave)}
+  .bloque-ranking{margin-top:30px;display:grid;gap:14px}
+  .mensaje-ranking{font-size:1.05rem}
+  .bloque-ranking .pildora{justify-self:start}
 </style>
 </head>
 <body>
@@ -129,8 +132,11 @@
       <span class="mono" style="color:var(--claro)">hbt<b>data</b><span> / Juegos</span></span>
     </a>
     <nav class="mono" aria-label="Juegos">
-      <a href="./" aria-current="page">Test de Canarias</a>
+      <a href="./" aria-current="page">Test</a>
       <a href="../donde-esta/">¿Dónde está?</a>
+      <a href="../mas-o-menos/">¿Más o menos?</a>
+      <a href="../canarismos/">Canarismos</a>
+      <a href="../cuanto-crees/">¿Cuánto crees?</a>
     </nav>
     <a class="pildora" href="../../">Portfolio</a>
   </div>
@@ -143,9 +149,12 @@
     <h1 class="titular">¿Cuánto sabes de las islas?</h1>
     <p class="entrada">Diez preguntas con datos oficiales: islas, municipios, habitantes, superficie y algún lugar con historia. Después de cada respuesta ves el dato real con su fuente y su fecha.</p>
     <div class="acciones">
-      <button class="pildora llena" type="button" data-accion="empezar" disabled>Empezar</button>
-      <a class="enlace" href="../donde-esta/">O juega a ¿Dónde está?</a>
+      <div class="botones-inicio">
+        <button class="pildora llena" type="button" data-accion="reto">Reto de hoy</button>
+        <button class="pildora" type="button" data-accion="empezar" disabled>Partida libre</button>
+      </div>
     </div>
+    <p class="reto-nota">El reto de hoy es igual para todo el mundo y entra en el ranking del día y de la semana. Solo cuenta el primer intento. La partida libre no suma.</p>
     <ul class="datos-test mono">
       <li>10 preguntas</li>
       <li>Unos 3 minutos</li>
@@ -160,7 +169,7 @@
   </section>
 
   <section class="pregunta" data-pantalla="pregunta" hidden aria-live="off">
-    <div class="cabeza-pregunta"><span class="mono" data-tipo></span><span class="mono" data-contador></span></div>
+    <div class="cabeza-pregunta"><span class="mono" data-tipo></span><span class="mono"><span data-modo></span> · <span data-contador></span></span></div>
     <div class="progreso" aria-hidden="true"></div>
     <h2 data-enunciado tabindex="-1"></h2>
     <div data-zona class="zona"></div>
@@ -180,6 +189,11 @@
     <p class="marcador" data-marcador tabindex="-1"></p>
     <h2 data-nivel></h2>
     <p class="entrada" data-texto-nivel></p>
+    <div class="bloque-ranking" data-bloque-ranking hidden>
+      <p class="mensaje-ranking" data-mensaje-ranking role="status"></p>
+      <button class="pildora llena" type="button" data-accion="guardar" hidden>Guardar en el ranking</button>
+      <div data-ranking></div>
+    </div>
     <div class="compartir">
       <img alt="Tarjeta con tu resultado para compartir" width="1080" height="1350">
       <div class="botones">
@@ -206,6 +220,7 @@
 </footer>
 
 <script src="../../assets/juegos/comun.js"></script>
+<script src="../../assets/juegos/ranking.js"></script>
 <script src="../../assets/juegos/test.js"></script>
 <script defer src="../../assets/medicion.js"></script>
 </body>

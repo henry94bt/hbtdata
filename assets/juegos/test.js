@@ -16,6 +16,7 @@
   var J = window.Juegos;
   var raiz = document.getElementById('test');
   if (!raiz || !J) return;
+  var JUEGO = raiz.dataset.juego || 'test';            // nombre del juego en el ranking y en la medición
 
   var $ = function (s, n) { return (n || raiz).querySelector(s); };
   var P = {
@@ -26,7 +27,8 @@
     zona: $('[data-zona]'), respuesta: $('.respuesta'), titRes: $('.respuesta h3'), dato: $('.respuesta p'), fuente: $('.respuesta .fuente'),
     comprobar: $('[data-accion=comprobar]'), siguiente: $('[data-accion=siguiente]'), empezar: $('[data-accion=empezar]'),
     otra: $('[data-accion=otra]'), marcador: $('[data-marcador]'), nivel: $('[data-nivel]'), textoNivel: $('[data-texto-nivel]'),
-    repaso: $('[data-repaso]'), compartir: $('.compartir')
+    repaso: $('[data-repaso]'), compartir: $('.compartir'), reto: $('[data-accion=reto]'), etiqueta: $('[data-modo]'),
+    bloqueRanking: $('[data-bloque-ranking]'), mensajeRanking: $('[data-mensaje-ranking]'), ranking: $('[data-ranking]'), guardar: $('[data-accion=guardar]')
   };
   var ETIQUETA = { opciones: '//curiosidad', isla: '//¿qué isla?', masmenos: '//¿más o menos?', ordena: '//ordena' };
   var BIEN = ['¡Eso es!', 'Bien visto.', 'Correcto.', 'Exacto.'];
@@ -34,10 +36,14 @@
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var datos = null, islas = null, partida = [], k = 0, aciertos = [], estado = null;
+  var modo = 'libre', retoHoy = null, respuestas = {}, resultado = null;      // modo «reto»: las mismas preguntas para todos, cuenta para el ranking
+  var R = window.Ranking;
 
   // ---------- carga ----------
   fetch(raiz.dataset.preguntas).then(function (r) { return r.json(); }).then(function (d) {
     datos = d; el.empezar.disabled = false;
+    if (R && el.reto) R.preparaBoton(el.reto, JUEGO, function (r) { empieza('reto', r); }, verRanking);
+    else if (el.reto) el.reto.hidden = true;
   }).catch(function () {
     el.empezar.textContent = 'No se pudieron cargar las preguntas';
   });
@@ -60,8 +66,14 @@
     window.scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' });
   }
 
-  function empieza() {
-    partida = eligePartida(); k = 0; aciertos = [];
+  function empieza(m, r) {
+    modo = m === 'reto' ? 'reto' : 'libre'; retoHoy = modo === 'reto' ? r : null; respuestas = {};
+    if (modo === 'reto') {
+      var porId = {}; datos.preguntas.forEach(function (q) { porId[q.id] = q; });
+      partida = r.ids.map(function (id) { return porId[id]; }).filter(Boolean);
+    } else partida = eligePartida();
+    k = 0; aciertos = [];
+    if (el.etiqueta) el.etiqueta.textContent = modo === 'reto' ? R.nombreReto(r.fecha) : 'Partida libre';
     el.progreso.innerHTML = partida.map(function () { return '<i></i>'; }).join('');
     muestra('pregunta');
     pregunta();
@@ -73,7 +85,7 @@
     estado = { q: q, respondida: false, orden: [] };
     [].forEach.call(el.progreso.children, function (i, n) { i.className = n < k ? (aciertos[n] ? 'bien' : 'mal') : (n === k ? 'ahora' : ''); });
     el.contador.textContent = (k + 1) + ' de ' + partida.length;
-    el.tipo.textContent = ETIQUETA[q.tipo] || '//pregunta';
+    el.tipo.textContent = q.etiqueta || ETIQUETA[q.tipo] || '//pregunta';
     el.enunciado.textContent = q.enunciado;
     el.respuesta.hidden = true;
     el.siguiente.hidden = true;
@@ -199,6 +211,7 @@
     estado.respondida = true;
     var q = estado.q;
     aciertos[k] = ok;
+    respuestas[q.id] = q.tipo === 'ordena' ? estado.orden.slice() : (elegido ? elegido.dataset.valor : null);
     [].forEach.call(el.zona.querySelectorAll('.opcion'), function (b) {
       b.disabled = true;
       if (correcta != null && b.dataset.valor === correcta) { b.classList.add('correcta'); b.querySelector('.marca').textContent = 'Correcta'; }
@@ -214,7 +227,7 @@
 
     el.titRes.textContent = (ok ? BIEN : MAL)[Math.floor(Math.random() * 4)];
     var dato = q.dato || '';
-    if (!ok && q.tipo !== 'ordena' && q.tipo !== 'masmenos') dato = 'Era «' + correcta + '». ' + dato;
+    if (!ok && q.tipo !== 'ordena' && q.tipo !== 'masmenos' && dato.toLowerCase().indexOf(String(correcta).toLowerCase()) < 0) dato = 'Era «' + correcta + '». ' + dato;
     if (!ok && q.tipo === 'masmenos') dato = 'Era «' + (q.correcta === 'mas' ? 'más' : 'menos') + '». ' + dato;
     el.dato.textContent = dato;
     el.dato.hidden = !dato;
@@ -273,6 +286,7 @@
 
   // ---------- resultado ----------
   function final() {
+    el.compartir.hidden = false;
     var n = aciertos.filter(Boolean).length, total = partida.length;
     var niveles = (datos.niveles || []).slice().sort(function (a, b) { return a.desde - b.desde; });
     var nivel = niveles.filter(function (v) { return n >= v.desde; }).pop() || { titulo: '', texto: '' };
@@ -289,14 +303,38 @@
       el.repaso.appendChild(li);
     });
     muestra('final');
-    if (window.hbtMedir) window.hbtMedir('juego_fin', { juego: 'test', resultado: n + '/' + total });
+    if (window.hbtMedir) window.hbtMedir('juego_fin', { juego: JUEGO, resultado: n + '/' + total });
     var casillas = aciertos.map(Boolean);
-    var texto = datos.titulo + ': ' + n + '/' + total + ' · ' + nivel.titulo + '\n' + casillas.map(function (c) { return c ? '🟧' : '⬛'; }).join('') + '\n¿Y tú cuánto sabes?';
+    var base = resultado = { titulo: datos.titulo, fecha: modo === 'reto' ? retoHoy.fecha : null, linea: n + '/' + total,
+      cuadricula: casillas.map(function (c) { return c ? '🟧' : '⬛'; }).join(''), cierre: modo === 'reto' ? null : nivel.titulo + '. ¿Y tú cuánto sabes?' };
     J.fuentesListas().then(function () {
-      var cv = J.tarjeta({ juego: datos.titulo, marcador: String(n), de: '/' + total, nivel: nivel.titulo, casillas: casillas, url: datos.url, dibujo: islas ? dibujaIslas : null });
-      J.compartir({ lienzo: cv, texto: texto, url: datos.url, archivo: 'test-de-canarias-' + n + '-de-' + total + '.png', nodo: el.compartir });
+      var cv = J.tarjeta({ juego: modo === 'reto' ? datos.titulo + ' · ' + R.nombreReto(retoHoy.fecha) : datos.titulo, marcador: String(n), de: '/' + total, nivel: nivel.titulo, casillas: casillas, url: datos.url, dibujo: islas ? dibujaIslas : null });
+      J.compartir({ lienzo: cv, juego: JUEGO, texto: function () { return J.textoResultado(base); }, reto: function () { return J.textoReto(base); }, url: datos.url, archivo: (JUEGO === 'test' ? 'test-de-canarias' : JUEGO) + '-' + n + '-de-' + total + '.png', nodo: el.compartir });
     });
     el.marcador.focus({ preventScroll: true });
+    if (modo === 'reto') envia(); else el.bloqueRanking.hidden = true;
+  }
+
+  // ---------- ranking ----------
+  function envia() {
+    R.guardaReto({ juego: JUEGO, reto: retoHoy, respuestas: respuestas, el: el,
+      alJugar: function (x) { empieza('reto', x); }, alVer: verRanking,
+      alGuardar: function (r) {
+        if (r.dia.yo && !r.dia.yo.tope) { resultado.puesto = r.dia.yo.puesto; resultado.total = r.dia.total; }
+        resultado.racha = r.racha;
+        R.apuntaTexto(JUEGO, r.fecha, J.textoResultado(resultado), J.textoReto(resultado), datos.url);
+      } });
+  }
+  function verRanking(r) {
+    muestra('final');
+    el.marcador.innerHTML = '<b></b><span></span>';
+    el.marcador.firstChild.textContent = r.jugado.puntos; el.marcador.lastChild.textContent = '/10';
+    el.nivel.textContent = R.nombreReto(r.fecha) + ': hecho';
+    el.textoNivel.textContent = 'Mañana hay otro. Mientras, puedes jugar partidas libres.';
+    el.repaso.innerHTML = ''; el.compartir.hidden = true;
+    el.bloqueRanking.hidden = false; el.guardar.hidden = true; el.mensajeRanking.textContent = '';
+    R.pinta(el.ranking, { juego: JUEGO });
+    R.compartirGuardado(el.bloqueRanking, JUEGO, r.fecha);
   }
 
   // Silueta de las islas en la tarjeta.
@@ -312,7 +350,7 @@
     });
   }
 
-  el.empezar.addEventListener('click', empieza);
-  el.otra.addEventListener('click', empieza);
+  el.empezar.addEventListener('click', function () { empieza('libre'); });
+  el.otra.addEventListener('click', function () { el.compartir.hidden = false; empieza('libre'); });
   J.cabecera();
 })();

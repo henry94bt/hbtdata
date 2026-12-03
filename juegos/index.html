@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos con datos de Canarias · hbtdata</title>
-<meta name="description" content="Juegos cortos con datos oficiales de Canarias: un test sobre las islas y un juego de mapa para localizar pueblos, roques y playas. Cada dato con su fuente y su fecha. Sin registro y sin cookies.">
+<meta name="description" content="Cinco juegos diarios con datos oficiales de Canarias: test, mapa, municipios, canarismos y cifras. Cada día el mismo reto para todo el mundo, con ranking diario y semanal. Sin registro y sin cookies.">
 <link rel="canonical" href="https://hbtdata.es/juegos/">
-<meta property="og:title" content="Juegos con datos de Canarias · hbtdata">
-<meta property="og:description" content="Un test sobre las islas y un juego de mapa, con datos oficiales y una tarjeta con tu resultado para retar a quien quieras.">
+<meta property="og:title" content="Retos diarios de Canarias · hbtdata">
+<meta property="og:description" content="Cinco juegos, el mismo reto para todo el mundo y un solo intento al día. ¿Quién de tu grupo sabe más de las islas?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hbtdata.es/juegos/">
 <meta property="og:image" content="https://hbtdata.es/assets/og-juegos.png">
@@ -30,12 +30,15 @@
       "url": "https://hbtdata.es/juegos/",
       "inLanguage": "es",
       "image": "https://hbtdata.es/assets/og-juegos.png",
-      "description": "Juegos cortos con datos oficiales de Canarias: un test sobre las islas y un juego de mapa.",
+      "description": "Cinco juegos diarios con datos oficiales de Canarias, con reto del día y ranking.",
       "author": { "@id": "https://hbtdata.es/#person" },
       "isPartOf": { "@id": "https://hbtdata.es/#website" },
       "hasPart": [
         { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/test/#juego", "name": "Test de Canarias", "url": "https://hbtdata.es/juegos/test/" },
-        { "@type": "Game", "@id": "https://hbtdata.es/juegos/donde-esta/#juego", "name": "¿Dónde está?", "url": "https://hbtdata.es/juegos/donde-esta/" }
+        { "@type": "Game", "@id": "https://hbtdata.es/juegos/donde-esta/#juego", "name": "¿Dónde está?", "url": "https://hbtdata.es/juegos/donde-esta/" },
+        { "@type": "Game", "@id": "https://hbtdata.es/juegos/mas-o-menos/#juego", "name": "¿Más o menos?", "url": "https://hbtdata.es/juegos/mas-o-menos/" },
+        { "@type": ["Quiz", "Game"], "@id": "https://hbtdata.es/juegos/canarismos/#juego", "name": "Canarismos", "url": "https://hbtdata.es/juegos/canarismos/" },
+        { "@type": "Game", "@id": "https://hbtdata.es/juegos/cuanto-crees/#juego", "name": "¿Cuánto crees?", "url": "https://hbtdata.es/juegos/cuanto-crees/" }
       ]
     },
     { "@type": "Person", "@id": "https://hbtdata.es/#person", "name": "Henry Barrios Thornhill", "url": "https://hbtdata.es/" }
@@ -81,6 +84,18 @@
   .muestra .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .muestra .ops span{border:1px solid rgba(247,243,236,.26);border-radius:12px;padding:10px 12px;font-size:.92rem;text-align:center}
   .muestra .ops span.si{border-color:var(--ocre);background:rgba(240,168,64,.14)}
+  .muestra .ops small{color:var(--tenue);font-size:.78rem}
+  .rankings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .rankings h3{font-weight:300;text-transform:uppercase;font-size:1.25rem;margin-bottom:12px}
+  .rankings h3 a{text-decoration:none}
+  .rankings h3 a:hover{color:var(--ocre)}
+  .rankings .tabla li{grid-template-columns:2.2ch minmax(0,1fr) auto}
+  .rankings .tiempo{display:none}
+  @media(max-width:1000px){.rankings{grid-template-columns:1fr}}
+  .cifra-muestra{font-weight:200;font-size:2.4rem;line-height:1;color:var(--ocre)}
+  .cifra-muestra small{font-size:.9rem;color:var(--tenue);font-weight:300}
+  .riel{height:6px;border-radius:6px;background:rgba(247,243,236,.15);position:relative}
+  .riel i{position:absolute;left:58%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ocre)}
   .muestra .dato{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--suave)}
   .vista svg{width:100%;height:100%;max-height:240px}
 
@@ -117,9 +132,12 @@
       <span class="mono" style="color:var(--claro)">hbt<b>data</b><span> / Juegos</span></span>
     </a>
     <nav class="mono" aria-label="Juegos">
-      <a href="test/">Test de Canarias</a>
+      <a href="test/">Test</a>
       <a href="donde-esta/">¿Dónde está?</a>
-      <a href="#como-estan-hechos">Cómo están hechos</a>
+      <a href="mas-o-menos/">¿Más o menos?</a>
+      <a href="canarismos/">Canarismos</a>
+      <a href="cuanto-crees/">¿Cuánto crees?</a>
+      <a href="#ranking">Ranking</a>
     </nav>
     <a class="pildora" href="../">Portfolio</a>
   </div>
@@ -131,10 +149,15 @@
       <div>
         <p class="mono"><b>//juegos</b> &nbsp;Datos de Canarias</p>
         <h1 class="titular">Juegos con cosas de aquí.</h1>
-        <p class="entrada">Juegos cortos para poner a prueba lo que sabes de las islas. Los datos son oficiales y cada respuesta trae su fuente. Al final te llevas una tarjeta con tu resultado para retar a quien quieras.</p>
+        <p class="entrada">Cinco juegos cortos para poner a prueba lo que sabes de las islas. Cada día, el mismo reto para todo el mundo y un solo intento, con ranking diario y semanal. Los datos son oficiales y cada respuesta trae su fuente.</p>
         <div class="acciones">
-          <a class="pildora llena" href="test/">Hacer el test</a>
-          <a class="enlace" href="donde-esta/">Jugar con el mapa</a>
+          <a class="pildora llena" href="#juegos" data-ir-retos>Ver los retos de hoy</a>
+          <a class="enlace" href="#ranking">Quién va primero</a>
+        </div>
+        <div class="retos-hoy" data-retos-hoy hidden>
+          <p class="mono"><b>//hoy</b> &nbsp;<span data-retos-titulo></span></p>
+          <ol class="casillas-hoy" data-retos-lista></ol>
+          <p class="retos-nota" data-retos-nota></p>
         </div>
         <ul class="sellos mono">
           <li>Datos oficiales</li>
@@ -150,7 +173,8 @@
     <div class="envuelve">
       <div class="cabeza">
         <p class="mono"><b>//02</b> &nbsp;Elige</p>
-        <h2 class="titular">Dos juegos para empezar.</h2>
+        <h2 class="titular">Elige juego.</h2>
+        <p class="entrada">Cada juego tiene un reto del día, igual para todo el mundo, con ranking diario y semanal. Si solo quieres jugar, la partida libre no tiene límite.</p>
       </div>
       <div class="juegos">
         <a class="juego" href="test/">
@@ -190,10 +214,76 @@
             <div class="pie"><span class="mono">5 o 10 sitios · 7 islas</span><span class="pildora llena">Jugar</span></div>
           </div>
         </a>
+        <a class="juego" href="mas-o-menos/">
+          <div class="vista" aria-hidden="true">
+            <div class="muestra">
+              <span class="mono"><b>//</b>racha · 4</span>
+              <div class="ops"><span>Telde<br><small>104.168 hab.</small></span><span class="si">Arona<br><small>¿más o menos?</small></span></div>
+              <div class="ops"><span>▲ Más</span><span>▼ Menos</span></div>
+              <p class="dato">88 municipios · Padrón del INE, 1/1/2025</p>
+            </div>
+          </div>
+          <div class="texto">
+            <span class="mono"><b>//03</b> &nbsp;Racha</span>
+            <h3>¿Más o menos?</h3>
+            <p>Dos municipios: ¿el segundo tiene más o menos habitantes que el primero? Si aciertas, sigue otro. Hasta que falles.</p>
+            <div class="pie"><span class="mono">Sin fin · 88 municipios</span><span class="pildora llena">Jugar</span></div>
+          </div>
+        </a>
+        <a class="juego" href="canarismos/">
+          <div class="vista" aria-hidden="true">
+            <div class="muestra">
+              <span class="mono"><b>//</b>canarismo</span>
+              <p class="q">¿Qué significa «jilorio»?</p>
+              <div class="ops"><span class="si">Hambre</span><span>Canica</span><span>Chancla</span><span>Látigo</span></div>
+              <p class="dato">Academia Canaria de la Lengua · Diccionario básico de canarismos</p>
+            </div>
+          </div>
+          <div class="texto">
+            <span class="mono"><b>//04</b> &nbsp;Palabras</span>
+            <h3>Canarismos</h3>
+            <p>Diez palabras canarias y cuatro significados para cada una. Del baifo al jilorio, todas comprobadas en el diccionario de la Academia Canaria de la Lengua.</p>
+            <div class="pie"><span class="mono">10 palabras · 2 min</span><span class="pildora llena">Jugar</span></div>
+          </div>
+        </a>
+        <a class="juego" href="cuanto-crees/">
+          <div class="vista" aria-hidden="true">
+            <div class="muestra">
+              <span class="mono"><b>//</b>cifra · 2 de 5</span>
+              <p class="q">¿Cuántas cabras había en Fuerteventura en 2025?</p>
+              <p class="cifra-muestra">60.000 <small>cabras</small></p>
+              <div class="riel"><i></i></div>
+              <p class="dato">Real: 68.174 · ISTAC, censo ganadero</p>
+            </div>
+          </div>
+          <div class="texto">
+            <span class="mono"><b>//05</b> &nbsp;Cifras</span>
+            <h3>¿Cuánto crees?</h3>
+            <p>Turistas, cabras, coches, bebés… Cinco cifras oficiales para adivinar con un deslizador. Cuanto más cerca, más puntos.</p>
+            <div class="pie"><span class="mono">5 cifras · ISTAC e INE</span><span class="pildora llena">Jugar</span></div>
+          </div>
+        </a>
         <div class="proximamente">
-          <div><span class="mono"><b>//03</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
+          <div><span class="mono"><b>//06</b> &nbsp;En camino</span><p>Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.</p></div>
           <a class="pildora" href="../#contacto">Proponer una idea</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking" class="ranking-portada" hidden>
+    <div class="envuelve">
+      <div class="cabeza">
+        <p class="mono"><b>//03</b> &nbsp;Ranking</p>
+        <h2 class="titular">Quién va primero.</h2>
+        <p class="entrada">Solo cuenta el reto del día. Para salir aquí basta un alias, sin cuentas ni correo.</p>
+      </div>
+      <div class="rankings">
+        <div><h3><a href="test/">Test de Canarias</a></h3><div data-ranking-juego="test"></div></div>
+        <div><h3><a href="donde-esta/">¿Dónde está?</a></h3><div data-ranking-juego="donde-esta"></div></div>
+        <div><h3><a href="mas-o-menos/">¿Más o menos?</a></h3><div data-ranking-juego="mas-o-menos"></div></div>
+        <div><h3><a href="canarismos/">Canarismos</a></h3><div data-ranking-juego="canarismos"></div></div>
+        <div><h3><a href="cuanto-crees/">¿Cuánto crees?</a></h3><div data-ranking-juego="cuanto-crees"></div></div>
       </div>
     </div>
   </section>
@@ -201,14 +291,14 @@
   <section id="como-estan-hechos">
     <div class="envuelve">
       <div class="cabeza">
-        <p class="mono"><b>//03</b> &nbsp;Cómo están hechos</p>
+        <p class="mono"><b>//04</b> &nbsp;Cómo están hechos</p>
         <h2 class="titular">Jugar, sí. Inventar, no.</h2>
         <p class="entrada">Son juegos, pero con las mismas reglas que el resto de hbtdata: datos con fuente, fecha visible y nada que no se pueda comprobar.</p>
       </div>
       <ul class="principios">
-        <li><span class="mono"><b>01</b></span><h3>Datos oficiales</h3><p>Habitantes del Padrón del INE, superficies del ISTAC y coordenadas del Instituto Geográfico Nacional. Si un dato no se encuentra en una fuente fiable, la pregunta no entra.</p></li>
+        <li><span class="mono"><b>01</b></span><h3>Datos oficiales</h3><p>Habitantes del Padrón del INE, superficies y otras cifras del ISTAC, coordenadas del Instituto Geográfico Nacional y palabras del diccionario de la Academia Canaria de la Lengua. Si un dato no se encuentra en una fuente fiable, la pregunta no entra.</p></li>
         <li><span class="mono"><b>02</b></span><h3>Fuente y fecha en cada respuesta</h3><p>Después de responder ves el dato real, de dónde sale y a qué fecha se refiere. Los datos se regeneran con un script cuando sale un padrón nuevo.</p></li>
-        <li><span class="mono"><b>03</b></span><h3>Sin cookies ni registro</h3><p>No hay cuentas. Las visitas se cuentan de forma anónima con GoatCounter, sin cookies. El mapa se dibuja con el contorno de las islas, sin servicios de mapas externos.</p></li>
+        <li><span class="mono"><b>03</b></span><h3>Sin cookies ni registro</h3><p>No hay cuentas: para el ranking basta un alias, y es opcional. Las visitas se cuentan de forma anónima con GoatCounter, sin cookies. El mapa se dibuja con el contorno de las islas, sin servicios de mapas externos.</p></li>
       </ul>
     </div>
   </section>
@@ -228,6 +318,49 @@
 <script src="../assets/campo-datos.js"></script>
 <script src="../assets/campo.js"></script>
 <script src="../assets/juegos/comun.js"></script>
+<script src="../assets/juegos/ranking.js"></script>
+<script>
+// Retos de hoy: lo que este navegador ya jugó (sin llamar al servidor) y el ranking de los cinco juegos en una sola petición.
+(function () {
+  'use strict';
+  var J = window.Juegos, R = window.Ranking;
+  if (!J || !R) return;
+  var JUEGOS = [['test', 'Test de Canarias'], ['donde-esta', '¿Dónde está?'], ['mas-o-menos', '¿Más o menos?'], ['canarismos', 'Canarismos'], ['cuanto-crees', '¿Cuánto crees?']];
+  var hoy = J.hoy(), n = J.numeroReto(hoy), hechos = 0;
+  var caja = document.querySelector('[data-retos-hoy]'), lista = caja.querySelector('[data-retos-lista]');
+  JUEGOS.forEach(function (x) {
+    var g = R.retoGuardado(x[0], hoy);
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = x[0] + '/'; a.className = g ? 'hecho' : '';
+    a.innerHTML = '<span class="nombre"></span><span class="estado mono"></span>';
+    a.children[0].textContent = x[1];
+    a.children[1].textContent = g ? R.valor(x[0], g.puntos) : 'Pendiente';
+    li.appendChild(a); lista.appendChild(li);
+    if (g) {
+      hechos++;
+      var tarjeta = document.querySelector('.juego[href="' + x[0] + '/"] .pie .pildora');
+      if (tarjeta) { tarjeta.textContent = 'Hecho: ' + R.valor(x[0], g.puntos); tarjeta.classList.remove('llena'); }
+    }
+  });
+  caja.querySelector('[data-retos-titulo]').textContent = (n ? 'Reto #' + n : 'Retos de hoy') + ' · llevas ' + hechos + ' de 5';
+  var racha = R.lee('hbt-racha'), nota = '';
+  if (racha && racha.racha > 0 && (racha.fecha === hoy || racha.fecha === J.sumaDias(hoy, -1))) nota = 'Racha: ' + racha.racha + (racha.racha === 1 ? ' día' : ' días seguidos') + (racha.fecha === hoy || hechos ? '.' : '. Juega uno hoy para no perderla.');
+  else nota = hechos === 5 ? 'Los cinco hechos. Mañana, más.' : 'Los retos cambian a medianoche (hora de Canarias).';
+  caja.querySelector('[data-retos-nota]').textContent = nota;
+  if (R.jugador()) caja.appendChild(R.lineaJugador());
+  caja.hidden = false;
+
+  fetch('/api/ranking?juego=todos&periodo=dia', { headers: { accept: 'application/json' } })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      document.getElementById('ranking').hidden = false;
+      [].forEach.call(document.querySelectorAll('[data-ranking-juego]'), function (nodo) {
+        var j = nodo.dataset.rankingJuego, t = d.juegos[j] || { top: [], total: 0 };
+        R.pinta(nodo, { juego: j, sinJugador: true, inicial: { dia: { juego: j, periodo: 'dia', fecha: d.fecha, semana: d.semana, numero: d.numero, numeroSemana: d.numeroSemana, total: t.total, top: t.top, yo: null } } });
+      });
+    }).catch(function () {});
+})();
+</script>
 <script>
 (function () {
   'use strict';

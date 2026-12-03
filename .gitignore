@@ -1,2 +1,7 @@
 _taller/recursos/pdf/salida/
 __pycache__/
+
+.dev.vars
+.wrangler/
+node_modules/
+servidor/pruebas/capturas/

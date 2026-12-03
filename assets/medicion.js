@@ -12,8 +12,9 @@
      webs-proceso/<proceso>                  pestaña del ejemplo de /webs/
      copiar/<prompt|enlace>/<recurso>        botones de /recursos/
      filtro/<campo>/<valor>                  filtros de /recursos/
-     juego-empieza/<juego>                   botón de empezar
-     juego-fin/<juego>/<resultado>           pantalla final (lo envían test.js y donde.js)
+     juego-empieza/<juego>/<reto|libre>      botón de empezar (reto del día o partida libre)
+     juego-fin/<juego>/<resultado>           pantalla final (lo envían los cinco juegos)
+     juego-comparte/<juego>/<canal>          compartir el resultado: imagen, texto, copia, descarga o retar
      salida/<web o correo>                   enlace a otra web
      descarga/<archivo>                      PDF
      profundidad/<página>/<25|50|75|100>     cuánto se baja */
@@ -76,8 +77,8 @@
     b = t.closest('.filtros .chip[data-campo]');
     if (b) return cuenta(['filtro', attr(b, 'data-campo'), attr(b, 'data-valor')]);
 
-    b = t.closest('[data-accion=empezar]');
-    if (b) return cuenta(['juego-empieza', pagina.split('/').filter(Boolean).pop() || 'juegos']);
+    b = t.closest('[data-accion=empezar], [data-accion=reto]');
+    if (b) return cuenta(['juego-empieza', pagina.split('/').filter(Boolean).pop() || 'juegos', attr(b, 'data-accion') === 'reto' ? 'reto' : 'libre']);
 
     var a = t.closest('a[href]');
     if (!a) return;
