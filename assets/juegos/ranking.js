@@ -317,6 +317,7 @@
         pinta(el.ranking, { juego: o.juego, inicial: { dia: r.dia, semana: r.semana } });
         preparaBoton(el.reto, o.juego, o.alJugar, o.alVer);
         if (o.alGuardar) o.alGuardar(r);
+        quedan(el.bloqueRanking, o.juego);
       }).catch(function (e) {
         if (e.message === 'cancelado') {
           el.mensajeRanking.textContent = 'Sin alias no sales en el ranking. Puedes guardarlo ahora (el reto vale durante dos horas).';
@@ -336,6 +337,7 @@
 
   // Para quien vuelve a la página con el reto ya hecho: botones para compartir su resultado o retar.
   function compartirGuardado(nodo, juego, fecha) {
+    quedan(nodo, juego);
     var g = retoGuardado(juego, fecha);
     var viejo = nodo.querySelector('.compartir-guardado'); if (viejo) viejo.remove();
     if (!g || !g.texto || !navigator) return;
@@ -352,9 +354,37 @@
     guarda(claveReto(juego, fecha), g);
   }
 
+
+  // «Te quedan 3 retos hoy»: al terminar un reto, enlaces a los juegos que faltan (sin llamar al servidor).
+  var NOMBRES = [['test', 'Test de Canarias'], ['donde-esta', '¿Dónde está?'], ['mas-o-menos', '¿Más o menos?'], ['canarismos', 'Canarismos'], ['cuanto-crees', '¿Cuánto crees?']];
+  function quedan(nodo, juego) {
+    if (!nodo || !nodo.parentNode) return;
+    var viejo = nodo.parentNode.querySelector('.retos-quedan'); if (viejo) viejo.remove();
+    var hoy = J.hoy();
+    var faltan = NOMBRES.filter(function (x) { return x[0] !== juego && !retoGuardado(x[0], hoy); });
+    var caja = document.createElement('div'); caja.className = 'retos-quedan';
+    var t = document.createElement('p'); t.className = 'mono';
+    if (!faltan.length) {
+      t.innerHTML = '<b>//hoy</b> &nbsp;Los cinco retos hechos';
+      caja.appendChild(t);
+      var p = document.createElement('p'); p.className = 'retos-nota'; p.textContent = 'Mañana, a medianoche, salen los nuevos.'; caja.appendChild(p);
+    } else {
+      t.innerHTML = '<b>//hoy</b> &nbsp;';
+      t.appendChild(document.createTextNode(faltan.length === 1 ? 'Te queda 1 reto hoy' : 'Te quedan ' + faltan.length + ' retos hoy'));
+      caja.appendChild(t);
+      var l = document.createElement('div'); l.className = 'botones';
+      faltan.forEach(function (x, i) {
+        var a = document.createElement('a'); a.className = 'pildora' + (i === 0 ? ' llena' : ''); a.href = '../' + x[0] + '/'; a.textContent = x[1];
+        l.appendChild(a);
+      });
+      caja.appendChild(l);
+    }
+    nodo.parentNode.insertBefore(caja, nodo.nextSibling);
+  }
+
   window.Ranking = {
     jugador: jugador, reto: reto, enviar: enviar, asegura: asegura, pinta: pinta, preparaBoton: preparaBoton, valor: valor,
     fechaCorta: fechaCorta, nombreReto: nombreReto, tiempo: tiempo, guardaReto: guardaReto, retoGuardado: retoGuardado,
-    compartirGuardado: compartirGuardado, apuntaTexto: apuntaTexto, miAlias: miAlias, lineaJugador: lineaJugador, api: api, lee: lee, guarda: guarda
+    compartirGuardado: compartirGuardado, apuntaTexto: apuntaTexto, miAlias: miAlias, lineaJugador: lineaJugador, quedan: quedan, api: api, lee: lee, guarda: guarda
   };
 })();
