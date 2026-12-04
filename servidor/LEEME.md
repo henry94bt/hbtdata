@@ -85,7 +85,7 @@ Cada juego reparte su banco en ciclos: dentro de un ciclo nada se repite, y lo q
 
 | Juego | Banco | Por día | Ciclo | Repetición |
 | --- | --- | --- | --- | --- |
-| Test de Canarias | 58 preguntas | 10 | 5 días | |
+| Test de Canarias | 55 preguntas (6 de «¿más o menos?», como mucho 1 al día) | 10 | 5 días | |
 | Canarismos | 64 palabras | 10 | 6 días | |
 | ¿Dónde está? | 34 sitios | 5 | 6 días | |
 | ¿Cuánto crees? | 25 cifras | 5 | 5 días | |
@@ -113,3 +113,7 @@ Después abre `http://localhost:8788/juegos/`. `.dev.vars` y `.wrangler/` están
   - Crear alias, mandar partidas o avisos en masa desde una conexión: hay límites por IP, cifrada con una clave diaria y borrada a los dos días.
   - Que otra web cree alias o mande partidas desde el navegador de alguien: la API solo acepta JSON del mismo origen.
 - **Lo que no se evita:** que alguien busque las respuestas mientras juega, porque los datos son públicos, o que cree un segundo alias para ver el reto antes. Para el desempate cuenta el tiempo, y desde `/juegos/avisos/` se puede sacar un alias del ranking.
+
+## Caché del navegador (importante al publicar cambios)
+
+Cloudflare deja que los navegadores guarden los CSS y JS 4 horas. Por eso las páginas de `/juegos/` cargan cada archivo con un sello `?v=<huella>` que cambia cuando cambia el archivo. **Después de tocar algo en `assets/juegos/`, `assets/medicion.js` o `juegos/datos/`, ejecuta `python3 juegos/sellar.py` antes de subir**, o quien ya entró seguirá viendo la versión vieja (y, si cambiaron las preguntas, el reto podría no cargar).

@@ -70,6 +70,8 @@
       r.recibido = Date.now();
       if (r.jugado) guarda(claveReto(juego, r.fecha), Object.assign({}, retoGuardado(juego, r.fecha) || {}, { puntos: r.jugado.puntos, ms: r.jugado.ms }));
       if (r.alias && r.racha != null) guarda('hbt-racha', { racha: r.racha, fecha: r.fecha });
+      var j = jugador();                                   // si el alias cambió en el servidor (moderación), se actualiza aquí
+      if (j && r.alias && j.alias !== r.alias) guarda(CLAVE, { alias: r.alias, codigo: j.codigo });
       return r;
     });
   }
@@ -202,14 +204,14 @@
     };
     dlgYo.showModal();
   }
-  function lineaJugador() {
+  function lineaJugador(sinRacha) {
     var p = document.createElement('p'); p.className = 'linea-jugador';
     var j = jugador();
     if (!j) return p;
     p.appendChild(document.createTextNode('Juegas como '));
     var b = document.createElement('b'); b.textContent = j.alias || '—'; p.appendChild(b);
     var r = lee('hbt-racha');
-    if (r && r.racha > 0 && (r.fecha === J.hoy() || r.fecha === J.sumaDias(J.hoy(), -1))) p.appendChild(document.createTextNode(' · racha: ' + rachaTexto(r.racha)));
+    if (!sinRacha && r && r.racha > 0 && (r.fecha === J.hoy() || r.fecha === J.sumaDias(J.hoy(), -1))) p.appendChild(document.createTextNode(' · racha: ' + rachaTexto(r.racha)));
     p.appendChild(document.createTextNode(' · '));
     var e = document.createElement('button'); e.type = 'button'; e.className = 'enlace'; e.textContent = 'Ver mi código'; e.onclick = miAlias;
     p.appendChild(e);
@@ -359,7 +361,8 @@
   var NOMBRES = [['test', 'Test de Canarias'], ['donde-esta', '¿Dónde está?'], ['mas-o-menos', '¿Más o menos?'], ['canarismos', 'Canarismos'], ['cuanto-crees', '¿Cuánto crees?']];
   function quedan(nodo, juego) {
     if (!nodo || !nodo.parentNode) return;
-    var viejo = nodo.parentNode.querySelector('.retos-quedan'); if (viejo) viejo.remove();
+    var pantalla = nodo.closest('[data-pantalla]') || nodo.parentNode;
+    [].forEach.call(pantalla.querySelectorAll('.retos-quedan, .siguiente-fija'), function (x) { x.remove(); });
     var hoy = J.hoy();
     var faltan = NOMBRES.filter(function (x) { return x[0] !== juego && !retoGuardado(x[0], hoy); });
     var caja = document.createElement('div'); caja.className = 'retos-quedan';
@@ -367,19 +370,31 @@
     if (!faltan.length) {
       t.innerHTML = '<b>//hoy</b> &nbsp;Los cinco retos hechos';
       caja.appendChild(t);
-      var p = document.createElement('p'); p.className = 'retos-nota'; p.textContent = 'Mañana, a medianoche, salen los nuevos.'; caja.appendChild(p);
-    } else {
-      t.innerHTML = '<b>//hoy</b> &nbsp;';
-      t.appendChild(document.createTextNode(faltan.length === 1 ? 'Te queda 1 reto hoy' : 'Te quedan ' + faltan.length + ' retos hoy'));
-      caja.appendChild(t);
+      var p = document.createElement('p'); p.className = 'retos-nota'; p.textContent = 'Mañana, a medianoche, salen los nuevos. Mientras, puedes retar a alguien con tu resultado.'; caja.appendChild(p);
+      nodo.parentNode.insertBefore(caja, nodo);
+      return;
+    }
+    t.innerHTML = '<b>//hoy</b> &nbsp;';
+    t.appendChild(document.createTextNode(faltan.length === 1 ? 'Te queda 1 reto hoy' : 'Te quedan ' + faltan.length + ' retos hoy'));
+    caja.appendChild(t);
+    var sig = document.createElement('a'); sig.className = 'pildora llena siguiente'; sig.href = '../' + faltan[0][0] + '/';
+    sig.textContent = 'Siguiente reto: ' + faltan[0][1] + ' →';
+    caja.appendChild(sig);
+    if (faltan.length > 1) {
       var l = document.createElement('div'); l.className = 'botones';
-      faltan.forEach(function (x, i) {
-        var a = document.createElement('a'); a.className = 'pildora' + (i === 0 ? ' llena' : ''); a.href = '../' + x[0] + '/'; a.textContent = x[1];
+      faltan.slice(1).forEach(function (x) {
+        var a = document.createElement('a'); a.className = 'pildora'; a.href = '../' + x[0] + '/'; a.textContent = x[1];
         l.appendChild(a);
       });
       caja.appendChild(l);
     }
-    nodo.parentNode.insertBefore(caja, nodo.nextSibling);
+    nodo.parentNode.insertBefore(caja, nodo);           // justo encima del ranking, a la vista
+    // En el móvil, además, una barra fija abajo con el siguiente reto (se oculta con la pantalla final).
+    var barra = document.createElement('a'); barra.className = 'siguiente-fija'; barra.href = sig.href;
+    barra.innerHTML = '<span class="mono"></span><b></b>';
+    barra.firstChild.textContent = faltan.length === 1 ? 'Te queda 1 reto' : 'Te quedan ' + faltan.length + ' retos';
+    barra.lastChild.textContent = faltan[0][1] + ' →';
+    pantalla.appendChild(barra);
   }
 
   window.Ranking = {
