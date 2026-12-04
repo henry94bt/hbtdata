@@ -6,7 +6,7 @@ La web sigue siendo estática. Solo `/api/*` se ejecuta en servidor, con Cloudfl
 | --- | --- |
 | `GET /api/reto?juego=…` | Reto de hoy: los mismos identificadores para todo el mundo, una firma con la hora de inicio y el número de reto. **No necesita la base de datos**: si D1 falla, el reto se juega igual (`ranking: false`). |
 | `POST /api/partida` | Corrige en el servidor y guarda en una sola transacción la partida, los totales del día y de la semana y la racha. Devuelve el puesto del día y de la semana y la racha. |
-| `GET /api/ranking?juego=…&periodo=dia\|semana` | Top 10 (en caché 30 s) y tu puesto si mandas `X-Codigo`. Con `juego=todos`, los cinco juegos en una petición (portada). |
+| `GET /api/ranking?juego=…&periodo=dia\|semana` | Top 10 (en caché 30 s) y tu puesto si mandas `X-Codigo`. Con `juego=general`, la clasificación general (cada día, en cada juego, los 8 primeros suman 10, 8, 6, 5, 4, 3, 2 y 1 puntos). Con `juego=todos`, los cinco juegos y la general en una petición (portada). |
 | `POST /api/jugador` / `GET /api/jugador` | Crea un alias (devuelve el código) / recupera el alias y la racha con el código. |
 | `POST /api/aviso` | Botón «Avisar de un fallo» y errores de JavaScript de los juegos (automáticos, como mucho 2 por página). |
 | `GET/POST /api/admin` | Solo para administración, con el secreto `ADMIN`: avisos, cifras y moderación. Lo usa la página `/juegos/avisos/`. |

@@ -480,6 +480,60 @@ export async function rankingTrasPartida(contexto, juego, fecha, jugador) {
   return { dia, semana };
 }
 
+// ---------------------------------------------------------------- clasificación general (los cinco juegos)
+
+// Cada día, en cada juego, los 8 primeros suman puntos por puesto. Se suman puestos y no puntuaciones porque cada
+// juego puntúa distinto (9/10, 3.760 puntos, racha de 12). Empates: más puntos, luego más primeros puestos, luego más
+// juegos puntuados. Cuesta muy poco: el día sale de los top de cada juego (ya en caché) y la semana, de un lote con una
+// consulta por día que lee como mucho 8 filas por juego (280 en una semana entera), también en caché.
+export const PUNTOS_GENERAL = [10, 8, 6, 5, 4, 3, 2, 1];
+
+function sumaGeneral(filasPorTabla) {             // [[{jugador, alias}, … ordenadas], …] una lista por juego y día
+  const g = new Map();
+  for (const filas of filasPorTabla) {
+    filas.slice(0, PUNTOS_GENERAL.length).forEach((f, i) => {
+      const x = g.get(f.jugador) || { jugador: f.jugador, alias: f.alias, puntos: 0, primeros: 0, retos: 0 };
+      x.puntos += PUNTOS_GENERAL[i]; x.retos += 1; if (i === 0) x.primeros += 1;
+      g.set(f.jugador, x);
+    });
+  }
+  return [...g.values()].sort((a, b) => b.puntos - a.puntos || b.primeros - a.primeros || b.retos - a.retos || a.alias.localeCompare(b.alias, 'es'));
+}
+
+async function filasSemana(contexto, lunes, hasta) {
+  const fechas = [];
+  for (let i = 0; i < 7; i++) { const f = sumaDias(lunes, i); if (f <= hasta) fechas.push(f); }
+  const k = 'general|semana|' + lunes + '|' + hasta, ahora = Date.now(), m = MEM.get(k);
+  if (m && m.hasta > ahora) return m.datos;
+  // D1 admite como mucho 5 SELECT unidos con UNION ALL: una consulta por día (los cinco juegos), todas en un lote.
+  const db = await bd(contexto.env), juegos = Object.keys(JUEGOS);
+  const consultas = fechas.map((f) => db.prepare(juegos.map(() =>
+    `SELECT * FROM (SELECT juego, clave, jugador, alias FROM totales WHERE juego = ? AND periodo = 'dia' AND clave = ? AND oculto = 0 ORDER BY puntos DESC, ms ASC LIMIT ${PUNTOS_GENERAL.length})`
+  ).join(' UNION ALL ')).bind(...juegos.flatMap((j) => [j, f])));
+  const r = { results: (await db.batch(consultas)).flatMap((x) => x.results) };
+  const grupos = new Map();
+  for (const f of r.results) { const g = f.juego + '|' + f.clave; if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(f); }
+  const datos = [...grupos.values()];
+  MEM.set(k, { hasta: ahora + TTL_MEM * 2, datos });
+  return datos;
+}
+
+// periodo 'dia': a partir de los top de cada juego (publica, en caché). 'semana': lunes → fecha.
+export async function general(contexto, periodo, fecha, jugador, opciones = {}) {
+  const semana = semanaDe(fecha);
+  let tablas;
+  if (periodo === 'semana') tablas = await filasSemana(contexto, semana, fecha);
+  else tablas = (await Promise.all(Object.keys(JUEGOS).map((j) => publica(contexto, j, 'dia', fecha, opciones.frescos && opciones.frescos[j] ? { fresca: true } : {})))).map((t) => t.top);
+  const lista = sumaGeneral(tablas);
+  const top = lista.slice(0, 10).map((x, i) => ({ puesto: i + 1, alias: x.alias, puntos: x.puntos, retos: x.retos, primeros: x.primeros, yo: !!jugador && x.jugador === jugador.id }));
+  let yo = null;
+  if (jugador) {
+    const i = lista.findIndex((x) => x.jugador === jugador.id);
+    yo = i >= 0 ? { puesto: i + 1, alias: lista[i].alias, puntos: lista[i].puntos, retos: lista[i].retos, primeros: lista[i].primeros } : { puesto: null, alias: jugador.alias, puntos: 0, retos: 0, primeros: 0 };
+  }
+  return { juego: 'general', periodo, fecha, semana, numero: numeroReto(fecha), numeroSemana: numeroSemana(semana), total: lista.length, top, yo };
+}
+
 // ---------------------------------------------------------------- utilidades varias
 
 // Resumen del navegador para los avisos de fallos: tipo de aparato y navegador, nada más.

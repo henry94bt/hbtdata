@@ -49,6 +49,7 @@
   // ---------- formato de las puntuaciones ----------
   function tiempo(ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function valor(juego, puntos, dias) {
+    if (juego === 'general') return puntos + (puntos === 1 ? ' pt' : ' pts');
     var semana = dias != null && dias > 1;
     if (juego === 'test' || juego === 'canarismos') return semana ? puntos + ' aciertos' : puntos + '/10';
     if (juego === 'donde-esta' || juego === 'cuanto-crees') return J.miles(puntos) + ' pts';
@@ -246,21 +247,27 @@
       li.children[0].textContent = f.tope ? '…' : f.puesto;
       li.children[1].textContent = f.alias + (f.yo ? ' (tú)' : '');
       li.children[2].textContent = valor(juego, f.puntos, actual === 'semana' ? f.dias : null);
-      li.children[3].textContent = actual === 'semana' ? f.dias + (f.dias === 1 ? ' día' : ' días') : tiempo(f.ms);
+      li.children[3].textContent = juego === 'general' ? f.retos + (f.retos === 1 ? ' reto' : ' retos') : actual === 'semana' ? f.dias + (f.dias === 1 ? ' día' : ' días') : tiempo(f.ms);
       return li;
     }
     function dibuja(r) {
       titulo.textContent = actual === 'semana'
         ? (r.numeroSemana ? 'Semana ' + r.numeroSemana + ' · desde el ' + fechaCorta(r.semana) : 'Semana de pruebas · desde el ' + fechaCorta(r.semana))
         : (r.numero ? 'Reto #' + r.numero + ' · ' + fechaCorta(r.fecha) : 'Hoy, ' + fechaCorta(r.fecha));
+      if (juego === 'general') titulo.textContent = (actual === 'semana' ? (r.numeroSemana ? 'General · Semana ' + r.numeroSemana : 'General · semana de pruebas') : 'General · ' + (r.numero ? 'Reto #' + r.numero : 'hoy, ' + fechaCorta(r.fecha)));
       tabla.innerHTML = '';
       if (!r.top.length) tabla.innerHTML = '<li class="vacio">Todavía no ha jugado nadie. Estrena tú la tabla.</li>';
       r.top.forEach(function (f) { tabla.appendChild(fila(f)); });
       if (r.yo && r.yo.puesto > 10 && !r.top.some(function (f) { return f.yo; })) {
         var sep = document.createElement('li'); sep.className = 'separa'; sep.textContent = '…'; tabla.appendChild(sep);
-        tabla.appendChild(fila({ puesto: r.yo.puesto, tope: r.yo.tope, alias: r.yo.alias, puntos: r.yo.puntos, ms: r.yo.ms, dias: r.yo.dias, yo: true }));
+        tabla.appendChild(fila({ puesto: r.yo.puesto, tope: r.yo.tope, alias: r.yo.alias, puntos: r.yo.puntos, ms: r.yo.ms, dias: r.yo.dias, retos: r.yo.retos, yo: true }));
       }
       var cuando = actual === 'semana' ? ' esta semana.' : ' hoy.';
+      if (juego === 'general') {
+        resumen.textContent = r.yo ? (r.yo.puesto ? 'Vas ' + r.yo.puesto + 'º de ' + J.miles(r.total) + cuando : 'Todavía no sumas puntos: entra entre los 8 primeros de algún juego.') : '';
+        if (actual === 'semana') resumen.textContent += (resumen.textContent ? ' ' : '') + 'Cierra el domingo a medianoche.';
+        return;
+      }
       resumen.textContent = r.yo ? 'Vas ' + puesto(r.yo) + ' de ' + J.miles(r.total) + cuando : (r.total ? J.miles(r.total) + (r.total === 1 ? ' persona jugó' : ' personas jugaron') + cuando : '');
       if (actual === 'dia') resumen.textContent += ' Empates: gana quien tardó menos.';
       else resumen.textContent += ' Se suma cada reto de lunes a domingo; cierra el domingo a medianoche.';
@@ -314,6 +321,7 @@
       el.mensajeRanking.textContent = 'Guardando tu resultado…';
       enviar(o.juego, o.reto.token, o.respuestas).then(function (r) {
         var m = 'Quedas ' + puesto(r.dia.yo) + ' de ' + J.miles(r.dia.total) + ' hoy' + porcentaje(r.dia.yo, r.dia.total) + ' y ' + puesto(r.semana.yo) + ' esta semana.';
+        if (r.general && r.general.puesto) m += ' En la general de hoy vas ' + r.general.puesto + 'º (' + valor('general', r.general.puntos) + ').';
         if (r.racha > 1) m += ' Racha: ' + r.racha + ' días seguidos.';
         el.mensajeRanking.textContent = m;
         pinta(el.ranking, { juego: o.juego, inicial: { dia: r.dia, semana: r.semana } });
