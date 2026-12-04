@@ -57,7 +57,9 @@
     datos.preguntas.forEach(function (q) { (porTipo[q.tipo] = porTipo[q.tipo] || []).push(q); });
     var montones = J.baraja(Object.keys(porTipo)).map(function (t) { return J.baraja(porTipo[t]); });
     var n = Math.min(datos.partida || 10, datos.preguntas.length), out = [];
-    while (out.length < n) montones.forEach(function (m) { if (out.length < n && m.length) out.push(m.pop()); });
+    // «¿Más o menos?» ya es un juego aparte: en el test, como mucho una pregunta de ese tipo por partida.
+    if (porTipo.masmenos) montones.forEach(function (m) { if (m.length && m[0].tipo === 'masmenos') m.splice(1); });
+    while (out.length < n && montones.some(function (m) { return m.length; })) montones.forEach(function (m) { if (out.length < n && m.length) out.push(m.pop()); });
     return J.baraja(out);
   }
 

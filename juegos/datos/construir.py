@@ -223,12 +223,6 @@ def preguntas(pob, sup):
         p_isla("mun-extenso", "¿En qué isla está el municipio más extenso de Canarias?", ISLA_DE[mun_ext[0]],
                f"Es {mun_ext[0]}, en {ISLA_DE[mun_ext[0]]}, con {km2(mun_ext[1])}.", F_SUP),
 
-        p_masmenos("mm-tejeda", "Tejeda", "Betancuria", "habitantes"),
-        p_masmenos("mm-arona", "Arona", "Telde", "habitantes"),
-        p_masmenos("mm-santalucia", "Santa Lucía de Tirajana", "Arrecife", "habitantes"),
-        p_masmenos("mm-artenara", "Artenara", "Agulo", "habitantes"),
-        p_masmenos("mm-adeje", "Adeje", "Puerto del Rosario", "habitantes"),
-        p_masmenos("mm-sanbartolome", "San Bartolomé de Tirajana", "Arrecife", "habitantes"),
         p_masmenos("mm-laguna", "San Cristóbal de La Laguna", "Santa Cruz de Tenerife", "habitantes"),
         p_masmenos("mm-lanzarote", "Lanzarote", "La Palma", "habitantes"),
         p_masmenos("mm-orotava", "La Orotava", "Mogán", "superficie"),
@@ -283,6 +277,7 @@ def preguntas(pob, sup):
 
 # ---------------------------------------------------------------- más preguntas del test (solo con datos municipales)
 # Se añaden al test para que el reto diario tarde más en repetir preguntas (con 32 se repetían cada 2-3 días).
+# Pocas de «más o menos habitantes»: eso ya es el juego ¿Más o menos?; aquí van superficies, islas y extremos.
 # Solo usan el Padrón del INE y la superficie del ISTAC por municipio, así que también se pueden regenerar sin red
 # a partir de municipios-canarias.json:  python3 juegos/datos/construir.py municipales
 
@@ -320,19 +315,18 @@ def preguntas_municipales(muni, smuni, isla_de, f_ine, f_sup):
         return {"id": id_, "tipo": "opciones", "enunciado": f"¿Qué municipio de {isla_} tiene más habitantes?", "opciones": opciones,
                 "correcta": top, "dato": f"{top}, con {miles(muni[top])} habitantes. Le sigue {seg}, con {miles(muni[seg])}.", "fuente": f_ine}
 
+    def mas_grande(id_, isla_):
+        de_isla = sorted([m for m in muni if isla_de.get(m) == isla_], key=lambda m: -S(m))
+        top, opciones = de_isla[0], sorted(de_isla[:4])
+        assert S(de_isla[0]) != S(de_isla[1]), isla_
+        return {"id": id_, "tipo": "opciones", "enunciado": f"¿Cuál es el municipio más grande (en superficie) de {isla_}?", "opciones": opciones,
+                "correcta": top, "dato": f"{top}, con {km2(S(top))}. Le sigue {de_isla[1]}, con {km2(S(de_isla[1]))}.", "fuente": f_sup}
+
     return [
         isla("mi-tazacorte", "Tazacorte"), isla("mi-tuineje", "Tuineje"), isla("mi-haria", "Haría"),
         isla("mi-vallehermoso", "Vallehermoso"), isla("mi-frontera", "Frontera"), isla("mi-arico", "Arico"),
         isla("mi-agaete", "Agaete"), isla("mi-tinajo", "Tinajo"), isla("mi-garafia", "Garafía"), isla("mi-antigua", "Antigua"),
 
-        mm("mm-ingenio", "Ingenio", "Arrecife", "habitantes"),
-        mm("mm-llanos", "Los Llanos de Aridane", "Santa Cruz de la Palma", "habitantes"),
-        mm("mm-puertocruz", "Puerto de la Cruz", "Gáldar", "habitantes"),
-        mm("mm-granadilla", "Granadilla de Abona", "Telde", "habitantes"),
-        mm("mm-oliva", "La Oliva", "Pájara", "habitantes"),
-        mm("mm-mogan", "Mogán", "Agüimes", "habitantes"),
-        mm("mm-teguise", "Teguise", "Tías", "habitantes"),
-        mm("mm-valverde", "Valverde", "Frontera", "habitantes"),
         mm("mm-tejeda-sup", "Tejeda", "Telde", "superficie"),
         mm("mm-puertocruz-sup", "Puerto de la Cruz", "Arrecife", "superficie"),
 
@@ -343,6 +337,15 @@ def preguntas_municipales(muni, smuni, isla_de, f_ine, f_sup):
         mayor("op-mayor-lanzarote", "Lanzarote", ["Arrecife", "Teguise", "Tías", "Yaiza"]),
         mayor("op-mayor-lapalma", "La Palma", ["Los Llanos de Aridane", "Santa Cruz de la Palma", "El Paso", "Breña Alta"]),
         mayor("op-mayor-fuerteventura", "Fuerteventura", ["Puerto del Rosario", "La Oliva", "Pájara", "Antigua"]),
+        mayor("op-mayor-gomera", "La Gomera", ["San Sebastián de la Gomera", "Valle Gran Rey", "Vallehermoso", "Hermigua"]),
+        mayor("op-mayor-hierro", "El Hierro", ["Valverde", "Frontera", "El Pinar de El Hierro"]),
+
+        mas_grande("op-grande-gc", "Gran Canaria"), mas_grande("op-grande-tf", "Tenerife"), mas_grande("op-grande-lz", "Lanzarote"),
+        mas_grande("op-grande-fv", "Fuerteventura"), mas_grande("op-grande-lp", "La Palma"), mas_grande("op-grande-go", "La Gomera"),
+        mas_grande("op-grande-hi", "El Hierro"),
+
+        ordena("or-tenerife-sup", "Ordena estos municipios de Tenerife de más a menos superficie", ["La Orotava", "Granadilla de Abona", "Arona", "Santa Cruz de Tenerife"], "superficie"),
+        ordena("or-grancanaria-sup", "Ordena estos municipios de Gran Canaria de más a menos superficie", ["San Bartolomé de Tirajana", "Mogán", "Telde", "Las Palmas de Gran Canaria"], "superficie"),
     ]
 
 
