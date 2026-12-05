@@ -114,7 +114,7 @@ footer .redes a:hover{color:var(--ocre)}
 .ranking .puesto{font-family:var(--mono);font-size:.8rem;color:var(--tenue)}
 .ranking .tabla li:nth-child(-n+3) .puesto{color:var(--ocre)}
 .ranking .alias{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ranking .valor{font-family:var(--mono);font-size:.82rem}
+.ranking .valor{font-family:var(--mono);font-size:.82rem;text-align:right;min-width:6ch}
 .ranking .tiempo{font-family:var(--mono);font-size:.74rem;color:var(--tenue);text-align:right}
 .ranking .tabla li.yo{background:rgba(240,168,64,.12);border-radius:10px;border-bottom-color:transparent}
 .ranking .tabla li.yo .alias{color:var(--ocre)}
@@ -154,15 +154,57 @@ footer .redes a:hover{color:var(--ocre)}
 .compartir-guardado{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
 .compartir-guardado .aviso-copia{flex-basis:100%}
 .retos-hoy{margin-top:30px;border:1px solid var(--linea);border-radius:18px;padding:16px 18px;background:rgba(8,42,51,.55);max-width:520px}
-.casillas-hoy{list-style:none;display:grid;gap:6px;margin-top:10px}
-.casillas-hoy a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--linea);border-radius:12px;text-decoration:none;font-size:.94rem;transition:border-color .2s}
-.casillas-hoy a:hover{border-color:var(--ocre)}
-.casillas-hoy .estado{font-size:.7rem;letter-spacing:.1em;color:var(--tenue);align-self:center}
-.casillas-hoy a.hecho{border-color:rgba(240,168,64,.5)}
-.casillas-hoy a.hecho .estado{color:var(--ocre)}
-.casillas-hoy a.hecho .nombre::before{content:"✓ ";color:var(--ocre)}
+.casillas-hoy{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.casillas-hoy li{list-style:none}
+.casillas-hoy a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--linea);border-radius:14px;text-decoration:none;font-size:1rem;transition:border-color .2s,background .2s}
+.casillas-hoy .estado{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.casillas-hoy a.pendiente{border-color:var(--ocre);background:rgba(240,168,64,.12)}
+.casillas-hoy a.pendiente .nombre{font-weight:500}
+.casillas-hoy a.pendiente .estado{color:#04161C;background:var(--ocre);padding:6px 12px;border-radius:999px}
+.casillas-hoy a.pendiente:hover{background:rgba(240,168,64,.2)}
+.casillas-hoy a.hecho{opacity:.55;background:transparent}
+.casillas-hoy a.hecho .nombre{text-decoration:line-through;text-decoration-color:rgba(247,243,236,.4)}
+.casillas-hoy a.hecho .nombre::before{content:"✓ ";color:var(--ocre);text-decoration:none;display:inline-block;margin-right:4px}
+.casillas-hoy a.hecho .estado{color:var(--tenue)}
 .retos-nota{margin-top:10px;font-size:.86rem;color:var(--tenue)}
 .retos-hoy .linea-jugador{margin-top:6px}
 
-.retos-quedan{margin-top:22px;border:1px solid rgba(240,168,64,.45);border-radius:18px;padding:16px 18px;background:rgba(8,42,51,.55)}
-.retos-quedan .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.retos-quedan{margin:22px 0;border:1px solid var(--ocre);border-radius:18px;padding:16px 18px;background:rgba(240,168,64,.1)}
+.retos-quedan .siguiente{display:flex;justify-content:center;width:100%;margin-top:12px;padding:16px 20px;font-size:.8rem}
+.retos-quedan .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.siguiente-fija{display:none}
+@media (max-width:760px){
+  .siguiente-fija{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:999px;background:var(--ocre);color:#04161C;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .siguiente-fija .mono{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+  .siguiente-fija b{font-weight:600;font-size:.95rem}
+  [data-pantalla=final]:has(.siguiente-fija){padding-bottom:90px}
+}
+
+.ranking-general{border:1px solid var(--ocre);border-radius:20px;padding:20px;margin-bottom:28px;background:rgba(240,168,64,.07)}
+.ranking-general h3{font-weight:400;font-size:1.25rem;margin-bottom:6px}
+.nota-general{font-size:.88rem;color:var(--tenue);margin-bottom:12px;max-width:640px}
+
+/* ---------- móvil: diálogo arriba (que el teclado no tape los botones), ranking más ancho y legible ---------- */
+.dialogo-alias{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.retos-quedan .siguiente{letter-spacing:.1em;line-height:1.35;text-align:center}
+.siguiente-fija .mono{color:rgba(4,22,28,.72)}
+.ranking-general .ranking{border:0;background:none;padding:0}
+.ranking-general .tiempo{white-space:nowrap}
+@media (max-width:600px){
+  .dialogo-alias{margin:12px auto auto;padding:22px 20px}
+  .dialogo-alias h2{font-size:1.3rem}
+  .dialogo-alias .botones-dlg .pildora{flex:1 1 auto}
+  .ranking{padding:16px 14px 12px}
+  .ranking .tabla li{gap:10px;padding:9px 6px}
+  .retos-quedan .botones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .retos-quedan .botones .pildora{padding:12px 8px;letter-spacing:.08em;font-size:.68rem}
+  .retos-quedan .botones .pildora:only-child,.retos-quedan .botones .pildora:last-child:nth-child(odd){grid-column:1/-1}
+  .ranking-general{padding:18px 16px}
+  .ranking-general .ranking{padding:0}
+  .cabeza-ranking .mono{font-size:.66rem}
+}
+@media (max-width:380px){
+  .ranking .tabla li{font-size:.9rem;gap:8px}
+  .ranking .valor{font-size:.78rem}
+  .ranking .tiempo{font-size:.7rem}
+}
