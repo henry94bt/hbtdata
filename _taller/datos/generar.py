@@ -52,8 +52,12 @@ def fuente(fecha, extra=""):
 
 
 def sello_fecha(fecha):
-    return (f'<p class="sello-fecha mono"><span class="vivo" aria-hidden="true"></span>'
-            f'<span>Precios del {fecha_con_dia(fecha)}, {fecha:%H:%M}</span><span>Se actualiza cada mañana</span></p>')
+    # datos.js enseña el aviso si los precios tienen más de 30 horas (p. ej., si la API del Ministerio
+    # lleva días caída): las páginas solo se rehacen cuando hay datos nuevos, así que el aviso va en el navegador.
+    return (f'<p class="sello-fecha mono" data-fecha="{fecha.isoformat(timespec="minutes")}"><span class="vivo" aria-hidden="true"></span>'
+            f'<span>Precios del {fecha_con_dia(fecha)}, {fecha:%H:%M}</span><span>Se actualiza cada mañana</span></p>'
+            f'<p class="aviso-viejo" hidden>Ojo: estos precios son del {fecha_con_dia(fecha)}. El Ministerio no está '
+            f'publicando datos nuevos ahora mismo; la página se pondrá al día sola en cuanto vuelva.</p>')
 
 
 def ellos(n):

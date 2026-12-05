@@ -28,7 +28,7 @@ Datos publicados: `datos/gasolina/precios.csv` (precios del día por gasolinera;
 
 ### Cómo funciona cada día
 
-`.github/workflows/datos-gasolina.yml` lanza `generar.py` a las 07:23 UTC y, como repesca, a las 12:41 UTC con `--si-falta` (solo hace algo si por la mañana falló). Si hay cambios, los sube a `main` y Hostinger los publica. La API corta más o menos una de cada dos peticiones, así que cada una se repite hasta ocho veces con pausas cortas; si aun así falla, hay tres reintentos más (a los 5, 10 y 15 minutos). Si nada funciona, no se sube nada: la web sigue con los precios anteriores, que llevan su fecha.
+`.github/workflows/datos-gasolina.yml` lanza `generar.py` a las 07:23 UTC y, como repesca, a las 12:41, 16:17 y 19:47 UTC con `--si-falta` (solo hace algo si aún no están los precios de hoy). Si hay cambios, los sube a `main` y Hostinger los publica. La API corta más o menos una de cada dos peticiones, así que cada una se repite hasta ocho veces con pausas cortas; si aun así falla, hay tres reintentos más (a los 5, 10 y 15 minutos). Si nada funciona, no se sube nada: la web sigue con los precios anteriores, que llevan su fecha. Si los precios tienen más de 30 horas, `datos/datos.js` enseña un aviso debajo del sello de fecha (la API llegó a pasar varios días dando 503 en diciembre de 2026).
 
 ```bash
 python3 _taller/datos/generar.py                  # lo mismo que hace la acción
