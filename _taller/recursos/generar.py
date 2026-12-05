@@ -407,6 +407,11 @@ def ficha(r, datos, lista):
         <a class="enlace" href="{raiz}recursos/">Ver todos</a>
       </div>
       <div class="caja">
+        <span class="mono">¿Tienes un negocio?</span>
+        <p>Si quieres quitarte tareas repetitivas con IA o una web que trabaje por ti, te lo monto.</p>
+        <a class="enlace" href="{raiz}webs/">Ver qué hago para negocios</a>
+      </div>
+      <div class="caja">
         <span class="mono">¿Te ha servido?</span>
         <p>Cuento cómo lo uso y qué subo nuevo en mis redes.</p>
         <div class="redes-botones">{"".join(f'<a class="pildora" href="{u}"><svg class="ico"><use href="#{i}"/></svg>{n}</a>' for n, u, i in REDES)}</div>
