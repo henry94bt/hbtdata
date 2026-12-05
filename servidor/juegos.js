@@ -16,7 +16,7 @@
 //   Cuentas aproximadas: hasta ~1.000 jugadores al día caben de sobra. Por encima, el plan Workers Paid (5 $/mes)
 //   quita los dos límites. Ver servidor/LEEME.md.
 
-export const LANZAMIENTO = '2026-12-07';       // día del Reto #1 y de la Semana 1. Si se retrasa, cambiar aquí y en assets/juegos/comun.js
+export const LANZAMIENTO = '2026-12-14';       // día del Reto #1 y de la Semana 1. Si se retrasa, cambiar aquí y en assets/juegos/comun.js
 const EPOCA = '2026-11-30';                     // lunes desde el que se cuentan los ciclos sin repetir preguntas
 
 export const JUEGOS = {

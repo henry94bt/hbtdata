@@ -39,8 +39,9 @@ ok(peorPlantilla <= 2, `test: como mucho 2 de la misma plantilla al día (3 de �
 ok(conMasmenos === 0, 'test: ninguna pregunta de «¿más o menos?»');
 
 console.log('# Números de reto y semana');
-ok(S.numeroReto('2026-12-06') === null && S.numeroReto('2026-12-07') === 1 && S.numeroReto('2026-12-13') === 7, 'reto #1 = 7 dic');
-ok(S.numeroSemana('2026-11-30') === null && S.numeroSemana('2026-12-07') === 1 && S.numeroSemana('2026-12-14') === 2, 'semana 1 = 7 dic');
+const L = S.LANZAMIENTO;
+ok(S.numeroReto(S.sumaDias(L, -1)) === null && S.numeroReto(L) === 1 && S.numeroReto(S.sumaDias(L, 6)) === 7, 'reto #1 = día del lanzamiento (' + L + ')');
+ok(S.numeroSemana(S.sumaDias(L, -7)) === null && S.numeroSemana(L) === 1 && S.numeroSemana(S.sumaDias(L, 7)) === 2, 'semana 1 = semana del lanzamiento');
 
 console.log('# Base de datos, racha y totales');
 const db = await S.bd(env);
@@ -64,7 +65,7 @@ ok(cnt['dia:2026-12-07'] === 3 && cnt['semana:2026-12-07'] === 3, 'conteos: 3 pe
 let rk = await S.ranking(ctx, 'test', 'dia', '2026-12-07', ben, { fresca: true });
 ok(rk.top.map((f) => f.alias).join() === 'Cai,Ben,Ana' && rk.yo.puesto === 2 && rk.total === 3, 'ranking del día: desempate por tiempo (Ben 25 s antes que Ana 30 s)');
 rk = await S.ranking(ctx, 'test', 'semana', '2026-12-07', ana, { fresca: true });
-ok(rk.top[0].alias === 'Ana' && rk.top[0].puntos === 25 && rk.top[0].dias === 4 && rk.yo.puesto === 1 && rk.numeroSemana === 1, 'ranking semanal suma días');
+ok(rk.top[0].alias === 'Ana' && rk.top[0].puntos === 25 && rk.top[0].dias === 4 && rk.yo.puesto === 1 && rk.numeroSemana === S.numeroSemana('2026-12-07'), 'ranking semanal suma días');
 db._db.prepare('UPDATE totales SET oculto = 1 WHERE jugador = ?').run(cai.id);
 rk = await S.ranking(ctx, 'test', 'dia', '2026-12-07', null, { fresca: true });
 ok(!rk.top.some((f) => f.alias === 'Cai'), 'alias oculto no sale en el top');
@@ -77,7 +78,7 @@ let g = await S.general(ctx, 'dia', '2026-12-07', ana, { frescos: { test: true, 
 ok(g.top[0].alias === 'Ana' && g.top[0].puntos === 18 && g.top[1].alias === 'Ben' && g.top[1].puntos === 10 && !g.top.some((f) => f.alias === 'Cai'), 'general del día: Ana 8+10 (2ª en test, 1ª en canarismos), Ben 10, oculta fuera: ' + JSON.stringify(g.top.map((f) => [f.alias, f.puntos])));
 ok(g.yo.puesto === 1 && g.yo.retos === 2 && g.yo.primeros === 1, 'mi puesto en la general');
 g = await S.general(ctx, 'semana', '2026-12-13', ben);
-ok(g.top.length >= 2 && g.yo && g.yo.puntos > 0 && g.numeroSemana === 1, 'general de la semana (una consulta): ' + JSON.stringify(g.top.map((f) => [f.alias, f.puntos, f.retos])));
+ok(g.top.length >= 2 && g.yo && g.yo.puntos > 0 && g.numeroSemana === S.numeroSemana(S.semanaDe('2026-12-13')), 'general de la semana (una consulta): ' + JSON.stringify(g.top.map((f) => [f.alias, f.puntos, f.retos])));
 const sin = await crea('Dani');
 g = await S.general(ctx, 'dia', '2026-12-07', sin);
 ok(g.yo && g.yo.puesto === null && g.yo.puntos === 0, 'sin puntos en la general: puesto null');

@@ -7,7 +7,7 @@
 
   // Día del Reto #1 y de la Semana 1. Antes de esta fecha la web está en fase de pruebas (etiqueta BETA).
   // Si se retrasa el lanzamiento, cambiar aquí y en servidor/juegos.js (LANZAMIENTO).
-  var LANZAMIENTO = '2026-12-07';
+  var LANZAMIENTO = '2026-12-14';
 
   function hoy() {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }

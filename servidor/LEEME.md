@@ -53,7 +53,7 @@ La fecha del lanzamiento está en **dos sitios** que tienen que coincidir:
 
 Mientras la fecha de Canarias sea anterior a `LANZAMIENTO`, los juegos enseñan la etiqueta BETA y la franja «En pruebas». Ese día desaparecen solas, sin desplegar nada, y empiezan el Reto #1 y la Semana 1. **No hace falta borrar las partidas de prueba**: el ranking del día y el de la semana van por fecha, así que la Semana 1 empieza vacía. Los alias y las rachas de quien probó se conservan.
 
-**Si el lanzamiento se retrasa una semana**, cambia `'2026-12-07'` por `'2026-12-14'` en los dos archivos y despliega antes del lunes 7.
+**Si el lanzamiento se retrasa una semana**, cambia la fecha en los dos archivos, ejecuta `python3 juegos/sellar.py` y despliega antes de la medianoche del domingo.
 
 Si aun así quieres empezar con la base limpia (por ejemplo, para quitar partidas de prueba del panel de cifras), en *D1 → hbtdata-juegos → Console*:
 
