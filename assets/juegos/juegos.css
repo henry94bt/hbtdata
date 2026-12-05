@@ -40,6 +40,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pildora .ico{width:14px;height:14px}
 .enlace{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);text-decoration:none}
 .enlace:hover{color:var(--ocre)}
+.mas-hbtdata{margin:22px 0 0;font-size:.9rem;color:var(--tenue);line-height:1.6}
+.mas-hbtdata a{color:var(--claro);text-underline-offset:3px}
+.mas-hbtdata a:hover{color:var(--ocre)}
 
 /* ---------- cabecera ---------- */
 .barra{position:fixed;inset:0 0 auto;z-index:1000;transition:background .3s}

@@ -173,6 +173,19 @@
       b.comparte.parentNode.insertBefore(b.reta, b.comparte.nextSibling);
     }
     var lee = function (v) { return typeof v === 'function' ? v() : v; };
+    // «Retar por WhatsApp» va primero y destacado: casi todo el que llega a /juegos/ viene de WhatsApp.
+    var wa = nodo.querySelector('[data-accion=whatsapp]');
+    if (!wa && b.comparte) {
+      wa = document.createElement('a'); wa.className = 'pildora llena'; wa.dataset.accion = 'whatsapp';
+      wa.target = '_blank'; wa.rel = 'noopener'; wa.href = 'https://wa.me/';
+      wa.innerHTML = '<svg class="ico trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>Retar por WhatsApp';
+      b.comparte.parentNode.insertBefore(wa, b.comparte);
+      b.comparte.classList.remove('llena');
+    }
+    if (wa) wa.onclick = function () {
+      mide(o.juego, 'whatsapp');
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(lee(o.reto || o.texto) + '\n' + conUtm(o.url, 'whatsapp'));
+    };
     var blobP = aBlob(o.lienzo), url = null;
     blobP.then(function (blob) { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); img.src = url; });
     function mensaje() { return lee(o.texto) + '\n' + conUtm(o.url, 'compartir'); }
