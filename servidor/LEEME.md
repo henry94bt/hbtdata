@@ -6,7 +6,7 @@ La web sigue siendo estática. Solo `/api/*` se ejecuta en servidor, con Cloudfl
 | --- | --- |
 | `GET /api/reto?juego=…` | Reto de hoy: los mismos identificadores para todo el mundo, una firma con la hora de inicio y el número de reto. **No necesita la base de datos**: si D1 falla, el reto se juega igual (`ranking: false`). |
 | `POST /api/partida` | Corrige en el servidor y guarda en una sola transacción la partida, los totales del día y de la semana y la racha. Devuelve el puesto del día y de la semana y la racha. |
-| `GET /api/ranking?juego=…&periodo=dia\|semana` | Top 10 (en caché 30 s) y tu puesto si mandas `X-Codigo`. Con `juego=todos`, los cinco juegos en una petición (portada). |
+| `GET /api/ranking?juego=…&periodo=dia\|semana` | Top 10 (en caché 30 s) y tu puesto si mandas `X-Codigo`. Con `juego=general`, la clasificación general (cada día, en cada juego, los 8 primeros suman 10, 8, 6, 5, 4, 3, 2 y 1 puntos). Con `juego=todos`, los cinco juegos y la general en una petición (portada). |
 | `POST /api/jugador` / `GET /api/jugador` | Crea un alias (devuelve el código) / recupera el alias y la racha con el código. |
 | `POST /api/aviso` | Botón «Avisar de un fallo» y errores de JavaScript de los juegos (automáticos, como mucho 2 por página). |
 | `GET/POST /api/admin` | Solo para administración, con el secreto `ADMIN`: avisos, cifras y moderación. Lo usa la página `/juegos/avisos/`. |
@@ -85,7 +85,7 @@ Cada juego reparte su banco en ciclos: dentro de un ciclo nada se repite, y lo q
 
 | Juego | Banco | Por día | Ciclo | Repetición |
 | --- | --- | --- | --- | --- |
-| Test de Canarias | 58 preguntas | 10 | 5 días | |
+| Test de Canarias | 55 preguntas (6 de «¿más o menos?», como mucho 1 al día) | 10 | 5 días | |
 | Canarismos | 64 palabras | 10 | 6 días | |
 | ¿Dónde está? | 34 sitios | 5 | 6 días | |
 | ¿Cuánto crees? | 25 cifras | 5 | 5 días | |
@@ -113,3 +113,7 @@ Después abre `http://localhost:8788/juegos/`. `.dev.vars` y `.wrangler/` están
   - Crear alias, mandar partidas o avisos en masa desde una conexión: hay límites por IP, cifrada con una clave diaria y borrada a los dos días.
   - Que otra web cree alias o mande partidas desde el navegador de alguien: la API solo acepta JSON del mismo origen.
 - **Lo que no se evita:** que alguien busque las respuestas mientras juega, porque los datos son públicos, o que cree un segundo alias para ver el reto antes. Para el desempate cuenta el tiempo, y desde `/juegos/avisos/` se puede sacar un alias del ranking.
+
+## Caché del navegador (importante al publicar cambios)
+
+Cloudflare deja que los navegadores guarden los CSS y JS 4 horas. Por eso las páginas de `/juegos/` cargan cada archivo con un sello `?v=<huella>` que cambia cuando cambia el archivo. **Después de tocar algo en `assets/juegos/`, `assets/medicion.js` o `juegos/datos/`, ejecuta `python3 juegos/sellar.py` antes de subir**, o quien ya entró seguirá viendo la versión vieja (y, si cambiaron las preguntas, el reto podría no cargar).
