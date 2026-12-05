@@ -28,6 +28,15 @@ const dEsta = JSON.parse(fs.readFileSync(RAIZ + '/juegos/datos/sitios-canarias.j
 let max2 = true;
 for (let i = 0; i < 40; i++) { const ids = await S.retoDelDia(ctx, 'donde-esta', S.sumaDias('2026-11-30', i)); const c = {}; ids.forEach((id) => { const s = dEsta.sitios.find((x) => x.id === id); c[s.isla] = (c[s.isla] || 0) + 1; }); if (Object.values(c).some((n) => n > 2)) max2 = false; }
 ok(max2, 'donde-esta: como mucho 2 por isla en 40 días');
+const plantilla = (id) => (id.startsWith('mi-') ? 'mi' : id.replace(/-[^-]+$/, ''));
+let peorPlantilla = 0, conMasmenos = 0;
+for (let i = 0; i < 60; i++) {
+  const ids = await S.retoDelDia(ctx, 'test', S.sumaDias('2026-11-30', i)); const c = {};
+  ids.forEach((id) => { c[plantilla(id)] = (c[plantilla(id)] || 0) + 1; if (id.startsWith('mm-')) conMasmenos++; });
+  peorPlantilla = Math.max(peorPlantilla, ...Object.entries(c).map(([k, v]) => (k === 'mi' ? v - 1 : v)));
+}
+ok(peorPlantilla <= 2, `test: como mucho 2 de la misma plantilla al día (3 de «¿En qué isla está el municipio…?») en 60 días`);
+ok(conMasmenos === 0, 'test: ninguna pregunta de «¿más o menos?»');
 
 console.log('# Números de reto y semana');
 ok(S.numeroReto('2026-12-06') === null && S.numeroReto('2026-12-07') === 1 && S.numeroReto('2026-12-13') === 7, 'reto #1 = 7 dic');

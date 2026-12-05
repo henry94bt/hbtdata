@@ -111,7 +111,7 @@ footer .redes a:hover{color:var(--ocre)}
 .ranking .puesto{font-family:var(--mono);font-size:.8rem;color:var(--tenue)}
 .ranking .tabla li:nth-child(-n+3) .puesto{color:var(--ocre)}
 .ranking .alias{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ranking .valor{font-family:var(--mono);font-size:.82rem}
+.ranking .valor{font-family:var(--mono);font-size:.82rem;text-align:right;min-width:6ch}
 .ranking .tiempo{font-family:var(--mono);font-size:.74rem;color:var(--tenue);text-align:right}
 .ranking .tabla li.yo{background:rgba(240,168,64,.12);border-radius:10px;border-bottom-color:transparent}
 .ranking .tabla li.yo .alias{color:var(--ocre)}
@@ -180,3 +180,28 @@ footer .redes a:hover{color:var(--ocre)}
 .ranking-general{border:1px solid var(--ocre);border-radius:20px;padding:20px;margin-bottom:28px;background:rgba(240,168,64,.07)}
 .ranking-general h3{font-weight:400;font-size:1.25rem;margin-bottom:6px}
 .nota-general{font-size:.88rem;color:var(--tenue);margin-bottom:12px;max-width:640px}
+
+/* ---------- móvil: diálogo arriba (que el teclado no tape los botones), ranking más ancho y legible ---------- */
+.dialogo-alias{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.retos-quedan .siguiente{letter-spacing:.1em;line-height:1.35;text-align:center}
+.siguiente-fija .mono{color:rgba(4,22,28,.72)}
+.ranking-general .ranking{border:0;background:none;padding:0}
+.ranking-general .tiempo{white-space:nowrap}
+@media (max-width:600px){
+  .dialogo-alias{margin:12px auto auto;padding:22px 20px}
+  .dialogo-alias h2{font-size:1.3rem}
+  .dialogo-alias .botones-dlg .pildora{flex:1 1 auto}
+  .ranking{padding:16px 14px 12px}
+  .ranking .tabla li{gap:10px;padding:9px 6px}
+  .retos-quedan .botones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .retos-quedan .botones .pildora{padding:12px 8px;letter-spacing:.08em;font-size:.68rem}
+  .retos-quedan .botones .pildora:only-child,.retos-quedan .botones .pildora:last-child:nth-child(odd){grid-column:1/-1}
+  .ranking-general{padding:18px 16px}
+  .ranking-general .ranking{padding:0}
+  .cabeza-ranking .mono{font-size:.66rem}
+}
+@media (max-width:380px){
+  .ranking .tabla li{font-size:.9rem;gap:8px}
+  .ranking .valor{font-size:.78rem}
+  .ranking .tiempo{font-size:.7rem}
+}

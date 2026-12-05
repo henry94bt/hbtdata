@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#04161C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230A3440'/%3E%3Cg fill='%23F7F3EC'%3E%3Crect x='8' y='29.8' width='5.1' height='10.2' rx='1.4'/%3E%3Crect x='14.7' y='20.2' width='5.1' height='19.8' rx='1.4'/%3E%3Crect x='21.4' y='8' width='5.1' height='32' rx='1.4' fill='%23F0A840'/%3E%3Crect x='28.2' y='14.4' width='5.1' height='25.6' rx='1.4'/%3E%3Crect x='34.9' y='25.3' width='5.1' height='14.7' rx='1.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/fuentes/fuentes.css?v=6659a308a4">
-<link rel="stylesheet" href="../assets/juegos/juegos.css?v=9f4da4274e">
+<link rel="stylesheet" href="../assets/juegos/juegos.css?v=a4e376c549">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,6 +92,16 @@
   .rankings .tabla li{grid-template-columns:2.2ch minmax(0,1fr) auto}
   .rankings .tiempo{display:none}
   @media(max-width:1000px){.rankings{grid-template-columns:1fr}}
+  /* móvil: un juego cada vez, con botones para cambiar (en vez de cinco tablas seguidas) */
+  .elige-juego{display:none}
+  @media(max-width:760px){
+    .elige-juego{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--lado) * -1) 16px;padding:2px var(--lado) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .elige-juego::-webkit-scrollbar{display:none}
+    .elige-juego button{flex:none;padding:9px 14px;border:1px solid var(--linea);border-radius:999px;font-size:.9rem;font-weight:400;color:var(--tenue);white-space:nowrap}
+    .elige-juego button[aria-selected=true]{background:var(--claro);border-color:var(--claro);color:var(--fondo)}
+    .rankings.con-elige > div:not(.activo){display:none}
+    .rankings h3{font-size:1.05rem;margin-bottom:10px}
+  }
   .cifra-muestra{font-weight:200;font-size:2.4rem;line-height:1;color:var(--ocre)}
   .cifra-muestra small{font-size:.9rem;color:var(--tenue);font-weight:300}
   .riel{height:6px;border-radius:6px;background:rgba(247,243,236,.15);position:relative}
@@ -283,6 +293,7 @@
         <p class="nota-general">Los cinco juegos juntos. Cada día, en cada juego, los 8 primeros suman puntos (10, 8, 6, 5, 4, 3, 2 y 1). El domingo a medianoche, quien va primero en la semana es el campeón absoluto.</p>
         <div data-ranking-juego="general"></div>
       </div>
+      <div class="elige-juego" role="tablist" aria-label="Ranking de cada juego" data-elige-juego></div>
       <div class="rankings">
         <div><h3><a href="test/">Test de Canarias</a></h3><div data-ranking-juego="test"></div></div>
         <div><h3><a href="donde-esta/">¿Dónde está?</a></h3><div data-ranking-juego="donde-esta"></div></div>
@@ -323,7 +334,7 @@
 <script src="../assets/campo-datos.js?v=7383642487"></script>
 <script src="../assets/campo.js?v=a26979bc6e"></script>
 <script src="../assets/juegos/comun.js?v=024e8fa551"></script>
-<script src="../assets/juegos/ranking.js?v=f93a753958"></script>
+<script src="../assets/juegos/ranking.js?v=aff920e05b"></script>
 <script>
 // Retos de hoy: lo que este navegador ya jugó (sin llamar al servidor) y el ranking de los cinco juegos en una sola petición.
 (function () {
@@ -363,6 +374,18 @@
         var j = nodo.dataset.rankingJuego, t = d.juegos[j] || { top: [], total: 0 };
         R.pinta(nodo, { juego: j, sinJugador: true, inicial: { dia: { juego: j, periodo: 'dia', fecha: d.fecha, semana: d.semana, numero: d.numero, numeroSemana: d.numeroSemana, total: t.total, top: t.top, yo: null } } });
       });
+      // En el móvil se ve un juego cada vez: botones para elegir cuál (en el ordenador se ven todos).
+      var elige = document.querySelector('[data-elige-juego]'), cajas = document.querySelectorAll('.rankings > div');
+      document.querySelector('.rankings').classList.add('con-elige');
+      [].forEach.call(cajas, function (c, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+        b.textContent = c.querySelector('h3').textContent;
+        b.onclick = function () {
+          [].forEach.call(cajas, function (x, k) { x.classList.toggle('activo', k === i); elige.children[k].setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+        };
+        elige.appendChild(b);
+      });
+      if (cajas.length) elige.firstChild.onclick();
     }).catch(function () {});
 })();
 </script>

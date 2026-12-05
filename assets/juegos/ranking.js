@@ -61,7 +61,7 @@
   function porcentaje(yo, total) {                 // «mejor que el 80 %»: solo si hay gente suficiente para que diga algo
     if (!yo || total < 5 || yo.tope) return '';
     var p = Math.floor((total - yo.puesto) / total * 100);
-    return p >= 10 ? ' (mejor que el ' + p + ' %)' : '';
+    return p >= 10 ? ' (mejor que el ' + p + '\u00a0%)' : '';
   }
   function rachaTexto(n) { return n > 1 ? n + ' días seguidos' : n === 1 ? 'primer día' : ''; }
 
@@ -386,7 +386,7 @@
     t.appendChild(document.createTextNode(faltan.length === 1 ? 'Te queda 1 reto hoy' : 'Te quedan ' + faltan.length + ' retos hoy'));
     caja.appendChild(t);
     var sig = document.createElement('a'); sig.className = 'pildora llena siguiente'; sig.href = '../' + faltan[0][0] + '/';
-    sig.textContent = 'Siguiente reto: ' + faltan[0][1] + ' →';
+    sig.textContent = 'Siguiente reto: ' + faltan[0][1] + '\u00a0→';
     caja.appendChild(sig);
     if (faltan.length > 1) {
       var l = document.createElement('div'); l.className = 'botones';
@@ -401,7 +401,7 @@
     var barra = document.createElement('a'); barra.className = 'siguiente-fija'; barra.href = sig.href;
     barra.innerHTML = '<span class="mono"></span><b></b>';
     barra.firstChild.textContent = faltan.length === 1 ? 'Te queda 1 reto' : 'Te quedan ' + faltan.length + ' retos';
-    barra.lastChild.textContent = faltan[0][1] + ' →';
+    barra.lastChild.textContent = faltan[0][1] + '\u00a0→';
     pantalla.appendChild(barra);
   }
 

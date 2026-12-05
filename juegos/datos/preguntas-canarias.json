@@ -256,94 +256,6 @@
    }
   },
   {
-   "id": "mm-laguna",
-   "tipo": "masmenos",
-   "enunciado": "¿San Cristóbal de La Laguna tiene más o menos habitantes que Santa Cruz de Tenerife?",
-   "a": {
-    "nombre": "San Cristóbal de La Laguna",
-    "valor": 161108,
-    "texto": "161.108 hab."
-   },
-   "b": {
-    "nombre": "Santa Cruz de Tenerife",
-    "valor": 211957,
-    "texto": "211.957 hab."
-   },
-   "correcta": "menos",
-   "dato": "San Cristóbal de La Laguna: 161.108 hab. · Santa Cruz de Tenerife: 211.957 hab.",
-   "fuente": {
-    "nombre": "INE · Cifras oficiales del Padrón municipal",
-    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
-    "fecha": "1 de enero de 2025"
-   }
-  },
-  {
-   "id": "mm-lanzarote",
-   "tipo": "masmenos",
-   "enunciado": "¿Lanzarote tiene más o menos habitantes que La Palma?",
-   "a": {
-    "nombre": "Lanzarote",
-    "valor": 167406,
-    "texto": "167.406 hab."
-   },
-   "b": {
-    "nombre": "La Palma",
-    "valor": 86194,
-    "texto": "86.194 hab."
-   },
-   "correcta": "mas",
-   "dato": "Lanzarote: 167.406 hab. · La Palma: 86.194 hab.",
-   "fuente": {
-    "nombre": "INE · Padrón municipal (suma de los municipios de cada isla)",
-    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
-    "fecha": "1 de enero de 2025"
-   }
-  },
-  {
-   "id": "mm-orotava",
-   "tipo": "masmenos",
-   "enunciado": "¿La Orotava tiene más o menos superficie que Mogán?",
-   "a": {
-    "nombre": "La Orotava",
-    "valor": 206.89,
-    "texto": "206,89 km²"
-   },
-   "b": {
-    "nombre": "Mogán",
-    "valor": 171.42,
-    "texto": "171,42 km²"
-   },
-   "correcta": "mas",
-   "dato": "La Orotava: 206,89 km² · Mogán: 171,42 km²",
-   "fuente": {
-    "nombre": "ISTAC · Superficie (las islas incluyen sus islotes)",
-    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
-    "fecha": "2024"
-   }
-  },
-  {
-   "id": "mm-pajara",
-   "tipo": "masmenos",
-   "enunciado": "¿Pájara tiene más o menos superficie que La Gomera?",
-   "a": {
-    "nombre": "Pájara",
-    "valor": 384.94,
-    "texto": "384,94 km²"
-   },
-   "b": {
-    "nombre": "La Gomera",
-    "valor": 367.65,
-    "texto": "367,65 km²"
-   },
-   "correcta": "mas",
-   "dato": "Pájara: 384,94 km² · La Gomera: 367,65 km²",
-   "fuente": {
-    "nombre": "ISTAC · Superficie (las islas incluyen sus islotes)",
-    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
-    "fecha": "2024"
-   }
-  },
-  {
    "id": "or-islas-gente",
    "tipo": "ordena",
    "enunciado": "Ordena estas islas de más a menos habitantes",
@@ -565,7 +477,7 @@
   {
    "id": "op-total",
    "tipo": "opciones",
-   "enunciado": "¿Cuántos habitantes tiene Canarias, más o menos?",
+   "enunciado": "¿Cuántos habitantes tiene Canarias, aproximadamente?",
    "opciones": [
     "1,8 millones",
     "2,25 millones",
@@ -845,47 +757,159 @@
    }
   },
   {
-   "id": "mm-tejeda-sup",
-   "tipo": "masmenos",
-   "enunciado": "¿Tejeda tiene más o menos superficie que Telde?",
-   "a": {
-    "nombre": "Tejeda",
-    "valor": 103.86,
-    "texto": "103,86 km²"
-   },
-   "b": {
-    "nombre": "Telde",
-    "valor": 100.33,
-    "texto": "100,33 km²"
-   },
-   "correcta": "mas",
-   "dato": "Tejeda: 103,86 km² · Telde: 100,33 km²",
+   "id": "mi-santiago",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Santiago del Teide?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Tenerife",
+   "dato": "Santiago del Teide está en Tenerife. Tiene 12.582 habitantes.",
    "fuente": {
-    "nombre": "ISTAC · Superficie (las islas incluyen sus islotes)",
-    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
-    "fecha": "2024"
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
    }
   },
   {
-   "id": "mm-puertocruz-sup",
-   "tipo": "masmenos",
-   "enunciado": "¿Puerto de la Cruz tiene más o menos superficie que Arrecife?",
-   "a": {
-    "nombre": "Puerto de la Cruz",
-    "valor": 8.83,
-    "texto": "8,83 km²"
-   },
-   "b": {
-    "nombre": "Arrecife",
-    "valor": 24.28,
-    "texto": "24,28 km²"
-   },
-   "correcta": "menos",
-   "dato": "Puerto de la Cruz: 8,83 km² · Arrecife: 24,28 km²",
+   "id": "mi-firgas",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Firgas?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Gran Canaria",
+   "dato": "Firgas está en Gran Canaria. Tiene 7.728 habitantes.",
    "fuente": {
-    "nombre": "ISTAC · Superficie (las islas incluyen sus islotes)",
-    "url": "https://datos.canarias.es/api/estadisticas/indicators/v1.0/indicators/SUPERFICIE",
-    "fecha": "2024"
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-yaiza",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Yaiza?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "Lanzarote",
+   "dato": "Yaiza está en Lanzarote. Tiene 18.842 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-brenabaja",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Breña Baja?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "La Palma",
+   "dato": "Breña Baja está en La Palma. Tiene 6.159 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "mi-hermigua",
+   "tipo": "isla",
+   "enunciado": "¿En qué isla está el municipio de Hermigua?",
+   "opciones": [
+    "El Hierro",
+    "La Palma",
+    "La Gomera",
+    "Tenerife",
+    "Gran Canaria",
+    "Fuerteventura",
+    "Lanzarote"
+   ],
+   "correcta": "La Gomera",
+   "dato": "Hermigua está en La Gomera. Tiene 1.961 habitantes.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "op-mayor-tenerife",
+   "tipo": "opciones",
+   "enunciado": "¿Qué municipio de Tenerife tiene más habitantes?",
+   "opciones": [
+    "Santa Cruz de Tenerife",
+    "San Cristóbal de La Laguna",
+    "Arona",
+    "La Orotava"
+   ],
+   "correcta": "Santa Cruz de Tenerife",
+   "dato": "Santa Cruz de Tenerife, con 211.957 habitantes. Le sigue San Cristóbal de La Laguna, con 161.108.",
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
+   }
+  },
+  {
+   "id": "or-tenerife-sur",
+   "tipo": "ordena",
+   "enunciado": "Ordena estos municipios del sur de Tenerife de más a menos habitantes",
+   "orden": "desc",
+   "elementos": [
+    {
+     "nombre": "Arona",
+     "valor": 87793,
+     "texto": "87.793 hab."
+    },
+    {
+     "nombre": "Granadilla de Abona",
+     "valor": 58752,
+     "texto": "58.752 hab."
+    },
+    {
+     "nombre": "Adeje",
+     "valor": 50021,
+     "texto": "50.021 hab."
+    },
+    {
+     "nombre": "San Miguel de Abona",
+     "valor": 23960,
+     "texto": "23.960 hab."
+    }
+   ],
+   "fuente": {
+    "nombre": "INE · Cifras oficiales del Padrón municipal",
+    "url": "https://www.ine.es/dynt3/inebase/index.htm?padre=517",
+    "fecha": "1 de enero de 2025"
    }
   },
   {
