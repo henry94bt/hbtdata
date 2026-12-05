@@ -6,7 +6,9 @@ name: Datos · gasolina
 on:
   schedule:
     - cron: '23 7 * * *'    # 07:23 UTC: 7:23 en Canarias en invierno, 8:23 en verano
-    - cron: '41 12 * * *'   # repesca: solo hace algo si a esa hora aún no están los precios de hoy
+    - cron: '41 12 * * *'   # repescas: solo hacen algo si a esa hora aún no están los precios de hoy
+    - cron: '17 16 * * *'   # (la API del Ministerio a veces pasa horas o días dando 503, y GitHub
+    - cron: '47 19 * * *'   #  retrasa a menudo las tareas programadas, así que hay más de una repesca)
   workflow_dispatch:
 
 permissions:
@@ -29,7 +31,7 @@ jobs:
 
       - name: Descargar precios y rehacer las páginas
         run: |
-          if [ "${{ github.event.schedule }}" = "41 12 * * *" ]; then
+          if [ -n "${{ github.event.schedule }}" ] && [ "${{ github.event.schedule }}" != "23 7 * * *" ]; then
             python3 _taller/datos/generar.py --si-falta
           else
             python3 _taller/datos/generar.py

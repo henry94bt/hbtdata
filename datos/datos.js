@@ -1,5 +1,21 @@
 /* hbtdata.es/datos/ · selector de combustible (Gasolina 95 / Diésel).
    Sin JavaScript se ven los dos bloques, uno detrás de otro. La elección se recuerda en este navegador. */
+/* Aviso de precios viejos: si los datos tienen más de 30 horas (la API del Ministerio a veces pasa días
+   sin responder), se enseña el aviso que va debajo del sello de fecha. */
+(function () {
+  'use strict';
+  document.querySelectorAll('.sello-fecha[data-fecha]').forEach(function (sello) {
+    var f = new Date(sello.getAttribute('data-fecha'));
+    if (isNaN(f)) return;
+    var horas = (Date.now() - f.getTime()) / 36e5;
+    var aviso = sello.nextElementSibling;
+    if (horas > 30 && aviso && aviso.classList.contains('aviso-viejo')) {
+      aviso.hidden = false;
+      sello.classList.add('viejo');
+    }
+  });
+})();
+
 (function () {
   'use strict';
   var raiz = document.documentElement;

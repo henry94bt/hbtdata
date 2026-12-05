@@ -66,6 +66,8 @@ section{padding:72px 0;position:relative}
 .miga a:hover{color:var(--ocre)}
 .cabecera h1{font-size:clamp(2.1rem,4.8vw,4rem);margin:20px 0 22px;max-width:22ch}
 .sello-fecha{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:26px;padding:10px 16px;border:1px solid var(--linea);border-radius:999px}
+.aviso-viejo{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--ocre,#F0A840);background:rgba(240,168,64,.1);border-radius:6px;font-size:.92em;max-width:62ch}
+.sello-fecha.viejo .vivo{background:var(--ocre,#F0A840);box-shadow:0 0 0 4px rgba(240,168,64,.18)}
 .sello-fecha .vivo{width:8px;height:8px;border-radius:50%;background:var(--suave);box-shadow:0 0 0 4px rgba(150,214,214,.18)}
 
 /* ---------- cifras ---------- */
