@@ -82,9 +82,9 @@
   .menu-boton:hover .circulo{border-color:var(--ocre)}
   .menu-boton:hover .circulo i{background:var(--ocre)}
   body.debajo .barra{background:linear-gradient(var(--fondo) 55%,transparent);padding-bottom:18px}
-  body.debajo .quien>.enlace:not(#sobre){display:none}
-  #sobre{display:none;margin-top:4px;text-decoration:none}
-  #sobre b{color:var(--ocre)}
+  body.debajo .quien>.enlace:not(#destacado){display:none}
+  #destacado{display:block;margin-top:4px;text-decoration:none}
+  #destacado b{color:var(--ocre)}
   @media(max-width:760px){
     .barra{padding-top:18px}
     .quien .rol,.barra .redes,.menu-boton>.mono,.quien .largo{display:none}
@@ -346,7 +346,7 @@
       <span class="mono" style="color:var(--claro)">Henry Barrios Thornhill<span class="rol"> / Data analyst</span></span>
     </a>
     <a class="enlace" href="#proyectos"><span class="largo">Skip the experience / </span>See all projects</a>
-    <a id="sobre" class="enlace" href="https://www.abretusobre.es/?utm_source=web&amp;utm_content=en" hreflang="es"><b>●</b> Abre tu sobre<span class="largo">: a trading-card quiz built with data (in Spanish)</span></a>
+    <a id="destacado" class="enlace" href="../juegos/" hreflang="es"><b>●</b> Games<span class="largo">: how much do you know about the Canary Islands? (in Spanish)</span></a>
   </div>
   <div class="derecha">
     <nav class="idioma mono" aria-label="Language"><a href="../" hreflang="es" lang="es" title="Versión en español">ES</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></nav>
@@ -599,9 +599,6 @@
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var movil = window.matchMedia('(max-width: 760px)');
 
-  // El enlace de «Abre tu sobre» solo se ve del 23 de octubre al 4 de diciembre de 2026.
-  var hoy = new Date();
-  if (hoy >= new Date(2026, 9, 23) && hoy <= new Date(2026, 11, 4, 23, 59)) document.getElementById('sobre').style.display = 'block';
 
   // ---------- menú ----------
   var menu = document.getElementById('menu'), abre = document.querySelector('.barra .menu-boton'), cierra = menu.querySelector('.cerrar');
