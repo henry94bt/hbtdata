@@ -28,6 +28,15 @@ const dEsta = JSON.parse(fs.readFileSync(RAIZ + '/juegos/datos/sitios-canarias.j
 let max2 = true;
 for (let i = 0; i < 40; i++) { const ids = await S.retoDelDia(ctx, 'donde-esta', S.sumaDias('2026-11-30', i)); const c = {}; ids.forEach((id) => { const s = dEsta.sitios.find((x) => x.id === id); c[s.isla] = (c[s.isla] || 0) + 1; }); if (Object.values(c).some((n) => n > 2)) max2 = false; }
 ok(max2, 'donde-esta: como mucho 2 por isla en 40 días');
+const plantilla = (id) => (id.startsWith('mi-') ? 'mi' : id.replace(/-[^-]+$/, ''));
+let peorPlantilla = 0, conMasmenos = 0;
+for (let i = 0; i < 60; i++) {
+  const ids = await S.retoDelDia(ctx, 'test', S.sumaDias('2026-11-30', i)); const c = {};
+  ids.forEach((id) => { c[plantilla(id)] = (c[plantilla(id)] || 0) + 1; if (id.startsWith('mm-')) conMasmenos++; });
+  peorPlantilla = Math.max(peorPlantilla, ...Object.entries(c).map(([k, v]) => (k === 'mi' ? v - 1 : v)));
+}
+ok(peorPlantilla <= 2, `test: como mucho 2 de la misma plantilla al día (3 de «¿En qué isla está el municipio…?») en 60 días`);
+ok(conMasmenos === 0, 'test: ninguna pregunta de «¿más o menos?»');
 
 console.log('# Números de reto y semana');
 ok(S.numeroReto('2026-12-06') === null && S.numeroReto('2026-12-07') === 1 && S.numeroReto('2026-12-13') === 7, 'reto #1 = 7 dic');
@@ -59,6 +68,19 @@ ok(rk.top[0].alias === 'Ana' && rk.top[0].puntos === 25 && rk.top[0].dias === 4 
 db._db.prepare('UPDATE totales SET oculto = 1 WHERE jugador = ?').run(cai.id);
 rk = await S.ranking(ctx, 'test', 'dia', '2026-12-07', null, { fresca: true });
 ok(!rk.top.some((f) => f.alias === 'Cai'), 'alias oculto no sale en el top');
+
+console.log('# Clasificación general');
+// día 7: test → Cai(oculta), Ben, Ana; canarismos → solo Ana. Cai está oculta: no puntúa.
+await S.guardaPartida(db, ana, 'canarismos', '2026-12-08', 9, 20000, null);
+await S.guardaPartida(db, ben, 'canarismos', '2026-12-08', 9, 30000, null);
+let g = await S.general(ctx, 'dia', '2026-12-07', ana, { frescos: { test: true, canarismos: true } });
+ok(g.top[0].alias === 'Ana' && g.top[0].puntos === 18 && g.top[1].alias === 'Ben' && g.top[1].puntos === 10 && !g.top.some((f) => f.alias === 'Cai'), 'general del día: Ana 8+10 (2ª en test, 1ª en canarismos), Ben 10, oculta fuera: ' + JSON.stringify(g.top.map((f) => [f.alias, f.puntos])));
+ok(g.yo.puesto === 1 && g.yo.retos === 2 && g.yo.primeros === 1, 'mi puesto en la general');
+g = await S.general(ctx, 'semana', '2026-12-13', ben);
+ok(g.top.length >= 2 && g.yo && g.yo.puntos > 0 && g.numeroSemana === 1, 'general de la semana (una consulta): ' + JSON.stringify(g.top.map((f) => [f.alias, f.puntos, f.retos])));
+const sin = await crea('Dani');
+g = await S.general(ctx, 'dia', '2026-12-07', sin);
+ok(g.yo && g.yo.puesto === null && g.yo.puntos === 0, 'sin puntos en la general: puesto null');
 
 console.log('# Puntuación');
 const pre = JSON.parse(fs.readFileSync(RAIZ + '/juegos/datos/preguntas-canarias.json'));

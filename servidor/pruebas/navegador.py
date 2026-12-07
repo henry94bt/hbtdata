@@ -35,7 +35,7 @@ async def tras_guardar(page, pref, juego, esperado):
         raise
     await page.wait_for_timeout(900)
     msg = await page.text_content("[data-mensaje-ranking]")
-    ok("Quedas" in msg, f"{pref} {juego}: {msg}")
+    ok("Quedas" in msg and "general" in msg, f"{pref} {juego}: {msg}")
     await page.screenshot(path=f"{OUT}/{pref}-{juego}-final.png", full_page=True)
     if esperado is not None:
         fila = await page.text_content("[data-ranking] .tabla li.yo .valor")
@@ -132,6 +132,8 @@ async def portada(page, pref):
     t = await page.text_content("[data-retos-titulo]")
     ok("5 de 5" in t, f"{pref} portada: «{t}» · «{await page.text_content('[data-retos-nota]')}»")
     ok(await page.locator("[data-ranking-juego] .tabla li").count() >= 5, f"{pref} portada: rankings pintados")
+    gen = await page.text_content(".ranking-general .tabla")
+    ok(await page.locator(".ranking-general .tabla li").count() >= 1 and "pts" in gen, f"{pref} portada: clasificación general «{gen[:60]}»")
     await page.screenshot(path=f"{OUT}/{pref}-portada.png", full_page=True)
 
 async def aviso(page, pref):

@@ -80,7 +80,9 @@ for k, c in enumerate(codigos):
     ok(s == 201, f"Jugador {k}: {p.get('puntos')} pts, puesto {p.get('dia',{}).get('yo',{}).get('puesto')} de {p.get('dia',{}).get('total')}")
 s, rk = pide("ranking?juego=test&periodo=dia", codigo=codigos[5]); ok(rk["total"] == 7 and rk["top"][0]["alias"] == "Jugador 0" and rk["yo"]["puesto"] == 7, f"ranking día: total {rk['total']}, primero {rk['top'][0]['alias']}, yo {rk['yo']}")
 s, rk = pide("ranking?juego=test&periodo=semana"); ok(rk["total"] == 7 and rk["yo"] is None, "ranking semana anónimo")
-s, t = pide("ranking?juego=todos"); ok(s == 200 and set(t["juegos"]) == {"test", "canarismos", "donde-esta", "mas-o-menos", "cuanto-crees"} and t["juegos"]["test"]["total"] == 7, "ranking de todos en una petición")
+s, t = pide("ranking?juego=todos"); ok(s == 200 and set(t["juegos"]) == {"test", "canarismos", "donde-esta", "mas-o-menos", "cuanto-crees", "general"} and t["juegos"]["test"]["total"] == 7, "ranking de todos (y la general) en una petición")
+ok(t["juegos"]["general"]["top"][0]["alias"] == "Jugador 0" and t["juegos"]["general"]["top"][0]["puntos"] == 10, f"general de hoy: {[(f['alias'], f['puntos']) for f in t['juegos']['general']['top'][:3]]}")
+s, g = pide("ranking?juego=general&periodo=semana", codigo=codigos[1]); ok(s == 200 and g["yo"]["puesto"] == 2 and g["yo"]["puntos"] == 8, f"general de la semana con mi puesto: {g.get('yo')}")
 s, rk = pide("ranking?juego=test&fecha=2026-13-45"); ok(s == 200 and rk["fecha"] != "2026-13-45", "fecha inválida -> hoy")
 
 print("# Los otros cuatro juegos, perfectos")
