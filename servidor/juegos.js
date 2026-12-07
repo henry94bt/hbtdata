@@ -254,13 +254,7 @@ export async function retoDelDia(contexto, juego, fecha) {
     const n = Math.min(d.partida || 10, d.preguntas.length);
     const tipos = new Set(d.preguntas.map((q) => q.tipo)).size;
     const max = Math.ceil(n / tipos) + 1;                  // tipos repartidos: no más de 4 del mismo en el test
-    const tope = (t) => (t === 'masmenos' ? 1 : max);      // «¿más o menos?» ya es un juego: como mucho una al día en el test
-    // En el test, pocas de la misma plantilla al día («¿Qué municipio de … tiene más habitantes?»…): 2 como mucho,
-    // y 3 de «¿En qué isla está el municipio de…?», que son 15 y tienen que caber en cada ciclo de 5 días.
-    // La plantilla sale del identificador.
-    const plantilla = (q) => (q.id.startsWith('mi-') ? 'mi' : q.id.replace(/-[^-]+$/, ''));
-    const variado = (el, q) => juego !== 'test' || el.filter((x) => plantilla(x) === plantilla(q)).length < (plantilla(q) === 'mi' ? 3 : 2);
-    const hoy = await seleccion(env, juego, fecha, d.preguntas, n, (el, q) => el.filter((x) => x.tipo === q.tipo).length < tope(q.tipo) && variado(el, q));
+    const hoy = await seleccion(env, juego, fecha, d.preguntas, n, (el, q) => el.filter((x) => x.tipo === q.tipo).length < max);
     return hoy.map((q) => q.id);
   }
   if (juego === 'donde-esta') {
