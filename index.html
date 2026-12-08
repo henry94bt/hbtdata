@@ -25,18 +25,18 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#04161C">
+<meta name="theme-color" content="#0A3440">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230A3440'/%3E%3Cg fill='%23F7F3EC'%3E%3Crect x='8' y='29.8' width='5.1' height='10.2' rx='1.4'/%3E%3Crect x='14.7' y='20.2' width='5.1' height='19.8' rx='1.4'/%3E%3Crect x='21.4' y='8' width='5.1' height='32' rx='1.4' fill='%23F0A840'/%3E%3Crect x='28.2' y='14.4' width='5.1' height='25.6' rx='1.4'/%3E%3Crect x='34.9' y='25.3' width='5.1' height='14.7' rx='1.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fuentes/fuentes.css">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --fondo:#04161C;      /* petróleo muy oscuro: el fondo de la experiencia */
+    --fondo:#0A3440;      /* azul oscuro de la marca: el fondo de la experiencia */
     --petroleo:#0A3440;
     --claro:#F7F3EC;
-    --tenue:rgba(247,243,236,.64);
+    --tenue:rgba(247,243,236,.8);   /* 8,2:1 sobre el fondo */
     --linea:rgba(247,243,236,.14);
-    --ocre:#F0A840;
+    --ocre:#E2B884;        /* ocre calima, menos saturado para texto sobre el azul */
     --suave:#96D6D6;
     --mono:'JetBrains Mono',ui-monospace,monospace;
     --sans:'Poppins',system-ui,sans-serif;
@@ -55,7 +55,7 @@
   .mono{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
   .mono b{font-weight:500;color:var(--ocre)}
   .titular{font-weight:200;text-transform:uppercase;letter-spacing:-.01em;line-height:.98;font-size:clamp(2.5rem,5vw,4.8rem)}
-  .pildora{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid rgba(247,243,236,.32);border-radius:999px;text-decoration:none;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--claro);background:rgba(4,22,28,.35);transition:border-color .2s,color .2s}
+  .pildora{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid rgba(247,243,236,.32);border-radius:999px;text-decoration:none;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--claro);background:rgba(10,52,64,.35);transition:border-color .2s,color .2s}
   .pildora:hover{border-color:var(--ocre);color:var(--ocre)}
   .pildora .ico{width:14px;height:14px}
   .enlace{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);text-decoration:none}
@@ -92,13 +92,10 @@
     .menu-boton .circulo{width:42px;height:42px}
   }
 
-  /* ---------- Fondo: partículas y resplandor ---------- */
-  .resplandor{position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(circle at var(--gx,62%) var(--gy,50%),rgba(var(--gc,240,168,64),.30),rgba(var(--gc,240,168,64),.08) 32%,transparent 62%),
-               radial-gradient(ellipse at 50% 120%,rgba(10,52,64,.9),transparent 60%)}
+  /* ---------- Fondo: partículas ---------- */
   #campo{position:fixed;inset:0;width:100vw;height:100lvh;z-index:1;pointer-events:none}
-  .resplandor,#campo{transition:opacity .6s}
-  body.debajo .resplandor,body.debajo #campo{opacity:0}
+  #campo{transition:opacity .6s}
+  body.debajo #campo{opacity:0}
 
   /* ---------- La experiencia ---------- */
   .experiencia{position:relative;z-index:2}
@@ -106,21 +103,22 @@
   .escena .texto{font-family:var(--mono);font-size:.92rem;line-height:1.7;color:var(--tenue);max-width:46ch}
   .escena .titular{max-width:12.5ch}
   .escena .acciones{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:4px}
-  .escena .nota{color:rgba(247,243,236,.46)}
+  .escena .nota{color:var(--tenue)}
   .escena .nota b{color:var(--suave)}
   .js .experiencia{height:calc(var(--n) * 100svh)}
   .js .escenario{position:sticky;top:0;height:100svh;overflow:hidden}
-  .js .escena{position:absolute;inset:0;min-height:0;will-change:opacity,transform;opacity:0;visibility:hidden}
+  .js .escena{position:absolute;inset:0;min-height:0;visibility:hidden}
+  .js .escena.activa{visibility:visible}
   .js .escena.der{align-items:flex-end;text-align:right}
   .js .escena.der .acciones{justify-content:flex-end}
-  .escena h1,.escena h2{text-shadow:0 0 40px rgba(4,22,28,.6)}
+  .escena h1,.escena h2{text-shadow:0 0 40px rgba(10,52,64,.6)}
   @media(max-width:760px){
     .escena{justify-content:flex-end;gap:16px;padding-bottom:96px;padding-right:44px}
     .js .escena.der{align-items:flex-start;text-align:left}
     .js .escena.der .acciones{justify-content:flex-start}
     .escena .texto{font-size:.84rem;max-width:none}
     .escena .titular{font-size:clamp(2.1rem,10vw,3rem)}
-    .js .escena::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(4,22,28,.88) 38%);z-index:-1}
+    .js .escena::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(10,52,64,.88) 38%);z-index:-1}
   }
 
   /* Rayitas de progreso y línea de etiquetas */
@@ -144,7 +142,7 @@
   }
 
   /* Menú */
-  .menu{position:fixed;inset:0;z-index:40;background:rgba(4,22,28,.97);display:flex;flex-direction:column;justify-content:center;padding:100px var(--lado) 60px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .menu{position:fixed;inset:0;z-index:40;background:rgba(10,52,64,.97);display:flex;flex-direction:column;justify-content:center;padding:100px var(--lado) 60px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
   .menu.abierto{opacity:1;visibility:visible}
   .menu ol{list-style:none;display:flex;flex-direction:column;gap:6px}
   .menu ol a{display:flex;align-items:center;gap:20px;text-decoration:none}
@@ -156,31 +154,34 @@
   /* ---------- Lo de debajo de la experiencia ---------- */
   .seccion{position:relative;z-index:2;background:var(--fondo);padding:120px var(--lado)}
   .cabeza{margin-bottom:56px}
-  .cabeza .titular{margin:16px 0 18px}
+  .cabeza .titular{margin:0 0 18px}
   .cabeza p:not(.mono){font-family:var(--mono);font-size:.9rem;color:var(--tenue);max-width:52ch}
 
   .lista{list-style:none;border-top:1px solid var(--linea)}
-  .fila{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.15fr) 190px;gap:28px;padding:34px 0;border-bottom:1px solid var(--linea);align-items:start}
+  /* Cada proyecto se enseña con su captura en grande: número, título y texto a un lado; la captura al otro. */
+  .fila{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.45fr);grid-template-areas:"num tit fig" "num txt fig" "num vin fig";grid-template-rows:auto auto 1fr;column-gap:40px;row-gap:18px;padding:48px 0;border-bottom:1px solid var(--linea);align-items:start}
+  .fila>.mono{grid-area:num}
+  .fila h3{grid-area:tit}
+  .fila .desc{display:contents}
+  .fila .desc p{grid-area:txt}
+  .fila figure{grid-area:fig}
+  .fila .vinculos{grid-area:vin}
   .fila h3{font-weight:200;text-transform:uppercase;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.02}
-  .fila .desc{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:22px;font-family:var(--mono);font-size:.82rem;line-height:1.7;color:var(--tenue)}
+  .fila .desc p{font-family:var(--mono);font-size:.86rem;line-height:1.7;color:var(--tenue)}
   .fila .desc a{color:var(--claro)}
   .fila figure{border-radius:8px;overflow:hidden;border:1px solid var(--linea);aspect-ratio:16/10;background:var(--petroleo)}
-  .fila figure img{width:100%;height:100%;object-fit:cover;object-position:top center;opacity:.85;transition:opacity .3s,transform .6s}
-  .fila:hover figure img{opacity:1;transform:scale(1.03)}
-  .fila .vinculos{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .fila figure img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .fila .vinculos{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
   .fila .vinculos a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
   .fila .vinculos .ico{width:13px;height:13px}
   .fila .stack{margin-top:10px;line-height:1.9}
   @media(max-width:1000px){
-    .fila{grid-template-columns:1fr;gap:14px}
-    .fila .desc{grid-template-columns:1fr}
-    .fila figure{max-width:420px}
-    .fila .vinculos{flex-direction:row;align-items:center;gap:22px}
+    .fila{grid-template-columns:minmax(0,1fr);grid-template-areas:"num" "tit" "fig" "txt" "vin";grid-template-rows:none;row-gap:16px;padding:36px 0}
   }
 
   .sobre{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px}
   .sobre .foto{width:112px;height:112px;border-radius:50%;object-fit:cover;border:1px solid rgba(247,243,236,.4);padding:4px;margin-bottom:26px}
-  .sobre .bio p{font-weight:300;font-size:1.05rem;line-height:1.75;max-width:56ch;margin-bottom:16px;color:rgba(247,243,236,.86)}
+  .sobre .bio p{font-weight:300;font-size:1.05rem;line-height:1.75;max-width:56ch;margin-bottom:16px;color:var(--claro)}
   .herr{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
   .herr span{border:1px solid var(--linea);border-radius:999px;padding:6px 12px}
   .hitos{list-style:none;border-top:1px solid var(--linea)}
@@ -198,7 +199,7 @@
   .redes-grandes strong{display:block;font-weight:400;line-height:1.2}
   .redes-grandes small{font-family:var(--mono);font-size:.74rem;color:var(--tenue)}
   /* formulario (igual que en /webs/) */
-  .formulario{border:1px solid var(--linea);border-radius:20px;padding:30px;background:rgba(8,42,51,.6);display:grid;gap:20px}
+  .formulario{border:1px solid var(--linea);border-radius:20px;padding:30px;background:rgba(6,38,48,.6);display:grid;gap:20px}
   .formulario fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px}
   .formulario legend{font-weight:400;margin-bottom:12px;width:100%}
   .formulario .chip{position:relative}
@@ -209,7 +210,7 @@
   .formulario .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .formulario label{display:grid;gap:8px;font-weight:400;font-size:.95rem}
   .formulario label small{color:var(--tenue);font-weight:300}
-  .formulario input[type=text],.formulario textarea{width:100%;font:inherit;font-weight:300;color:var(--claro);background:rgba(4,22,28,.6);border:1px solid var(--linea);border-radius:12px;padding:13px 14px}
+  .formulario input[type=text],.formulario textarea{width:100%;font:inherit;font-weight:300;color:var(--claro);background:rgba(10,52,64,.6);border:1px solid var(--linea);border-radius:12px;padding:13px 14px}
   .formulario input::placeholder,.formulario textarea::placeholder{color:rgba(247,243,236,.4)}
   .formulario input:focus,.formulario textarea:focus{outline:none;border-color:var(--ocre)}
   .formulario textarea{min-height:120px;resize:vertical}
@@ -220,13 +221,13 @@
   @media(max-width:560px){.formulario{padding:22px}.formulario .dos{grid-template-columns:1fr}}
 
   .pildora.llena{background:var(--ocre);border-color:var(--ocre);color:var(--fondo)}
-  .pildora.llena:hover{background:#F6BE62;color:var(--fondo)}
+  .pildora.llena:hover{background:#ECC89A;color:var(--fondo)}
   .contacto .rejilla-contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start}
   .contacto .redes-grandes{grid-template-columns:1fr 1fr}
   .contacto .rejilla-contacto .correo{font-size:clamp(1.3rem,2.5vw,2.2rem)}
   .contacto .intro-contacto{font-family:var(--mono);font-size:.9rem;color:var(--tenue);max-width:46ch;margin:14px 0 6px}
-  .negocios{display:flex;align-items:center;gap:18px;margin-top:14px;padding:20px 22px;border:1px dashed rgba(240,168,64,.55);border-radius:14px;text-decoration:none;transition:border-color .2s,background .2s}
-  .negocios:hover{border-color:var(--ocre);background:rgba(240,168,64,.06)}
+  .negocios{display:flex;align-items:center;gap:18px;margin-top:14px;padding:20px 22px;border:1px dashed rgba(226,184,132,.55);border-radius:14px;text-decoration:none;transition:border-color .2s,background .2s}
+  .negocios:hover{border-color:var(--ocre);background:rgba(226,184,132,.06)}
   .negocios strong{display:block;font-weight:400}
   .negocios small{font-family:var(--mono);font-size:.74rem;color:var(--tenue)}
   .negocios .ico{margin-left:auto;width:16px;height:16px;color:var(--ocre)}
@@ -236,7 +237,7 @@
 
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .pildora,.fila figure img,.menu,.resplandor,#campo{transition:none}
+    .pildora,.menu,#campo{transition:none}
   }
 </style>
 <script type="application/ld+json">
@@ -384,32 +385,29 @@
   </div>
 </div>
 
-<div class="resplandor" aria-hidden="true"></div>
 <canvas id="campo" aria-hidden="true"></canvas>
 
 <main>
-  <!-- La experiencia: cada escena le dice al campo de partículas qué forma tomar (data-forma),
-       de qué color brilla el fondo (data-tono) y a qué lado va el texto. -->
+  <!-- La experiencia: cada escena le dice al campo de partículas qué forma tomar (data-forma)
+       y a qué lado va el texto. -->
   <section class="experiencia" id="inicio" aria-label="Presentación">
     <div class="escenario">
 
-      <article class="escena" data-forma="logo" data-tono="ocre" data-etiquetas="Python / SQL / Power BI / Automatización">
-        <p class="mono"><b>//00</b> &nbsp;hbtdata / Datos de Canarias</p>
+      <article class="escena" data-forma="logo" data-etiquetas="Python / SQL / Power BI / Automatización">
         <h1 class="titular">Datos explicados con cosas de aquí.</h1>
         <p class="texto">Soy Henry Barrios Thornhill, analista de datos en Gran Canaria. Construyo mis propias herramientas con datos públicos y enseño cómo están hechas.</p>
         <div class="acciones"><a class="pildora" href="#proyectos" data-escena="1">Entrar <svg class="ico trazo"><use href="#i-abajo"/></svg></a></div>
       </article>
 
-      <article class="escena" data-forma="islas" data-tono="suave" data-etiquetas="Siete islas / Datos públicos / Código abierto">
-        <p class="mono"><b>//01</b> &nbsp;Canarias en datos</p>
+      <article class="escena" data-forma="islas" data-etiquetas="Siete islas / Datos públicos / Código abierto">
         <h2 class="titular">Siete islas. Muchos datos.</h2>
         <p class="texto">Gasolina, fútbol, historias y quinielas. Datos de aquí que se comparten por aquí, contados para que se entiendan a la primera.</p>
       </article>
 
-      <article class="escena der" data-forma="gasolineras" data-tono="ocre" data-etiquetas="Python / Folium / API pública / GitHub Actions">
-        <p class="mono"><b>//02</b> &nbsp;Proyecto / Canarias Gas Tracker</p>
+      <article class="escena der" data-forma="gasolineras" data-etiquetas="Python / Folium / API pública / GitHub Actions">
         <h2 class="titular">La gasolina más barata de las islas.</h2>
         <p class="texto">Cada punto es una gasolinera real, de turquesa (más barata) a ocre (más cara). Los precios salen cada día de la API del Ministerio y GitHub Actions actualiza la web solo.</p>
+        <p class="mono nota">Proyecto: <b>Canarias Gas Tracker</b></p>
         <p class="mono nota">Gasolina 95 / precios del 13 oct. 2026 / Ministerio</p>
         <div class="acciones">
           <a class="pildora" href="https://henry94bt.github.io/canarias-gas-tracker/">Abrir la web <svg class="ico trazo"><use href="#i-fuera"/></svg></a>
@@ -418,49 +416,46 @@
         </div>
       </article>
 
-      <article class="escena" data-forma="campo" data-tono="suave" data-etiquetas="Python / FBref / Power BI">
-        <p class="mono"><b>//03</b> &nbsp;Proyecto / Moleiro y el Mundial</p>
+      <article class="escena" data-forma="campo" data-etiquetas="Python / FBref / Power BI">
         <h2 class="titular">Moleiro frente al resto.</h2>
         <p class="texto">¿Cuánto produce Alberto Moleiro comparado con otros jugadores de las cinco grandes ligas? Un pipeline en Python baja los datos de FBref y un dashboard en Power BI los pone a hablar.</p>
+        <p class="mono nota">Proyecto: <b>Moleiro y el Mundial</b></p>
         <div class="acciones"><a class="pildora" href="https://github.com/henry94bt/moleiro-mundial-2026">Código y dashboard <svg class="ico trazo"><use href="#i-fuera"/></svg></a></div>
       </article>
 
-      <article class="escena der" data-forma="historias" data-tono="claro" data-etiquetas="Python / Leaflet / JavaScript / Pipeline de datos">
-        <p class="mono"><b>//04</b> &nbsp;Proyecto / Historia para Gandules</p>
+      <article class="escena der" data-forma="historias" data-etiquetas="Python / Leaflet / JavaScript / Pipeline de datos">
         <h2 class="titular">121 historias en su sitio.</h2>
         <p class="texto">Cada vídeo de <a href="https://instagram.com/historiaparagandules">@historiaparagandules</a>, la cuenta de Luis Cabrera, anclado al lugar del que habla. Con filtros por isla y categoría, buscador y un juego para adivinar dónde pasó cada historia.</p>
+        <p class="mono nota">Proyecto: <b>Historia para Gandules</b></p>
         <div class="acciones">
           <a class="pildora" href="https://henry94bt.github.io/historiaparagandul/site/mapa.html">Abrir el mapa <svg class="ico trazo"><use href="#i-fuera"/></svg></a>
           <a class="enlace" href="https://github.com/henry94bt/historiaparagandul">Código</a>
         </div>
       </article>
 
-      <article class="escena" data-forma="unoequisdos" data-tono="suave" data-etiquetas="HTML / JavaScript / Google Sheets">
-        <p class="mono"><b>//05</b> &nbsp;Proyecto / La Quiniela</p>
+      <article class="escena" data-forma="unoequisdos" data-etiquetas="HTML / JavaScript / Google Sheets">
         <h2 class="titular">Uno, equis, dos.</h2>
         <p class="texto">El panel de una quiniela entre tres amigos: los resultados van a una hoja de Google publicada como CSV y la web calcula aciertos, mejor jornada y evolución.</p>
+        <p class="mono nota">Proyecto: <b>La Quiniela</b></p>
         <div class="acciones">
           <a class="pildora" href="https://henry94bt.github.io/quiniela-millonarios/">Abrir el panel <svg class="ico trazo"><use href="#i-fuera"/></svg></a>
           <a class="enlace" href="https://github.com/henry94bt/quiniela-millonarios">Código</a>
         </div>
       </article>
 
-      <article class="escena der" data-forma="carruseles" data-tono="ocre" data-etiquetas="Python / Pillow / matplotlib / ffmpeg">
-        <p class="mono"><b>//06</b> &nbsp;Por dentro / Fábrica de contenido</p>
+      <article class="escena der" data-forma="carruseles" data-etiquetas="Python / Pillow / matplotlib / ffmpeg">
         <h2 class="titular">Los carruseles salen de un script.</h2>
         <p class="texto">Los carruseles, reels y stories de @hbtdata no se maquetan a mano: los genera un conjunto de scripts con la identidad de la marca y gráficos propios. Estas partículas, también son código.</p>
         <div class="acciones"><a class="pildora" href="https://instagram.com/hbtdata"><svg class="ico"><use href="#i-instagram"/></svg>Verlo en Instagram</a></div>
       </article>
 
-      <article class="escena" id="como-trabajo" data-forma="picos" data-tono="suave" data-etiquetas="Canarias en datos / Por dentro / Aprende datos / Herramientas">
-        <p class="mono"><b>//07</b> &nbsp;Cómo trabajo / Reglas fijas</p>
+      <article class="escena" id="como-trabajo" data-forma="picos" data-etiquetas="Canarias en datos / Por dentro / Aprende datos / Herramientas">
         <h2 class="titular">Las barras empiezan en cero.</h2>
         <p class="texto">Aquí, en el nivel del mar: la cumbre más alta de cada isla, de oeste a este. Para los precios uso medianas y todo gráfico lleva fecha y fuente. De estos picos sale también el logo.</p>
         <p class="mono nota">Altura máxima en metros / IGN y Wikipedia, oct. 2026</p>
       </article>
 
-      <article class="escena" data-forma="logo" data-tono="ocre" data-etiquetas="Instagram / LinkedIn / GitHub">
-        <p class="mono"><b>//08</b> &nbsp;hbtdata / Contacto</p>
+      <article class="escena" data-forma="logo" data-etiquetas="Instagram / LinkedIn / GitHub">
         <h2 class="titular">¿Tienes unos datos y una pregunta?</h2>
         <p class="texto">Escríbeme si quieres comentar un proyecto, proponer un dato de aquí que merezca contarse o encargar un análisis o un dashboard.</p>
         <div class="acciones">
@@ -475,7 +470,6 @@
 
   <section class="seccion" id="proyectos">
     <div class="cabeza">
-      <p class="mono"><b>//</b> Lo que he construido</p>
       <h2 class="titular">Proyectos</h2>
       <p>Proyectos reales con datos públicos. Cada uno funciona hoy y se puede abrir.</p>
     </div>
@@ -484,28 +478,28 @@
         <div class="mono"><b>01</b><div class="stack">Python / Folium / API pública / GitHub Actions</div></div>
         <h3>Canarias Gas Tracker</h3>
         <div class="desc"><p>Las gasolineras más baratas de las islas, con filtro por isla y por combustible. Se alimenta de la API de precios del Ministerio y se actualiza sola cada día.</p>
-          <figure><img src="assets/gas-tracker.png" alt="Tabla con las gasolineras más baratas de Canarias y el mapa del Canarias Gas Tracker" loading="lazy"></figure></div>
+          <figure><img src="assets/gas-tracker.png" width="1280" height="1150" alt="Tabla con las gasolineras más baratas de Canarias y el mapa del Canarias Gas Tracker" loading="lazy"></figure></div>
         <div class="vinculos"><a class="enlace" href="https://henry94bt.github.io/canarias-gas-tracker/">Abrir la web <svg class="ico trazo"><use href="#i-fuera"/></svg></a><a class="enlace" href="proyectos/canarias-gas-tracker/">Cómo está hecho</a><a class="enlace" href="https://github.com/henry94bt/canarias-gas-tracker">Código <svg class="ico trazo"><use href="#i-fuera"/></svg></a></div>
       </li>
       <li class="fila">
         <div class="mono"><b>02</b><div class="stack">Python / FBref / Power BI</div></div>
         <h3>Moleiro frente al resto del Mundial</h3>
         <div class="desc"><p>¿Cuánto produce Alberto Moleiro comparado con otros jugadores de las cinco grandes ligas? Un pipeline en Python que baja los datos de FBref y un dashboard en Power BI para leerlos.</p>
-          <figure><img src="assets/moleiro-dashboard.png" alt="Dashboard de Power BI que compara la producción de Alberto Moleiro con otros jugadores" loading="lazy"></figure></div>
+          <figure><img src="assets/moleiro-dashboard.png" width="1281" height="722" alt="Dashboard de Power BI que compara la producción de Alberto Moleiro con otros jugadores" loading="lazy"></figure></div>
         <div class="vinculos"><a class="enlace" href="https://github.com/henry94bt/moleiro-mundial-2026">Código y dashboard <svg class="ico trazo"><use href="#i-fuera"/></svg></a></div>
       </li>
       <li class="fila">
         <div class="mono"><b>03</b><div class="stack">Python / Leaflet / JavaScript / Pipeline de datos</div></div>
         <h3>El mapa de Historia para Gandules</h3>
         <div class="desc"><p>Un mapa con 121 historias de <a href="https://instagram.com/historiaparagandules">@historiaparagandules</a>, la cuenta de Luis Cabrera: cada vídeo anclado al lugar del que habla, con filtros, buscador y un juego para adivinar dónde ocurrió. Los datos salen de un pipeline en Python y la web solo lee un JSON.</p>
-          <figure><img src="assets/historia-para-gandules.png" alt="Mapa interactivo de Canarias con los vídeos de Historia para Gandules" loading="lazy"></figure></div>
+          <figure><img src="assets/historia-para-gandules.png" width="1280" height="800" alt="Mapa interactivo de Canarias con los vídeos de Historia para Gandules" loading="lazy"></figure></div>
         <div class="vinculos"><a class="enlace" href="https://henry94bt.github.io/historiaparagandul/site/mapa.html">Abrir el mapa <svg class="ico trazo"><use href="#i-fuera"/></svg></a><a class="enlace" href="https://github.com/henry94bt/historiaparagandul">Código <svg class="ico trazo"><use href="#i-fuera"/></svg></a></div>
       </li>
       <li class="fila">
         <div class="mono"><b>04</b><div class="stack">HTML / JavaScript / Google Sheets</div></div>
         <h3>La Quiniela entre amigos</h3>
         <div class="desc"><p>Un panel para una quiniela de tres amigos: los resultados se rellenan en una hoja de Google publicada como CSV y la página calcula aciertos, media por jornada, mejor jornada y evolución acumulada.</p>
-          <figure><img src="assets/quiniela.png" alt="Dashboard de La Quiniela con la clasificación de aciertos y la evolución acumulada" loading="lazy"></figure></div>
+          <figure><img src="assets/quiniela.png" width="1254" height="597" alt="Dashboard de La Quiniela con la clasificación de aciertos y la evolución acumulada" loading="lazy"></figure></div>
         <div class="vinculos"><a class="enlace" href="https://henry94bt.github.io/quiniela-millonarios/">Abrir el panel <svg class="ico trazo"><use href="#i-fuera"/></svg></a><a class="enlace" href="https://github.com/henry94bt/quiniela-millonarios">Código <svg class="ico trazo"><use href="#i-fuera"/></svg></a></div>
       </li>
       <li class="fila">
@@ -522,8 +516,7 @@
     <div class="sobre">
       <div class="bio">
         <img class="foto" src="assets/henry.jpg" alt="Henry Barrios Thornhill" width="112" height="112">
-        <p class="mono"><b>//</b> Sobre mí</p>
-        <h2 class="titular" style="margin:16px 0 26px">Henry Barrios Thornhill</h2>
+        <h2 class="titular" style="margin:0 0 26px">Henry Barrios Thornhill</h2>
         <p>Henry Barrios Thornhill (hbtdata) es analista de datos de Gran Canaria que programa con IA y autor de <a href="https://www.abretusobre.es/">Abre tu sobre</a> (abretusobre.es).</p>
         <p>Soy de Las Palmas de Gran Canaria. Estudié ADE y un máster en Big Data, y trabajo con datos desde hace unos años: análisis, automatización de informes y dashboards.</p>
         <p>Hoy lo hago en una agencia de comunicación de Gran Canaria y, en mi tiempo libre, construyo lo que ves arriba. Me gusta que un dato se entienda a la primera y que lo que hago se pueda abrir, tocar y comprobar.</p>
@@ -545,8 +538,7 @@
   <section class="seccion contacto" id="contacto">
     <div class="rejilla-contacto">
       <div>
-        <p class="mono"><b>//</b> Contacto</p>
-        <h2 class="titular" style="margin:16px 0 8px">Escríbeme.</h2>
+        <h2 class="titular" style="margin:0 0 8px">Escríbeme.</h2>
         <p class="intro-contacto">Para una oferta de trabajo, un análisis, un dashboard, un proceso con IA o una web para tu negocio. Te respondo lo antes posible.</p>
         <a class="correo" href="mailto:hbtdataanalyst@gmail.com">hbtdataanalyst@gmail.com</a>
         <ul class="redes-grandes">
@@ -621,9 +613,8 @@
   var escenas = [].slice.call(document.querySelectorAll('.escena'));
   var n = escenas.length;
   exp.style.setProperty('--n', n);
-  var TONOS = { ocre: [240, 168, 64], suave: [120, 200, 200], claro: [230, 214, 190] };
   var datos = escenas.map(function (e) {
-    return { forma: e.dataset.forma, tono: TONOS[e.dataset.tono] || TONOS.suave, der: e.classList.contains('der'), tags: e.dataset.etiquetas || '' };
+    return { forma: e.dataset.forma, der: e.classList.contains('der'), tags: e.dataset.etiquetas || '' };
   });
 
   // rayitas
@@ -661,17 +652,14 @@
 
   var ultimaActiva = -1;
   function textos() {
-    escenas.forEach(function (e, i) {
-      var d = progreso - i, a = 1 - suave(0.14, 0.58, Math.abs(d));
-      e.style.opacity = a.toFixed(3);
-      e.style.visibility = a < 0.01 ? 'hidden' : 'visible';
-      e.style.transform = reducido ? '' : 'translateY(' + (-d * 46).toFixed(1) + 'px)';
-      e.style.filter = (reducido || movil.matches) ? '' : 'blur(' + (suave(0.1, 0.5, Math.abs(d)) * 7).toFixed(2) + 'px)';
-      if (a < 0.5) e.setAttribute('inert', ''); else e.removeAttribute('inert');
-    });
+    // El texto no se funde: cambia de escena de golpe y lo que se mueve son las partículas.
     var act = Math.round(progreso);
     if (act !== ultimaActiva) {
       ultimaActiva = act;
+      escenas.forEach(function (e, i) {
+        e.classList.toggle('activa', i === act);
+        if (i === act) e.removeAttribute('inert'); else e.setAttribute('inert', '');
+      });
       botones.forEach(function (b, i) { b.classList.toggle('activa', i === act); b.setAttribute('aria-current', i === act ? 'step' : 'false'); });
       tagEl.textContent = datos[act].tags;
     }
@@ -679,7 +667,7 @@
   }
 
   // ---------- el campo de partículas ----------
-  var canvas = document.getElementById('campo'), resplandor = document.querySelector('.resplandor');
+  var canvas = document.getElementById('campo');
   var campo = null;
   try {
     campo = window.CampoParticulas && window.CampoParticulas({
@@ -720,12 +708,6 @@
     var m = reducido ? (f > 0.55 ? 1 : 0) : suave(0.28, 0.82, f);
     var A = colocacion(i0), B = colocacion(i1);
     var cx = A.x + (B.x - A.x) * m, cy = A.y + (B.y - A.y) * m, ce = A.e + (B.e - A.e) * m;
-
-    // resplandor del fondo
-    var c0 = datos[i0].tono, c1 = datos[i1].tono;
-    resplandor.style.setProperty('--gc', [0, 1, 2].map(function (k) { return Math.round(c0[k] + (c1[k] - c0[k]) * m); }).join(','));
-    resplandor.style.setProperty('--gx', ((cx + 1) * 50).toFixed(1) + '%');
-    resplandor.style.setProperty('--gy', ((1 - cy) * 50).toFixed(1) + '%');
 
     if (campo && visible) {
       if (intro < 1) intro = Math.min(1, (ahora - inicio) / 2600);
