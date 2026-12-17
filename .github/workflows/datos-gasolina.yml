@@ -32,7 +32,9 @@ jobs:
       - name: Descargar precios y rehacer las páginas
         run: |
           if [ -n "${{ github.event.schedule }}" ] && [ "${{ github.event.schedule }}" != "23 7 * * *" ]; then
-            python3 _taller/datos/generar.py --si-falta
+            # Una repesca que no consigue los precios no se marca como fallo: así GitHub avisa
+            # por correo como mucho una vez al día (la tirada de las 7:23), no cuatro.
+            python3 _taller/datos/generar.py --si-falta || echo "::warning::Repesca sin precios: la API del Ministerio sigue sin responder"
           else
             python3 _taller/datos/generar.py
           fi

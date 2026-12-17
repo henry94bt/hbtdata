@@ -6,6 +6,7 @@ Solo biblioteca estándar.
 """
 import csv
 import json
+import socket
 import statistics
 import sys
 import time
@@ -16,8 +17,13 @@ from pathlib import Path
 
 from comun import CANARIAS, ISLAS, isla_de_municipio, nombre_natural
 
-URL = ("https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/"
-       "EstacionesTerrestres/FiltroProvincia/{}")
+# El mismo servicio se sirve desde dos direcciones del Ministerio. Desde el 3 dic 2026 la de siempre
+# (sedeaplicaciones.minetur) responde 503 a GitHub Actions; se prueban las dos, y cada una también
+# forzando IPv4, por si el fallo es solo de una de ellas o de la conexión por IPv6.
+BASES = ("https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes",
+         "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes")
+RUTA = "/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/{}"
+URL = BASES[0] + RUTA
 PROVINCIAS = ("35", "38")          # Las Palmas y Santa Cruz de Tenerife
 MINIMO_ESTACIONES = 300            # hoy son ~500; menos es una respuesta parcial y no se publica
 COMBUSTIBLES = [("g95", "Gasolina 95", "Precio Gasolina 95 E5"), ("diesel", "Diésel", "Precio Gasoleo A")]
@@ -35,7 +41,22 @@ def _numero(texto):
         return None
 
 
-def _pide(url):
+_getaddrinfo = socket.getaddrinfo
+
+
+def _solo_ipv4(host, port, family=0, *args, **kwargs):
+    return _getaddrinfo(host, port, socket.AF_INET, *args, **kwargs)
+
+
+def _pide(url, ipv4=False):
+    socket.getaddrinfo = _solo_ipv4 if ipv4 else _getaddrinfo
+    try:
+        return _pide_url(url)
+    finally:
+        socket.getaddrinfo = _getaddrinfo
+
+
+def _pide_url(url):
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hbtdata.es/datos (datos abiertos de carburantes)",
         "Accept": "application/json",
@@ -44,16 +65,19 @@ def _pide(url):
         return json.loads(r.read().decode("utf-8-sig"))
 
 
-def _pide_insistiendo(url, veces=8):
+def _pide_insistiendo(prov, veces=8):
     """La API corta a menudo la conexión (más o menos una de cada dos peticiones): se insiste un poco
-    con pausas cortas antes de dar el intento por perdido."""
+    con pausas cortas antes de dar el intento por perdido, alternando dirección y IPv4/IPv6."""
+    formas = [(base, ipv4) for ipv4 in (False, True) for base in BASES]
     for n in range(1, veces + 1):
+        base, ipv4 = formas[(n - 1) % len(formas)]
+        host = base.split("/")[2] + (" (IPv4)" if ipv4 else "")
         try:
-            return _pide(url)
+            return _pide(base + RUTA.format(prov), ipv4)
         except Exception as e:  # noqa: BLE001
             if n == veces:
                 raise
-            print(f"  {url.rsplit('/', 1)[-1]}: {e}; otra vez en {3 * n} s", file=sys.stderr)
+            print(f"  {prov} · {host}: {e}; otra vez en {3 * n} s", file=sys.stderr)
             time.sleep(3 * n)
 
 
@@ -66,7 +90,7 @@ def descarga(esperas_minutos=(5, 10, 15)):
         try:
             crudo, fecha = [], None
             for prov in PROVINCIAS:
-                datos = _pide_insistiendo(URL.format(prov))
+                datos = _pide_insistiendo(prov)
                 if datos.get("ResultadoConsulta", "OK") != "OK":
                     raise ValueError(f"La API responde {datos.get('ResultadoConsulta')!r}")
                 crudo += datos["ListaEESSPrecio"]
