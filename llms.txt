@@ -27,9 +27,9 @@ Portfolio y ficha profesional. Datos públicos de Canarias, dashboards y automat
 - **Historia para Gandules**: mapa de 121 historias de Canarias con Leaflet. https://henry94bt.github.io/historiaparagandul/site/mapa.html
 - **La Quiniela**: panel de resultados entre amigos sobre una hoja de Google publicada como CSV. https://henry94bt.github.io/quiniela-millonarios/
 
-## Webs y procesos con IA para negocios
+## Webs para negocios de Canarias
 
-https://hbtdata.es/webs/ · Webs para negocios de Canarias (web nueva, rediseño, páginas para campañas), SEO local y medición sin cookies, dashboards y automatización de procesos con IA con revisión humana. Presupuesto sin compromiso: hbtdataanalyst@gmail.com
+https://hbtdata.es/webs/ · Webs para negocios de Canarias que aparecen en Google. Dos packs con precio a medida: Presencia local (web de una página, ficha de Google y mantenimiento) y Marca (web de 4 a 6 páginas y mejoras en redes). Diagnóstico gratis por WhatsApp (696 163 557) o en hbtdataanalyst@gmail.com
 
 ## Datos de Canarias
 
@@ -90,4 +90,4 @@ Sitio personal. Sin cookies, sin analítica de terceros y sin registro.
 
 English version of the portfolio: https://hbtdata.es/en/ — data explained with things from the Canary Islands: public data, dashboards and automation. The projects listed above are built in Spanish.
 
-For businesses in the Canary Islands (page in Spanish): https://hbtdata.es/webs/ — websites, local SEO, dashboards and AI process automation.
+For businesses in the Canary Islands (page in Spanish): https://hbtdata.es/webs/ — websites that show up on Google, Google Business Profile and maintenance.
