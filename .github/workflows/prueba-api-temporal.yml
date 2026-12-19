@@ -9,9 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for base in https://energia.serviciosmin.gob.es/ServiciosRestCarburantes https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes; do
-            u="$base/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/35"
+          for u in "https://api.preciosgasolina.es/v1/openapi.json" "https://api.preciosgasolina.es/v1/prices?fuel=gasolina95" "https://geoportalgasolineras.es/" "https://energia.serviciosmin.gob.es/" ; do
             echo "== $u"
-            curl -sS -m 60 -o /tmp/r.json -w 'HTTP %{http_code} %{size_download} bytes\n' -H 'Accept: application/json' "$u" || true
-            python3 -c "import json;d=json.load(open('/tmp/r.json',encoding='utf-8-sig'));print(d.get('Fecha'),d.get('ResultadoConsulta'),len(d.get('ListaEESSPrecio',[])))" 2>&1 | tail -1
+            curl -sS -m 40 -L -o /tmp/r -w 'HTTP %{http_code} %{size_download} bytes\n' -H 'Accept: application/json' "$u" || true
+            head -c 700 /tmp/r; echo
           done
+          curl -sS -m 40 https://api.preciosgasolina.es/v1/openapi.json | python3 -c "import json,sys;d=json.load(sys.stdin);[print(k, list(v)) for k,v in d['paths'].items()]" || true
