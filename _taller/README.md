@@ -32,7 +32,7 @@ añade `/recursos/` a `sitemap.xml` y `llms.txt`. Subir a `main` solo con el sí
 
 | Archivo | Qué hace |
 | --- | --- |
-| `og_webs.js` | `assets/og-webs.png`, la imagen que sale al compartir /webs/ por WhatsApp o redes (`node _taller/webs/og_webs.js`) |
+| `og_webs.js`, `og_automatizacion.js` | `assets/og-webs.png` y `assets/og-automatizacion.png`, las imágenes que salen al compartir /webs/ y /automatizacion/ por WhatsApp o redes (`node _taller/webs/og_webs.js`) |
 
 El número de WhatsApp de /webs/ está en la constante `WHATSAPP` del script del final de `webs/index.html`.
 

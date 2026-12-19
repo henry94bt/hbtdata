@@ -127,7 +127,9 @@
   .o-escribe{margin-top:26px}
   .diagnostico .boton.claro{border-color:var(--crema);color:var(--crema)}
   .diagnostico .boton.claro:hover{background:var(--crema);color:var(--tinta)}
-  @media(max-width:820px){.diagnostico .envuelve{grid-template-columns:1fr}}
+  .banda{padding:56px 0}
+  .diagnostico.banda .envuelve{grid-template-columns:1.3fr .7fr;align-items:center}
+  @media(max-width:820px){.diagnostico .envuelve,.diagnostico.banda .envuelve{grid-template-columns:1fr}}
 
   /* pasos */
   .pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;counter-reset:paso}
@@ -319,6 +321,17 @@
     </div>
   </section>
 
+  <section class="diagnostico banda">
+    <div class="envuelve">
+      <div>
+        <p class="etiqueta">Además de la web</p>
+        <h2>Lo que repites cada semana, que se haga solo.</h2>
+        <p class="entrada">Presupuestos, facturas, avisos de clientes nuevos o el informe del mes, con IA y con tu revisión donde importa.</p>
+      </div>
+      <div><a class="boton claro" href="../automatizacion/">Ver ejemplos de automatización</a></div>
+    </div>
+  </section>
+
   <section>
     <div class="envuelve">
       <div class="yo">
@@ -327,7 +340,7 @@
           <p class="etiqueta">Quién está detrás</p>
           <h2>Soy Henry, de Las Palmas de Gran Canaria.</h2>
           <p>Hago webs ligeras que cargan rápido en el móvil y están preparadas para Google. Me escribes a mí y te contesto yo, sin intermediarios. Trabajo con negocios de cualquier isla.</p>
-          <p>¿Lo tuyo va más allá de la web? También automatizo tareas repetitivas y monto paneles con tus números: <a href="../">mira mi trabajo con datos</a>.</p>
+          <p>¿Lo tuyo va más allá de la web? También <a href="../automatizacion/">automatizo tareas repetitivas con IA</a> y monto paneles con tus números: <a href="../">mira mi trabajo con datos</a>.</p>
         </div>
       </div>
 
