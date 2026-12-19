@@ -11,11 +11,11 @@ jobs:
       - run: |
           cd /tmp
           curl -sS -m 40 -L https://geoportalgasolineras.es/ -o g.html
-          grep -oE '(src|href)="[^"]+\.js[^"]*"' g.html | head -40
-          for js in $(grep -oE 'src="[^"]+\.js[^"]*"' g.html | sed 's/src="//;s/"$//' | grep -v -E 'jquery|angular|bootstrap|leaflet|ol\.js|proj4' | head -25); do
-            case "$js" in http*) u="$js";; /*) u="https://geoportalgasolineras.es$js";; *) u="https://geoportalgasolineras.es/$js";; esac
-            curl -sS -m 30 "$u" -o f.js || continue
-            echo "== $u"; grep -oE "[\"'][^\"' ]*(rest|Rest|REST|servicio|Servicio|export|Export|descarga|Descarga|api/)[^\"' ]*[\"']" f.js | sort -u | head -30
+          for js in $(grep -oE 'src="resources/(js|app)[^"]+\.js[^"]*"' g.html | sed 's/src="//;s/"$//' | grep -v -E 'jquery|OpenLayers|jspdf|libs/|moment|languages'); do
+            curl -sS -m 30 "https://geoportalgasolineras.es/$js" -o f.js || continue
+            hits=$(grep -oE "[\"'][^\"' ]*(rest/|Rest|REST|exporta|Exporta|descarga|Descarga|api/|\.json|busqueda)[^\"' ]*[\"']" f.js | sort -u | head -40)
+            [ -n "$hits" ] && { echo "== $js"; echo "$hits"; }
           done
+          grep -oE 'src="[^"]+"' g.html | grep -v resources/ | head
           echo "== preciosgasolina meta"
-          curl -sS -m 40 "https://api.preciosgasolina.es/v1/prices?fuel=gasoline_95" | head -c 1200; echo
+          curl -sS -m 40 "https://api.preciosgasolina.es/v1/prices?fuel=gasoline_95" | head -c 900; echo
