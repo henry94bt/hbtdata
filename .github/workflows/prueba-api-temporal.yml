@@ -9,9 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in "https://api.preciosgasolina.es/v1/openapi.json" "https://api.preciosgasolina.es/v1/prices?fuel=gasolina95" "https://geoportalgasolineras.es/" "https://energia.serviciosmin.gob.es/" ; do
-            echo "== $u"
-            curl -sS -m 40 -L -o /tmp/r -w 'HTTP %{http_code} %{size_download} bytes\n' -H 'Accept: application/json' "$u" || true
-            head -c 700 /tmp/r; echo
+          cd /tmp
+          curl -sS -m 40 -L https://geoportalgasolineras.es/ -o g.html
+          grep -oE '(src|href)="[^"]+\.js[^"]*"' g.html | head -40
+          for js in $(grep -oE 'src="[^"]+\.js[^"]*"' g.html | sed 's/src="//;s/"$//' | grep -v -E 'jquery|angular|bootstrap|leaflet|ol\.js|proj4' | head -25); do
+            case "$js" in http*) u="$js";; /*) u="https://geoportalgasolineras.es$js";; *) u="https://geoportalgasolineras.es/$js";; esac
+            curl -sS -m 30 "$u" -o f.js || continue
+            echo "== $u"; grep -oE "[\"'][^\"' ]*(rest|Rest|REST|servicio|Servicio|export|Export|descarga|Descarga|api/)[^\"' ]*[\"']" f.js | sort -u | head -30
           done
-          curl -sS -m 40 https://api.preciosgasolina.es/v1/openapi.json | python3 -c "import json,sys;d=json.load(sys.stdin);[print(k, list(v)) for k,v in d['paths'].items()]" || true
+          echo "== preciosgasolina meta"
+          curl -sS -m 40 "https://api.preciosgasolina.es/v1/prices?fuel=gasoline_95" | head -c 1200; echo
