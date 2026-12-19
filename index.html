@@ -105,6 +105,7 @@
   .escena{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:170px var(--lado) 120px}
   .escena .texto{font-family:var(--mono);font-size:.92rem;line-height:1.7;color:var(--tenue);max-width:46ch}
   .escena .titular{max-width:12.5ch}
+  .disponible b{color:#5BD68A}
   .escena .acciones{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:4px}
   .escena .nota{color:rgba(247,243,236,.46)}
   .escena .nota b{color:var(--suave)}
@@ -347,6 +348,7 @@
     </a>
     <a class="enlace" href="#proyectos"><span class="largo">Saltar la experiencia / </span>Ver todos los proyectos</a>
     <a id="destacado" class="enlace" href="juegos/"><b>●</b> Juegos<span class="largo">: ¿cuánto sabes de Canarias?</span></a>
+    <a class="enlace" href="webs/"><b>●</b> Webs<span class="largo"> para tu negocio</span></a>
   </div>
   <div class="derecha">
     <nav class="idioma mono" aria-label="Idioma"><span aria-current="page">ES</span><span aria-hidden="true">/</span><a href="en/" hreflang="en" lang="en" title="English version">EN</a></nav>
@@ -397,7 +399,7 @@
         <p class="mono"><b>//00</b> &nbsp;hbtdata / Datos de Canarias</p>
         <h1 class="titular">Datos explicados con cosas de aquí.</h1>
         <p class="texto">Soy Henry Barrios Thornhill, analista de datos en Gran Canaria. Construyo mis propias herramientas con datos públicos y enseño cómo están hechas.</p>
-        <div class="acciones"><a class="pildora" href="#proyectos" data-escena="1">Entrar <svg class="ico trazo"><use href="#i-abajo"/></svg></a></div>
+        <div class="acciones"><a class="pildora" href="#proyectos" data-escena="1">Entrar <svg class="ico trazo"><use href="#i-abajo"/></svg></a><a class="enlace disponible" href="#contacto"><b>●</b> Disponible desde enero de 2027</a><a class="enlace" href="assets/cv-henry-barrios-thornhill.pdf" download>CV en PDF</a></div>
       </article>
 
       <article class="escena" data-forma="islas" data-tono="suave" data-etiquetas="Siete islas / Datos públicos / Código abierto">
@@ -410,7 +412,7 @@
         <p class="mono"><b>//02</b> &nbsp;Proyecto / Canarias Gas Tracker</p>
         <h2 class="titular">La gasolina más barata de las islas.</h2>
         <p class="texto">Cada punto es una gasolinera real, de turquesa (más barata) a ocre (más cara). Los precios salen cada día de la API del Ministerio y GitHub Actions actualiza la web solo.</p>
-        <p class="mono nota">Gasolina 95 / precios del 13 oct. 2026 / Ministerio</p>
+        <p class="mono nota">Gasolina 95 / foto del 13 oct. 2026 / Ministerio · <a class="enlace" href="datos/gasolina/">precios de hoy</a></p>
         <div class="acciones">
           <a class="pildora" href="https://henry94bt.github.io/canarias-gas-tracker/">Abrir la web <svg class="ico trazo"><use href="#i-fuera"/></svg></a>
           <a class="enlace" href="proyectos/canarias-gas-tracker/">Cómo está hecho</a>
@@ -526,7 +528,7 @@
         <h2 class="titular" style="margin:16px 0 26px">Henry Barrios Thornhill</h2>
         <p>Henry Barrios Thornhill (hbtdata) es analista de datos de Gran Canaria que programa con IA y autor de <a href="https://www.abretusobre.es/">Abre tu sobre</a> (abretusobre.es).</p>
         <p>Soy de Las Palmas de Gran Canaria. Estudié ADE y un máster en Big Data, y trabajo con datos desde hace unos años: análisis, automatización de informes y dashboards.</p>
-        <p>Hoy lo hago en una agencia de comunicación de Gran Canaria y, en mi tiempo libre, construyo lo que ves arriba. Me gusta que un dato se entienda a la primera y que lo que hago se pueda abrir, tocar y comprobar.</p>
+        <p>Hasta enero de 2027 lo hice en una agencia de comunicación de Gran Canaria. Ahora me dedico a proyectos de datos y a <a href="webs/">webs para negocios de Canarias</a>, y sigo construyendo lo que ves arriba. Me gusta que un dato se entienda a la primera y que lo que hago se pueda abrir, tocar y comprobar.</p>
         <p>Y fuera de la pantalla, varias veces al año me voy de voluntario con la Fundación Foresta a plantar especies autóctonas por Canarias.</p>
         <div class="herr mono"><span>Python</span><span>SQL</span><span>Power BI</span><span>Pandas</span><span>Folium</span><span>Git y GitHub</span><span>Excel avanzado</span><span>Español e inglés nativos</span></div>
       </div>
@@ -555,7 +557,7 @@
           <li><a href="https://github.com/henry94bt"><svg class="ico"><use href="#i-github"/></svg><span><strong>GitHub</strong><small>henry94bt</small></span></a></li>
           <li><a href="https://www.tiktok.com/@hbtdata"><svg class="ico"><use href="#i-tiktok"/></svg><span><strong>TikTok</strong><small>@hbtdata</small></span></a></li>
         </ul>
-        <a class="negocios" href="webs/"><span><strong>¿Tienes un negocio?</strong><small>Webs y procesos con IA para negocios de Canarias</small></span><svg class="ico trazo"><use href="#i-fuera"/></svg></a>
+        <a class="negocios" href="webs/"><span><strong>¿Tienes un negocio?</strong><small>Webs para negocios de Canarias que aparecen en Google</small></span><svg class="ico trazo"><use href="#i-fuera"/></svg></a>
       </div>
 
       <form class="formulario" data-correo="hbtdataanalyst@gmail.com" data-asunto="hbtdata.es" data-idioma="es">
@@ -584,7 +586,7 @@
 
 <footer>
   <span class="mono">hbt<b>data</b> / Datos de Canarias</span>
-  <span class="mono">© 2026 Henry Barrios Thornhill / Las Palmas de Gran Canaria / <a href="privacidad/">Privacidad</a></span>
+  <span class="mono">© 2026 Henry Barrios Thornhill / Las Palmas de Gran Canaria / <a href="aviso-legal/">Aviso legal</a> / <a href="privacidad/">Privacidad</a> / <a href="cookies/">Cookies</a></span>
 </footer>
 
 <div class="marcas" aria-label="Escenas"></div>
