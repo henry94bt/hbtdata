@@ -10,12 +10,16 @@ jobs:
     steps:
       - run: |
           cd /tmp
-          curl -sS -m 40 -L https://geoportalgasolineras.es/ -o g.html
-          for js in $(grep -oE 'src="resources/(js|app)[^"]+\.js[^"]*"' g.html | sed 's/src="//;s/"$//' | grep -v -E 'jquery|OpenLayers|jspdf|libs/|moment|languages'); do
-            curl -sS -m 30 "https://geoportalgasolineras.es/$js" -o f.js || continue
-            hits=$(grep -oE "[\"'][^\"' ]*(rest/|Rest|REST|exporta|Exporta|descarga|Descarga|api/|\.json|busqueda)[^\"' ]*[\"']" f.js | sort -u | head -40)
-            [ -n "$hits" ] && { echo "== $js"; echo "$hits"; }
-          done
-          grep -oE 'src="[^"]+"' g.html | grep -v resources/ | head
-          echo "== preciosgasolina meta"
-          curl -sS -m 40 "https://api.preciosgasolina.es/v1/prices?fuel=gasoline_95" | head -c 900; echo
+          curl -sS -m 40 https://api.preciosgasolina.es/v1/openapi.json -o o.json
+          python3 - <<'P'
+          import json
+          d=json.load(open('/tmp/o.json'))
+          for path in ['/v1/stations/cheapest','/v1/search','/v1/territories','/v1/stations/{id}']:
+              g=d['paths'][path]['get']
+              print('==',path, g.get('summary'))
+              for prm in g.get('parameters',[]):
+                  if '$ref' in prm: prm=d['components']['parameters'][prm['$ref'].split('/')[-1]]
+                  print('  ',prm['name'], json.dumps(prm.get('schema',{}))[:160])
+          P
+          curl -sS -m 40 "https://api.preciosgasolina.es/v1/stations/cheapest?fuel=gasoline_95&province=35&limit=3" | head -c 2500; echo
+          curl -sS -m 40 "https://api.preciosgasolina.es/v1/territories?level=province" | head -c 600; echo
