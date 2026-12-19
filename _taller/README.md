@@ -28,6 +28,14 @@ Para publicar: poner `"estado": "publicado"` en lo que esté revisado y ejecutar
 añade `/recursos/` a `sitemap.xml` y `llms.txt`. Subir a `main` solo con el sí de Henry
 (se despliega solo en hbtdata.es), y nunca antes del 29N.
 
+## webs/ → hbtdata.es/webs/
+
+| Archivo | Qué hace |
+| --- | --- |
+| `og_webs.js` | `assets/og-webs.png`, la imagen que sale al compartir /webs/ por WhatsApp o redes (`node _taller/webs/og_webs.js`) |
+
+El número de WhatsApp de /webs/ está en la constante `WHATSAPP` del script del final de `webs/index.html`.
+
 ## proyectos/ → hbtdata.es/proyectos/
 
 | Archivo | Qué hace |
