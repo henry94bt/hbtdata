@@ -1,0 +1,17 @@
+# TEMPORAL: comprueba la nueva URL de la API del Ministerio. No sube nada. Se borra antes del merge.
+name: Prueba API carburantes (temporal)
+on:
+  push:
+    branches: [claude/project-thread-mn31js]
+    paths: ['.github/workflows/prueba-api-temporal.yml']
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for base in https://energia.serviciosmin.gob.es/ServiciosRestCarburantes https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes; do
+            u="$base/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/35"
+            echo "== $u"
+            curl -sS -m 60 -o /tmp/r.json -w 'HTTP %{http_code} %{size_download} bytes\n' -H 'Accept: application/json' "$u" || true
+            python3 -c "import json;d=json.load(open('/tmp/r.json',encoding='utf-8-sig'));print(d.get('Fecha'),d.get('ResultadoConsulta'),len(d.get('ListaEESSPrecio',[])))" 2>&1 | tail -1
+          done
