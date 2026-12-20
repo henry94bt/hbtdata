@@ -10,6 +10,7 @@ La web sigue siendo estática. Solo `/api/*` se ejecuta en servidor, con Cloudfl
 | `POST /api/jugador` / `GET /api/jugador` | Crea un alias (devuelve el código) / recupera el alias y la racha con el código. |
 | `POST /api/aviso` | Botón «Avisar de un fallo» y errores de JavaScript de los juegos (automáticos, como mucho 2 por página). |
 | `GET/POST /api/admin` | Solo para administración, con el secreto `ADMIN`: avisos, cifras y moderación. Lo usa la página `/juegos/avisos/`. |
+| `POST /api/chat` | El chat de `/webs/`. Ver `servidor/LEEME-chat.md`. |
 
 Juegos: `test`, `canarismos` (los dos usan el motor de test), `donde-esta`, `mas-o-menos` y `cuanto-crees`. El día cambia a medianoche, hora de Canarias. La semana va de lunes a domingo.
 
