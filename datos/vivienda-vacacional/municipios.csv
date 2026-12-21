@@ -1,0 +1,89 @@
+municipio_id,municipio,isla,comparable
+38901,El Pinar de El Hierro,El Hierro,true
+38013,Frontera,El Hierro,true
+38048,Valverde,El Hierro,true
+35003,Antigua,Fuerteventura,true
+35007,Betancuria,Fuerteventura,false
+35014,La Oliva,Fuerteventura,true
+35017,Puerto del Rosario,Fuerteventura,true
+35015,Pájara,Fuerteventura,true
+35030,Tuineje,Fuerteventura,true
+35001,Agaete,Gran Canaria,true
+35002,Agüimes,Gran Canaria,true
+35005,Artenara,Gran Canaria,false
+35006,Arucas,Gran Canaria,true
+35008,Firgas,Gran Canaria,false
+35009,Gáldar,Gran Canaria,true
+35011,Ingenio,Gran Canaria,false
+35020,La Aldea de San Nicolás,Gran Canaria,false
+35016,Las Palmas de Gran Canaria,Gran Canaria,true
+35012,Mogán,Gran Canaria,true
+35013,Moya,Gran Canaria,false
+35019,San Bartolomé de Tirajana,Gran Canaria,true
+35021,Santa Brígida,Gran Canaria,false
+35022,Santa Lucía de Tirajana,Gran Canaria,true
+35023,Santa María de Guía de Gran Canaria,Gran Canaria,false
+35025,Tejeda,Gran Canaria,true
+35026,Telde,Gran Canaria,true
+35027,Teror,Gran Canaria,false
+35032,Valleseco,Gran Canaria,false
+35031,Valsequillo de Gran Canaria,Gran Canaria,false
+35033,Vega de San Mateo,Gran Canaria,true
+38002,Agulo,La Gomera,false
+38003,Alajeró,La Gomera,false
+38021,Hermigua,La Gomera,true
+38036,San Sebastián de La Gomera,La Gomera,true
+38049,Valle Gran Rey,La Gomera,true
+38050,Vallehermoso,La Gomera,true
+38007,Barlovento,La Palma,false
+38008,Breña Alta,La Palma,false
+38009,Breña Baja,La Palma,true
+38027,El Paso,La Palma,true
+38014,Fuencaliente de La Palma,La Palma,false
+38016,Garafía,La Palma,false
+38024,Los Llanos de Aridane,La Palma,true
+38029,Puntagorda,La Palma,true
+38030,Puntallana,La Palma,false
+38033,San Andrés y Sauces,La Palma,false
+38037,Santa Cruz de La Palma,La Palma,true
+38045,Tazacorte,La Palma,true
+38047,Tijarafe,La Palma,true
+38053,Villa de Mazo,La Palma,false
+35004,Arrecife,Lanzarote,true
+35010,Haría,Lanzarote,true
+35018,San Bartolomé,Lanzarote,true
+35024,Teguise,Lanzarote,true
+35029,Tinajo,Lanzarote,true
+35028,Tías,Lanzarote,true
+35034,Yaiza,Lanzarote,true
+38001,Adeje,Tenerife,true
+38004,Arafo,Tenerife,false
+38005,Arico,Tenerife,true
+38006,Arona,Tenerife,true
+38010,Buenavista del Norte,Tenerife,false
+38011,Candelaria,Tenerife,true
+38032,El Rosario,Tenerife,true
+38041,El Sauzal,Tenerife,true
+38044,El Tanque,Tenerife,false
+38012,Fasnia,Tenerife,false
+38015,Garachico,Tenerife,true
+38017,Granadilla de Abona,Tenerife,true
+38019,Guía de Isora,Tenerife,true
+38020,Güímar,Tenerife,true
+38022,Icod de los Vinos,Tenerife,true
+38018,La Guancha,Tenerife,false
+38025,La Matanza de Acentejo,Tenerife,true
+38026,La Orotava,Tenerife,true
+38051,La Victoria de Acentejo,Tenerife,false
+38031,Los Realejos,Tenerife,true
+38042,Los Silos,Tenerife,true
+38028,Puerto de la Cruz,Tenerife,true
+38023,San Cristóbal de La Laguna,Tenerife,true
+38034,San Juan de la Rambla,Tenerife,false
+38035,San Miguel de Abona,Tenerife,true
+38038,Santa Cruz de Tenerife,Tenerife,true
+38039,Santa Úrsula,Tenerife,true
+38040,Santiago del Teide,Tenerife,true
+38043,Tacoronte,Tenerife,true
+38046,Tegueste,Tenerife,false
+38052,Vilaflor de Chasna,Tenerife,false

@@ -44,6 +44,7 @@ https://hbtdata.es/datos/ · Preguntas de Canarias respondidas con datos públic
 - **¿Dónde está la gasolina más barata de La Palma?** https://hbtdata.es/datos/gasolina/la-palma/
 - **¿Dónde está la gasolina más barata de El Hierro?** https://hbtdata.es/datos/gasolina/el-hierro/
 - Datos abiertos (CSV): https://hbtdata.es/datos/gasolina/precios.csv (precios del día por gasolinera) y https://hbtdata.es/datos/gasolina/historico.csv (mediana diaria por isla y combustible)
+- **¿Dónde crece la vivienda vacacional en Canarias?** https://hbtdata.es/datos/vivienda-vacacional/ (viviendas e ingreso por vivienda en islas y municipios, con datos del ISTAC; CSV: https://hbtdata.es/datos/vivienda-vacacional/h2_donde_crece.csv)
 
 ## Juegos
 
