@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Red Guagua · Traza las líneas de guagua de Las Palmas de Gran Canaria · hbtdata</title>
+<meta name="description" content="Juego de estrategia: traza líneas de guagua entre paradas de Las Palmas de Gran Canaria y lleva a cada pasajero a la playa, al centro, al hospital o a la universidad antes de que se llene una parada. Gratis, sin registro y sin cookies.">
+<link rel="canonical" href="https://hbtdata.es/juegos/red-guagua/">
+<meta property="og:title" content="Red Guagua · ¿Aguantas una semana con las guaguas de Las Palmas?">
+<meta property="og:description" content="Traza líneas de guagua por Las Palmas de Gran Canaria y que no se te llene ninguna parada.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hbtdata.es/juegos/red-guagua/">
+<meta property="og:image" content="https://hbtdata.es/assets/og-juegos.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b9dbe4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230A3440'/%3E%3Cg fill='%23F7F3EC'%3E%3Crect x='8' y='29.8' width='5.1' height='10.2' rx='1.4'/%3E%3Crect x='14.7' y='20.2' width='5.1' height='19.8' rx='1.4'/%3E%3Crect x='21.4' y='8' width='5.1' height='32' rx='1.4' fill='%23F0A840'/%3E%3Crect x='28.2' y='14.4' width='5.1' height='25.6' rx='1.4'/%3E%3Crect x='34.9' y='25.3' width='5.1' height='14.7' rx='1.4'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Game",
+      "@id": "https://hbtdata.es/juegos/red-guagua/#juego",
+      "name": "Red Guagua",
+      "url": "https://hbtdata.es/juegos/red-guagua/",
+      "inLanguage": "es",
+      "description": "Juego de estrategia: trazar líneas de guagua entre paradas reales de Las Palmas de Gran Canaria para llevar a los pasajeros a su destino sin que se llene ninguna parada.",
+      "about": { "@type": "Place", "name": "Las Palmas de Gran Canaria" },
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://hbtdata.es/#person" },
+      "isPartOf": { "@id": "https://hbtdata.es/juegos/#juegos" }
+    },
+    { "@type": "Person", "@id": "https://hbtdata.es/#person", "name": "Henry Barrios Thornhill", "url": "https://hbtdata.es/" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --arena:#f4ecdc; --tinta:#2b2a28; --suave:#7a7366; --mar:#b9dbe4; --amarillo:#f2b705;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--mar);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);
+    -webkit-user-select:none;user-select:none;overscroll-behavior:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  #top{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:10px;
+    padding:0 12px;padding-top:env(safe-area-inset-top);pointer-events:none}
+  #top > *{pointer-events:auto}
+  .pill{background:rgba(255,252,245,.92);border-radius:999px;padding:6px 12px;box-shadow:0 1px 4px rgba(0,0,0,.12);
+    font-size:14px;white-space:nowrap}
+  #score b{font-size:18px}
+  #clock{font-size:13px;color:var(--suave)}
+  #clock .bar{display:inline-block;width:46px;height:5px;border-radius:3px;background:#e6dcc6;vertical-align:middle;margin-left:6px;overflow:hidden}
+  #clock .bar i{display:block;height:100%;width:0;background:var(--amarillo)}
+  .sp{flex:1}
+  button{font:inherit;cursor:pointer;border:none}
+  #pauseBtn,#backBtn{width:40px;height:40px;border-radius:50%;background:rgba(255,252,245,.92);box-shadow:0 1px 4px rgba(0,0,0,.12);
+    font-weight:700;font-size:15px;color:var(--tinta);flex:none}
+  #backBtn{display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px}
+  #bottom{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;pointer-events:none}
+  #bottom > *{pointer-events:auto}
+  #chips{display:flex;gap:8px;background:rgba(255,252,245,.92);padding:6px 10px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .chip{width:30px;height:30px;border-radius:50%;border:3px solid transparent;position:relative;padding:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+  .chip.empty{background:transparent!important;border:2px dashed #b9af9c;color:#b9af9c}
+  .chip.sel{outline:3px solid var(--tinta);outline-offset:2px}
+  #res{display:flex;gap:6px;font-size:12px}
+  #res .pill{padding:5px 10px}
+  #lineMenu{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));
+    background:#fffcf5;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:10px;display:none;
+    gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94vw}
+  #lineMenu.show{display:flex}
+  #lineMenu .t{width:100%;text-align:center;font-size:13px;color:var(--suave)}
+  .btn{background:var(--tinta);color:#fff;border-radius:10px;padding:9px 14px;font-size:14px}
+  .btn.alt{background:#e9e0cc;color:var(--tinta)}
+  .btn.warn{background:#c8452f}
+  .btn:disabled{opacity:.35;cursor:default}
+  .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(244,236,220,.82);
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);padding:20px;z-index:5;overflow-y:auto}
+  .overlay.show{display:flex}
+  .overlay > .card{margin:auto}
+  #pauseScr{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;align-items:flex-end;padding-bottom:96px}
+  #pauseScr .card{pointer-events:auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;max-width:min(92vw,520px);margin:0}
+  #pauseScr h2{margin:0;font-size:18px}#pauseScr p{margin:0;font-size:14px}#pauseScr .big{padding:8px 18px}
+  body.isPaused #c{filter:saturate(.75)}
+  .card{background:#fffcf5;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:24px 22px;max-width:420px;width:100%;text-align:center}
+  .card h1{margin:0 0 4px;font-size:34px;letter-spacing:-.5px}
+  .card h1 span{background:var(--amarillo);padding:0 8px;border-radius:8px}
+  .card h2{margin:0 0 10px;font-size:22px}
+  .card p{margin:8px 0 14px;line-height:1.4;color:#4a463f;font-size:15px}
+  .card .kicker{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+  .card .record{font-size:14px;color:var(--suave);margin:12px 0 0}
+  .card .volver{display:block;margin-top:14px;font-size:14px;color:var(--suave)}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0 18px;font-size:13px;text-align:left}
+  .legend div{display:flex;align-items:center;gap:8px}
+  .legend canvas{position:static;width:26px;height:26px}
+  .big{font-size:17px;padding:12px 30px;border-radius:12px;background:var(--tinta);color:#fff}
+  .opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .opt{flex:1;min-width:140px;background:#f4ecdc;border-radius:14px;padding:16px 10px;border:2px solid transparent;font-size:15px;color:var(--tinta)}
+  .opt:hover{border-color:var(--amarillo)}
+  .opt b{display:block;font-size:17px;margin-bottom:4px}
+  .opt small{color:var(--suave)}
+  #toast{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:8px 14px;
+    border-radius:10px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6;text-align:center;max-width:90vw}
+  #toast.show{opacity:.92}
+  #tut{position:fixed;left:0;right:0;bottom:96px;display:none;justify-content:center;pointer-events:none;z-index:4;padding:0 12px}
+  #tut.show{display:flex}
+  #tut .tcard{pointer-events:auto;background:#fffcf5;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:14px 16px;max-width:440px;width:100%;border-top:5px solid var(--amarillo)}
+  #tut .tstep{font-size:12px;color:var(--suave);font-weight:600}
+  #tut p{margin:6px 0 10px;font-size:15px;line-height:1.4;color:#2b2a28}
+  #tut .tbtns{display:flex;gap:8px;justify-content:flex-end}
+  @media (max-width:480px){ #res{font-size:11px} .chip{width:27px;height:27px} #clock .bar{display:none} #top{gap:6px;padding:0 8px} .pill{padding:6px 10px} }
+  @media (max-width:370px){ #scoreL{display:none} }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="top">
+  <a id="backBtn" href="../" aria-label="Volver a los juegos">←</a>
+  <div class="pill" id="score"><b id="scoreN">0</b><span id="scoreL"> pasajeros</span></div>
+  <div class="pill" id="clock"><span id="clockT">Semana 1 · Lunes</span><span class="bar"><i id="weekBar"></i></span></div>
+  <div class="sp"></div>
+  <button id="pauseBtn" aria-label="Pausa">II</button>
+</div>
+
+<div id="bottom">
+  <div id="chips"></div>
+  <div id="res"></div>
+</div>
+<div id="lineMenu"></div>
+<div id="toast"></div>
+<div id="tut"><div class="tcard"><div class="tstep" id="tutStep"></div><p id="tutTxt"></p><div class="tbtns"><button class="btn alt" id="tutSkip">Saltar tutorial</button><button class="btn" id="tutNext">Siguiente</button></div></div></div>
+
+<div class="overlay show" id="startScr">
+  <div class="card">
+    <p class="kicker">hbtdata · Juegos</p>
+    <h1>Red <span>Guagua</span></h1>
+    <p>Arrastra de una parada a otra para trazar líneas de guagua por Las Palmas de Gran Canaria. Lleva a cada pasajero a una parada con el símbolo que busca antes de que se llene ninguna. Para cambiar una línea, arrastra un tramo hasta otra parada, o arrastra su extremo hacia atrás para recortarla. Si tocas la línea, puedes borrarla.</p>
+    <div class="legend" id="legend"></div>
+    <button class="big" id="playBtn" data-accion="empezar">Jugar</button>
+    <p class="record" id="recordIni" hidden></p>
+    <a class="volver" href="../">← Volver a los juegos</a>
+  </div>
+</div>
+
+<div class="overlay" id="pauseScr">
+  <div class="card"><h2>En pausa</h2><p>Puedes editar las líneas mientras tanto.</p><button class="big" id="resumeBtn">Seguir</button></div>
+</div>
+
+<div class="overlay" id="upScr">
+  <div class="card"><h2 id="upTitle">Fin de la semana</h2><p>Elige una mejora para tu red:</p><div class="opts" id="opts"></div></div>
+</div>
+
+<div class="overlay" id="overScr">
+  <div class="card">
+    <h2>La red colapsó</h2>
+    <p id="overTxt"></p>
+    <button class="big" id="againBtn">Reiniciar</button>
+    <a class="volver" href="../">← Volver a los juegos</a>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------
+//  Datos del mapa (coordenadas de mundo: x 0..900, y 0..1300, norte arriba)
+// ---------------------------------------------------------------
+const TYPES = ["playa","centro","hospital","uni"];
+const TYPE_NAME = {playa:"Playa", centro:"Centro / compras", hospital:"Hospital", uni:"Universidad"};
+const TYPE_WEIGHT = {playa:45, centro:33, hospital:14, uni:8};
+
+const LAND = [[-900,500],[0,470],[300,447],[400,432],[500,395],[548,345],[520,300],[445,250],[425,150],[480,72],[600,40],
+  [720,80],[790,170],[772,262],[690,310],[620,340],[630,400],[690,430],[722,482],[684,522],[662,620],[642,760],
+  [624,900],[604,1050],[588,1200],[574,1300],[555,1500],[540,2000],[-900,2000]];
+const BARRANCO = [[624,915],[540,925],[470,945],[380,992],[280,1060],[150,1118],[-50,1170]];
+const BEACHES = [[[548,345],[500,395],[400,432],[300,447]], [[662,560],[662,640]], [[598,1100],[588,1200]], [[590,1210],[576,1290]], [[440,140],[470,85]]];
+
+const STATIONS_DEF = [
+  ["Las Canteras",530,398,"playa"],
+  ["Mesa y López",592,505,"centro"],
+  ["Hospital Dr. Negrín",360,585,"hospital"],
+  ["Santa Catalina",604,398,"centro"],
+  ["El Puerto",680,455,"centro"],
+  ["La Isleta",598,175,"playa"],
+  ["Guanarteme",440,470,"playa"],
+  ["Auditorio Alfredo Kraus",320,478,"centro"],
+  ["Alcaravaneras",630,598,"playa"],
+  ["Ciudad Jardín",570,650,"centro"],
+  ["Escaleritas",450,640,"centro"],
+  ["Campus Obelisco",556,742,"uni"],
+  ["Schamann",478,765,"centro"],
+  ["La Feria",600,800,"centro"],
+  ["San Telmo",608,852,"centro"],
+  ["Triana",580,893,"centro"],
+  ["Vegueta",575,960,"centro"],
+  ["Pedro Hidalgo",420,875,"centro"],
+  ["Lomo Apolinario",360,800,"centro"],
+  ["Siete Palmas",250,700,"centro"],
+  ["Estadio de Gran Canaria",175,770,"centro"],
+  ["Tamaraceite",80,712,"centro"],
+  ["Hospital Insular",548,1045,"hospital"],
+  ["Zárate",425,1015,"centro"],
+  ["San Cristóbal",578,1135,"playa"],
+  ["El Lasso",478,1120,"centro"],
+  ["Tafira / Universidad",235,1165,"uni"],
+  ["La Laja",560,1235,"playa"],
+];
+
+const LINE_COLORS = ["#1f8a8a","#e0592f","#7b4ea3","#3f9c4a","#2c6fbb","#d1497b","#8c5a2b"];
+const BUS_COLOR = "#f2b705";
+const DAY_SEC = 6;          // segundos reales por día
+const OVER_LIMIT = 8;       // más de 8 esperando => se llena
+const OVER_TIME = 28;       // segundos para colapsar
+const BUS_SPEED = 80;       // unidades de mundo / s
+const DAYS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+
+// ---------------------------------------------------------------
+//  Estado
+// ---------------------------------------------------------------
+let S; // estado de partida
+function newGame(){
+  S = {
+    t:0, score:0, running:false, paused:false, over:false, modal:false,
+    stations: STATIONS_DEF.map((d,i)=>({i, name:d[0], x:d[1], y:d[2], type:d[3], active:false, waiting:[], over:0, born:0})),
+    lines:[], linesTotal:3, busesTotal:3, bridgesTotal:2, artStock:0,
+    spawnAcc:0, stationAcc:0, lastDay:0, weekShown:1,
+    dist:null, dirty:true, selLine:null, drag:null, pops:[],
+  };
+  for (const i of [0,1,2]) activate(S.stations[i]);
+  camInit = true;
+  rebuildUI();
+}
+function activate(st){ st.active = true; st.born = S.t; S.dirty = true; }
+
+const busesUsed = () => S.lines.reduce((a,l)=>a+l.buses.length,0);
+const busesFree = () => S.busesTotal - busesUsed();
+const linesFree = () => S.linesTotal - S.lines.length;
+function bridgesUsed(){ let n=0; for(const l of S.lines) for(let k=0;k<l.path.length-1;k++) n+=crossCount(S.stations[l.path[k]],S.stations[l.path[k+1]]); return n; }
+const bridgesFree = () => S.bridgesTotal - bridgesUsed();
+
+// ---------------------------------------------------------------
+//  Geometría
+// ---------------------------------------------------------------
+function segInter(a,b,c,d){
+  const r1=(b[0]-a[0]), r2=(b[1]-a[1]), s1=(d[0]-c[0]), s2=(d[1]-c[1]);
+  const den = r1*s2 - r2*s1; if (Math.abs(den)<1e-9) return null;
+  const t = ((c[0]-a[0])*s2 - (c[1]-a[1])*s1)/den, u = ((c[0]-a[0])*r2 - (c[1]-a[1])*r1)/den;
+  if (t>=0&&t<=1&&u>=0&&u<=1) return [a[0]+t*r1, a[1]+t*r2];
+  return null;
+}
+function crossPoints(A,B){
+  const out=[]; const a=[A.x,A.y], b=[B.x,B.y];
+  for(let k=0;k<BARRANCO.length-1;k++){ const p=segInter(a,b,BARRANCO[k],BARRANCO[k+1]); if(p) out.push(p); }
+  // tramos por encima del mar: cada salida y entrada a tierra cuenta como un puente
+  const hits=[];
+  for(let k=0;k<LAND.length;k++){ const p=segInter(a,b,LAND[k],LAND[(k+1)%LAND.length]); if(p) hits.push(p); }
+  hits.sort((p,q)=>Math.hypot(p[0]-a[0],p[1]-a[1])-Math.hypot(q[0]-a[0],q[1]-a[1]));
+  for(let k=0;k+1<hits.length;k+=2) out.push([(hits[k][0]+hits[k+1][0])/2,(hits[k][1]+hits[k+1][1])/2,hits[k],hits[k+1]]);
+  return out;
+}
+const crossCount = (A,B) => crossPoints(A,B).length;
+
+// ---------------------------------------------------------------
+//  Enrutamiento: BFS multi-origen por tipo de destino
+// ---------------------------------------------------------------
+function recomputeDist(){
+  const N=S.stations.length, adj=Array.from({length:N},()=>new Set());
+  for(const l of S.lines) for(let k=0;k<l.path.length-1;k++){ adj[l.path[k]].add(l.path[k+1]); adj[l.path[k+1]].add(l.path[k]); }
+  S.dist={};
+  for(const T of TYPES){
+    const d=new Array(N).fill(Infinity), q=[];
+    for(const st of S.stations) if(st.active && st.type===T){ d[st.i]=0; q.push(st.i); }
+    while(q.length){ const u=q.shift(); for(const v of adj[u]) if(d[v]===Infinity){ d[v]=d[u]+1; q.push(v); } }
+    S.dist[T]=d;
+  }
+  S.dirty=false;
+}
+
+// ---------------------------------------------------------------
+//  Líneas y guaguas
+// ---------------------------------------------------------------
+function freeColor(){ const used=new Set(S.lines.map(l=>l.color)); return LINE_COLORS.find(c=>!used.has(c)); }
+function newBus(line, atEnd){
+  const n=line.path.length;
+  const b={from:0,to:1,t:0,riders:[],cap:6,art:false,dwell:0.3,fresh:true};
+  if(atEnd){ b.from=n-1; b.to=n-2; }
+  return b;
+}
+function createLine(path){
+  const line={id:Math.random(), color:freeColor(), path:path.slice(), buses:[]};
+  line.buses.push(newBus(line,false));
+  S.lines.push(line); S.dirty=true; rebuildUI();
+}
+function dropRiders(bus,line){
+  const st = S.stations[line.path[bus.t<0.5?bus.from:bus.to]];
+  for(const p of bus.riders) st.waiting.push(p);
+  bus.riders=[];
+}
+function deleteLine(line){
+  for(const b of line.buses){ dropRiders(b,line); if(b.art) S.artStock++; }
+  S.lines.splice(S.lines.indexOf(line),1); S.dirty=true; S.selLine=null; rebuildUI();
+}
+function removeStop(l,si){
+  if(l.path.length<=2){ deleteLine(l); toast("Línea borrada."); return; }
+  const k=l.path.indexOf(si), A=l.path[k-1], B=l.path[k+1];
+  if(A!=null && B!=null){ const need=crossCount(S.stations[A],S.stations[B])-crossCount(S.stations[A],S.stations[si])-crossCount(S.stations[si],S.stations[B]);
+    if(need>bridgesFree()){ toast("Sin esa parada la línea cruzaría el mar o el barranco y no te quedan puentes."); return; } }
+  const hit=[];
+  for(const b of l.buses){
+    if(b.from===k||b.to===k){ dropRiders(b,l); const o=b.from===k?b.to:b.from; hit.push([b,o>k?o-1:o]); }
+    else { if(b.from>k) b.from--; if(b.to>k) b.to--; }
+  }
+  l.path.splice(k,1);
+  for(const [b,o] of hit){ b.from=o; b.to=o<l.path.length-1?o+1:o-1; b.t=0; } S.dirty=true; rebuildUI(); toast("Parada quitada de la línea.");
+}
+function addBus(line){ if(busesFree()<=0) return; line.buses.push(newBus(line, line.buses.length%2===1)); rebuildUI(); }
+function removeBus(line){
+  if(line.buses.length<=1) return;
+  let k=0; line.buses.forEach((b,i)=>{ if(b.riders.length<line.buses[k].riders.length) k=i; });
+  const b=line.buses[k]; dropRiders(b,line); if(b.art) S.artStock++;
+  line.buses.splice(k,1); rebuildUI();
+}
+function articulate(line){
+  const b=line.buses.find(b=>!b.art); if(!b||S.artStock<=0) return;
+  b.art=true; b.cap=10; S.artStock--; rebuildUI();
+}
+
+function nextIndex(line,cur,dir){
+  let n=cur+dir; if(n<0||n>=line.path.length) n=cur-dir; return n;
+}
+function updateBus(line,b,dt){
+  if(b.fresh){ b.fresh=false; b.dwell=0.3+serveStop(line,b,line.path[b.from],line.path[b.to])*0.12; }
+  if(b.dwell>0){ b.dwell-=dt; return; }
+  const A=S.stations[line.path[b.from]], B=S.stations[line.path[b.to]];
+  const len=Math.hypot(B.x-A.x,B.y-A.y)||1;
+  b.t += BUS_SPEED*dt/len;
+  if(b.t>=1){
+    b.t=0;
+    const cur=b.to, dir=b.to-b.from;
+    const ni=nextIndex(line,cur,dir);
+    b.from=cur; b.to=ni;
+    b.dwell = 0.25 + serveStop(line,b,line.path[cur],line.path[ni])*0.12;
+  }
+}
+function serveStop(line,b,si,nextSi){
+  const st=S.stations[si], D=S.dist; let moved=0;
+  // bajar
+  const keep=[];
+  for(const p of b.riders){
+    if(p===st.type){ S.score++; moved++; S.pops.push({x:st.x,y:st.y,t:0}); }
+    else if(D[p][nextSi] < D[p][si]) keep.push(p);
+    else { st.waiting.push(p); moved++; }
+  }
+  b.riders=keep;
+  // subir
+  const stay=[];
+  for(const p of st.waiting){
+    if(b.riders.length<b.cap && D[p][nextSi] < D[p][si]){ b.riders.push(p); moved++; }
+    else stay.push(p);
+  }
+  st.waiting=stay;
+  if(moved) updateScore();
+  return moved;
+}
+
+// ---------------------------------------------------------------
+//  Generación de pasajeros y paradas
+// ---------------------------------------------------------------
+function spawnPassenger(){
+  const act=S.stations.filter(s=>s.active); if(!act.length) return;
+  const st=act[(Math.random()*act.length)|0];
+  const present=new Set(act.map(s=>s.type));
+  const opts=TYPES.filter(T=>T!==st.type && present.has(T)); if(!opts.length) return;
+  let tot=opts.reduce((a,T)=>a+TYPE_WEIGHT[T],0), r=Math.random()*tot;
+  for(const T of opts){ r-=TYPE_WEIGHT[T]; if(r<=0){ st.waiting.push(T); return; } }
+  st.waiting.push(opts[opts.length-1]);
+}
+function spawnStation(){
+  const act=S.stations.filter(s=>s.active), rest=S.stations.filter(s=>!s.active);
+  if(!rest.length) return;
+  const present=new Set(act.map(s=>s.type));
+  const d = s => Math.min(...act.map(a=>Math.hypot(a.x-s.x,a.y-s.y)));
+  let pick=null;
+  // a partir de la semana 2, asegurar que aparezca la universidad
+  if(S.t > DAY_SEC*8 && !present.has("uni")){ pick=rest.filter(s=>s.type==="uni").sort((a,b)=>d(a)-d(b))[0]; }
+  if(!pick){ const c=rest.slice().sort((a,b)=>d(a)-d(b)).slice(0,3); pick=c[(Math.random()*c.length)|0]; }
+  activate(pick);
+  // le damos un primer pasajero
+  spawnPassengerAt(pick);
+}
+function spawnPassengerAt(st){
+  const present=new Set(S.stations.filter(s=>s.active).map(s=>s.type));
+  const opts=TYPES.filter(T=>T!==st.type&&present.has(T)); if(opts.length) st.waiting.push(opts[(Math.random()*opts.length)|0]);
+}
+
+// ---------------------------------------------------------------
+//  Bucle de juego
+// ---------------------------------------------------------------
+function update(dt){
+  S.t+=dt;
+  if(S.dirty||!S.dist) recomputeDist();
+  const day=Math.floor(S.t/DAY_SEC);
+  // pasajeros
+  const interval=Math.max(0.42, 2.5*Math.pow(0.955, S.t/DAY_SEC));
+  S.spawnAcc+=dt; while(S.spawnAcc>=interval){ S.spawnAcc-=interval; spawnPassenger(); }
+  // paradas nuevas
+  const stInt=Math.max(9, 15 - S.t/DAY_SEC*0.15);
+  S.stationAcc+=dt; if(S.stationAcc>=stInt){ S.stationAcc=0; spawnStation(); }
+  if(S.dirty) recomputeDist();
+  // guaguas
+  for(const l of S.lines) for(const b of l.buses) updateBus(l,b,dt);
+  // saturación
+  for(const st of S.stations){ if(!st.active) continue;
+    if(st.waiting.length>OVER_LIMIT) st.over+=dt/OVER_TIME; else st.over=Math.max(0,st.over-dt/(OVER_TIME*1.5));
+    if(st.over>=1){ gameOver(st); return; }
+  }
+  for(const p of S.pops) p.t+=dt; S.pops=S.pops.filter(p=>p.t<0.8);
+  // semanas
+  if(day!==S.lastDay){ S.lastDay=day; if(day>0 && day%7===0) showUpgrade(day/7); }
+  updateClock();
+}
+
+// ---------------------------------------------------------------
+//  Cámara
+// ---------------------------------------------------------------
+const cv=document.getElementById("c"), ctx=cv.getContext("2d");
+let VW=0,VH=0,DPR=1; const TOP=56, BOT=64;
+const cam={x:500,y:500,s:1}; let camInit=true;
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,3); VW=innerWidth; VH=innerHeight;
+  cv.width=Math.round(VW*DPR); cv.height=Math.round(VH*DPR);
+}
+addEventListener("resize",resize); resize();
+function camTarget(){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const s of S.stations) if(s.active){ x0=Math.min(x0,s.x);y0=Math.min(y0,s.y);x1=Math.max(x1,s.x);y1=Math.max(y1,s.y); }
+  const padX=110,padY=80; x0-=padX;x1+=padX;y0-=padY;y1+=padY;
+  const minW=360; if(x1-x0<minW){const c=(x0+x1)/2;x0=c-minW/2;x1=c+minW/2;}
+  if(y1-y0<minW){const c=(y0+y1)/2;y0=c-minW/2;y1=c+minW/2;}
+  const aw=VW-20, ah=VH-TOP-BOT-10;
+  return {x:(x0+x1)/2, y:(y0+y1)/2, s:Math.min(aw/(x1-x0), ah/(y1-y0))};
+}
+function updateCam(dt){
+  const T=camTarget();
+  if(camInit){ Object.assign(cam,T); camInit=false; return; }
+  const k=1-Math.exp(-dt*1.6);
+  cam.x+=(T.x-cam.x)*k; cam.y+=(T.y-cam.y)*k; cam.s+=(T.s-cam.s)*k;
+}
+const cy0 = () => TOP + (VH-TOP-BOT)/2;
+const W2S = (x,y) => [ (x-cam.x)*cam.s + VW/2, (y-cam.y)*cam.s + cy0() ];
+const S2W = (sx,sy) => [ (sx-VW/2)/cam.s + cam.x, (sy-cy0())/cam.s + cam.y ];
+
+// ---------------------------------------------------------------
+//  Dibujo
+// ---------------------------------------------------------------
+function drawIcon(c,type,x,y,s,col){
+  c.save(); c.translate(x,y); c.fillStyle=col; c.strokeStyle=col; c.lineCap="round"; c.lineJoin="round";
+  if(type==="playa"){ // sol
+    c.beginPath(); c.arc(0,0,s*0.27,0,7); c.fill();
+    c.lineWidth=Math.max(1,s*0.1);
+    for(let k=0;k<8;k++){ const a=k*Math.PI/4; c.beginPath(); c.moveTo(Math.cos(a)*s*0.38,Math.sin(a)*s*0.38); c.lineTo(Math.cos(a)*s*0.5,Math.sin(a)*s*0.5); c.stroke(); }
+  } else if(type==="centro"){ // bolsa
+    c.beginPath(); c.moveTo(-s*0.36,-s*0.14); c.lineTo(s*0.36,-s*0.14); c.lineTo(s*0.42,s*0.44); c.lineTo(-s*0.42,s*0.44); c.closePath(); c.fill();
+    c.lineWidth=Math.max(1,s*0.09); c.beginPath(); c.arc(0,-s*0.14,s*0.2,Math.PI,0); c.stroke();
+  } else if(type==="hospital"){ // cruz
+    const a=s*0.15, b=s*0.45; c.beginPath();
+    c.rect(-a,-b,2*a,2*b); c.rect(-b,-a,2*b,2*a); c.fill();
+  } else { // birrete
+    c.beginPath(); c.moveTo(0,-s*0.36); c.lineTo(s*0.5,-s*0.12); c.lineTo(0,s*0.12); c.lineTo(-s*0.5,-s*0.12); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-s*0.28,0); c.lineTo(-s*0.28,s*0.28); c.quadraticCurveTo(0,s*0.46,s*0.28,s*0.28); c.lineTo(s*0.28,0); c.closePath(); c.fill();
+    c.lineWidth=Math.max(1,s*0.07); c.beginPath(); c.moveTo(s*0.42,-s*0.1); c.lineTo(s*0.42,s*0.3); c.stroke();
+  }
+  c.restore();
+}
+function path(c,pts){ c.beginPath(); pts.forEach((p,k)=>{ const [x,y]=W2S(p[0],p[1]); k?c.lineTo(x,y):c.moveTo(x,y); }); }
+
+function drawMap(){
+  ctx.fillStyle="#b9dbe4"; ctx.fillRect(0,0,VW,VH);
+  // ondas suaves
+  ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=1.2;
+  for(let k=0;k<26;k++){ const wx=700+((k*137)%260), wy=60+k*48; const [x,y]=W2S(wx,wy); ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+6,y-4,x+12,y); ctx.quadraticCurveTo(x+18,y+4,x+24,y); ctx.stroke(); }
+  // tierra
+  path(ctx,LAND); ctx.closePath(); ctx.fillStyle="#f4ecdc"; ctx.fill();
+  ctx.strokeStyle="#9fc7d3"; ctx.lineWidth=3; ctx.stroke();
+  // ciudad alta (riscos): sombreado suave
+  ctx.save(); path(ctx,LAND); ctx.closePath(); ctx.clip();
+  const [gx,gy]=W2S(120,900); const g=ctx.createRadialGradient(gx,gy,0,gx,gy,520*cam.s);
+  g.addColorStop(0,"rgba(214,196,160,.55)"); g.addColorStop(1,"rgba(214,196,160,0)"); ctx.fillStyle=g; ctx.fillRect(0,0,VW,VH);
+  ctx.restore();
+  // playas
+  ctx.strokeStyle="#ecd49a"; ctx.lineWidth=Math.max(3,7*cam.s); ctx.lineCap="round";
+  for(const b of BEACHES){ path(ctx,b); ctx.stroke(); }
+  // diques del puerto
+  ctx.strokeStyle="#c9c2b4"; ctx.lineWidth=Math.max(2,5*cam.s);
+  path(ctx,[[700,318],[760,380],[790,470]]); ctx.stroke();
+  path(ctx,[[722,500],[770,520]]); ctx.stroke();
+  // barranco
+  ctx.save(); ctx.strokeStyle="#b79a6a"; ctx.lineWidth=2; ctx.setLineDash([6,4]); path(ctx,BARRANCO); ctx.stroke(); ctx.restore();
+  // rótulos de zona
+  ctx.font="italic 12px system-ui,sans-serif"; ctx.fillStyle="#8a7650"; ctx.textAlign="center";
+  { const [x,y]=W2S(330,1010); ctx.save(); ctx.translate(x,y); ctx.rotate(-0.55); ctx.fillText("Bco. Guiniguada",0,-6); ctx.restore(); }
+  ctx.fillStyle="rgba(60,110,130,.55)"; ctx.font="italic 13px system-ui,sans-serif";
+  { const [x,y]=W2S(800,760); ctx.fillText("Océano Atlántico",x,y); }
+  { const [x,y]=W2S(330,380); ctx.fillText("Las Canteras",x,y); }
+}
+
+function edgeKey(a,b){ return a<b? a+"-"+b : b+"-"+a; }
+function edgeOffsets(){
+  const m=new Map();
+  S.lines.forEach((l,li)=>{ for(let k=0;k<l.path.length-1;k++){ const key=edgeKey(l.path[k],l.path[k+1]); if(!m.has(key)) m.set(key,[]); const arr=m.get(key); if(!arr.includes(li)) arr.push(li); } });
+  return m;
+}
+function offsetFor(m,li,a,b){
+  const arr=m.get(edgeKey(a,b)); if(!arr||arr.length<2) return [0,0];
+  const k=arr.indexOf(li), off=(k-(arr.length-1)/2)*7;
+  const A=S.stations[Math.min(a,b)], B=S.stations[Math.max(a,b)];
+  const dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy)||1;
+  return [-dy/L*off, dx/L*off];
+}
+
+function handlePos(line,end){
+  const p=line.path, i=end==="head"?0:p.length-1, j=end==="head"?1:p.length-2;
+  const [ax,ay]=W2S(S.stations[p[i]].x,S.stations[p[i]].y), [bx,by]=W2S(S.stations[p[j]].x,S.stations[p[j]].y);
+  const dx=ax-bx, dy=ay-by, L=Math.hypot(dx,dy)||1;
+  return [ax+dx/L*30, ay+dy/L*30, ax, ay];
+}
+
+function drawLines(){
+  const m=edgeOffsets();
+  for(const l of S.lines) for(let k=0;k<l.path.length-1;k++) for(const p of crossPoints(S.stations[l.path[k]],S.stations[l.path[k+1]])) if(p[2]) drawBridge(p,true);
+  S.lines.forEach((l,li)=>{
+    const dim = S.selLine && S.selLine!==l;
+    ctx.globalAlpha = dim?0.3:1;
+    ctx.strokeStyle=l.color; ctx.lineWidth=7; ctx.lineCap="round"; ctx.lineJoin="round";
+    const dr=S.drag, n=l.path.length;
+    for(let k=0;k<n-1;k++){
+      const A=S.stations[l.path[k]], B=S.stations[l.path[k+1]]; const [ox,oy]=offsetFor(m,li,l.path[k],l.path[k+1]);
+      const [x1,y1]=W2S(A.x,A.y), [x2,y2]=W2S(B.x,B.y);
+      const cut = dr && dr.line===l && dr.mode==="extend" && dr.cut>0 && (dr.end==="head"? k<dr.cut : k>=n-1-dr.cut);
+      const ins = dr && dr.line===l && dr.mode==="insert" && dr.moved && k===dr.k;
+      if(cut||ins) ctx.globalAlpha=0.18;
+      ctx.beginPath(); ctx.moveTo(x1+ox,y1+oy); ctx.lineTo(x2+ox,y2+oy); ctx.stroke();
+      if(cut||ins) ctx.globalAlpha=dim?0.3:1;
+    }
+    // tiradores de los extremos (para alargar)
+    for(const end of ["head","tail"]){
+      const [hx,hy,ax,ay]=handlePos(l,end);
+      ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(hx,hy); ctx.stroke();
+      ctx.fillStyle=l.color; ctx.beginPath(); ctx.arc(hx,hy,7,0,7); ctx.fill();
+      ctx.fillStyle="#fffcf5"; ctx.beginPath(); ctx.arc(hx,hy,3,0,7); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  });
+  // puentes
+  for(const l of S.lines) for(let k=0;k<l.path.length-1;k++){
+    for(const p of crossPoints(S.stations[l.path[k]],S.stations[l.path[k+1]])) drawBridge(p);
+  }
+}
+function drawBridge(p,deck){
+  if(p[2] && !deck) return;
+  if(p[2]){ // puente sobre el mar: tablero a lo largo del tramo (se dibuja debajo de la línea)
+    const [x1,y1]=W2S(p[2][0],p[2][1]), [x2,y2]=W2S(p[3][0],p[3][1]);
+    ctx.save(); ctx.lineCap="butt"; ctx.strokeStyle="#6f5b3a"; ctx.lineWidth=15; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.strokeStyle="#fffcf5"; ctx.lineWidth=11; ctx.stroke();
+    ctx.setLineDash([2,6]); ctx.strokeStyle="#6f5b3a"; ctx.lineWidth=11; ctx.stroke(); ctx.restore();
+    return;
+  }
+  const [x,y]=W2S(p[0],p[1]);
+  ctx.fillStyle="#fffcf5"; ctx.strokeStyle="#6f5b3a"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.rect(x-8,y-5,16,10); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x-8,y); ctx.lineTo(x+8,y); ctx.stroke();
+}
+
+function drawBuses(){
+  const m=edgeOffsets();
+  S.lines.forEach((l,li)=>{
+    const dim = S.selLine && S.selLine!==l; ctx.globalAlpha=dim?0.35:1;
+    for(const b of l.buses){
+      const A=S.stations[l.path[b.from]], B=S.stations[l.path[b.to]]; if(!A||!B) continue;
+      const wx=A.x+(B.x-A.x)*b.t, wy=A.y+(B.y-A.y)*b.t; const [ox,oy]=offsetFor(m,li,l.path[b.from],l.path[b.to]);
+      const [x,y]=W2S(wx,wy); const ang=Math.atan2(B.y-A.y,B.x-A.x);
+      const cols=b.art?5:3, w=b.art?40:26, h=15;
+      ctx.save(); ctx.translate(x+ox,y+oy); ctx.rotate(ang);
+      ctx.fillStyle=BUS_COLOR; ctx.strokeStyle=l.color; ctx.lineWidth=2.5;
+      roundRect(-w/2,-h/2,w,h,4); ctx.fill(); ctx.stroke();
+      if(b.art){ ctx.strokeStyle="rgba(0,0,0,.25)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,-h/2+2); ctx.lineTo(0,h/2-2); ctx.stroke(); }
+      b.riders.forEach((p,k)=>{ const cx=-w/2+5+(k%cols)*((w-10)/(cols-1)), cy=k<cols?-3.4:3.4; drawIcon(ctx,p,cx,cy,6.5,"#2b2a28"); });
+      ctx.restore();
+    }
+    ctx.globalAlpha=1;
+  });
+}
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+function drawStations(){
+  const z=Math.max(0.72,Math.min(1,cam.s/0.9)), R=13*z;
+  // colocar rótulos sin que se pisen
+  const fs=10.5*Math.max(.88,z), boxes=[], lab={};
+  ctx.font="600 "+fs.toFixed(1)+"px system-ui,sans-serif";
+  for(const st of S.stations){ if(!st.active) continue; const [x,y]=W2S(st.x,st.y); boxes.push([x-R-2,y-R-2,x+R+2,y+R+2]); }
+  const hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  for(const st of S.stations){ if(!st.active) continue; const [x,y]=W2S(st.x,st.y); const w=ctx.measureText(st.name).width, h=fs+2;
+    const opts=[[x-w/2,y+R+3],[x-w/2,y-R-3-h],[x+R+5,y-h/2],[x-R-5-w,y-h/2],[x-w/2,y+R+3+h]];
+    let pick=opts[0]; for(const o of opts){ const b=[o[0],o[1],o[0]+w,o[1]+h]; if(!hit(b)){ pick=o; break; } }
+    boxes.push([pick[0],pick[1],pick[0]+w,pick[1]+h]); lab[st.i]=pick; }
+  for(const st of S.stations){ if(!st.active) continue;
+    const [x,y]=W2S(st.x,st.y);
+    const age=S.t-st.born, pop=age<0.6? 1+0.6*Math.sin(age/0.6*Math.PI):1;
+    // temporizador de saturación
+    if(st.over>0){
+      ctx.fillStyle="rgba(200,69,47,.15)"; ctx.beginPath(); ctx.arc(x,y,R+12,0,7); ctx.fill();
+      ctx.strokeStyle="#c8452f"; ctx.lineWidth=4; ctx.lineCap="butt";
+      ctx.beginPath(); ctx.arc(x,y,R+9,-Math.PI/2,-Math.PI/2+st.over*Math.PI*2); ctx.stroke();
+    }
+    ctx.fillStyle="#fffcf5"; ctx.strokeStyle="#2b2a28"; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.arc(x,y,R*pop,0,7); ctx.fill(); ctx.stroke();
+    drawIcon(ctx,st.type,x,y,15*z*pop,"#2b2a28");
+    // nombre
+    const lp=lab[st.i]; ctx.font="600 "+fs.toFixed(1)+"px system-ui,sans-serif"; ctx.textAlign="left"; ctx.textBaseline="top";
+    ctx.lineWidth=3; ctx.strokeStyle="rgba(244,236,220,.95)"; ctx.strokeText(st.name,lp[0],lp[1]+1);
+    ctx.fillStyle="#4a463f"; ctx.fillText(st.name,lp[0],lp[1]+1); ctx.textBaseline="alphabetic";
+    // pasajeros esperando
+    const n=st.waiting.length, perRow=6;
+    for(let k=0;k<Math.min(n,18);k++){
+      const sp=9*z, px=x+R+7+(k%perRow)*sp, py=y-R+2+Math.floor(k/perRow)*sp;
+      ctx.fillStyle="rgba(255,252,245,.85)"; ctx.beginPath(); ctx.arc(px,py,4.6*z,0,7); ctx.fill();
+      drawIcon(ctx,st.waiting[k],px,py,8*z,n>OVER_LIMIT?"#c8452f":"#2b2a28");
+    }
+    if(n>18){ ctx.fillStyle="#c8452f"; ctx.font="700 10px system-ui"; ctx.textAlign="left"; ctx.fillText("+"+(n-18),x+R+8,y-R+33); }
+  }
+  for(const p of S.pops){ const [x,y]=W2S(p.x,p.y); ctx.globalAlpha=1-p.t/0.8; ctx.fillStyle="#3f9c4a"; ctx.font="700 12px system-ui"; ctx.textAlign="center"; ctx.fillText("+1",x,y-20-p.t*25); ctx.globalAlpha=1; }
+}
+
+function drawDrag(){
+  const d=S.drag; if(!d) return;
+  if(d.mode==="insert"){
+    if(!d.moved) return;
+    const A=S.stations[d.line.path[d.k]], B=S.stations[d.line.path[d.k+1]];
+    const mid = d.ins!=null ? W2S(S.stations[d.ins].x,S.stations[d.ins].y) : [d.sx,d.sy];
+    ctx.strokeStyle=d.color; ctx.lineWidth=7; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.globalAlpha=.85;
+    ctx.beginPath(); ctx.moveTo(...W2S(A.x,A.y)); ctx.lineTo(mid[0],mid[1]); ctx.lineTo(...W2S(B.x,B.y)); ctx.stroke(); ctx.globalAlpha=1;
+    return;
+  }
+  const pts = d.mode==="new" ? d.path : [d.base,...d.ext];
+  ctx.strokeStyle=d.color; ctx.lineWidth=7; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.globalAlpha=.85;
+  ctx.beginPath(); pts.forEach((si,k)=>{ const [x,y]=W2S(S.stations[si].x,S.stations[si].y); k?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+  ctx.lineTo(d.sx,d.sy); ctx.stroke(); ctx.globalAlpha=1;
+  for(let k=0;k<pts.length-1;k++) for(const p of crossPoints(S.stations[pts[k]],S.stations[pts[k+1]])){ if(p[2]){ ctx.globalAlpha=.5; drawBridge(p,true); ctx.globalAlpha=1; } else drawBridge(p); }
+}
+
+function render(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  drawMap(); drawLines(); drawDrag(); drawBuses(); drawStations(); drawTut();
+}
+
+// ---------------------------------------------------------------
+//  Entrada (ratón y táctil)
+// ---------------------------------------------------------------
+function stationAt(sx,sy,r){
+  let best=null,bd=r;
+  for(const st of S.stations){ if(!st.active) continue; const [x,y]=W2S(st.x,st.y); const d=Math.hypot(x-sx,y-sy); if(d<bd){bd=d;best=st;} }
+  return best;
+}
+function handleAt(sx,sy,r){
+  let best=null,bd=r||20;
+  for(const l of S.lines) for(const end of ["head","tail"]){ const [hx,hy]=handlePos(l,end); const d=Math.hypot(hx-sx,hy-sy); if(d<bd){bd=d;best={line:l,end};} }
+  return best;
+}
+function segAt(sx,sy,r){
+  let best=null,bd=r;
+  for(const l of S.lines) for(let k=0;k<l.path.length-1;k++){
+    const [x1,y1]=W2S(S.stations[l.path[k]].x,S.stations[l.path[k]].y), [x2,y2]=W2S(S.stations[l.path[k+1]].x,S.stations[l.path[k+1]].y);
+    const dx=x2-x1, dy=y2-y1, L2=dx*dx+dy*dy||1; const u=Math.max(0,Math.min(1,((sx-x1)*dx+(sy-y1)*dy)/L2));
+    const d=Math.hypot(x1+u*dx-sx,y1+u*dy-sy); if(d<bd){bd=d;best={line:l,k};}
+  }
+  return best;
+}
+let activePointer=null;
+cv.addEventListener("pointerdown",e=>{
+  if(!S.running||S.modal||S.over) return;
+  if(activePointer!==null) return;
+  const sx=e.clientX, sy=e.clientY;
+  const h=handleAt(sx,sy, e.pointerType==="touch"?34:24);
+  if(h){
+    const p=h.line.path; const base=h.end==="head"?p[0]:p[p.length-1];
+    S.drag={mode:"extend", line:h.line, end:h.end, base, ext:[], cut:0, color:h.line.color, sx, sy};
+  } else {
+    const st=stationAt(sx,sy, e.pointerType==="touch"?30:22);
+    const sg=st?null:segAt(sx,sy, e.pointerType==="touch"?22:14);
+    if(sg){ S.drag={mode:"insert", line:sg.line, k:sg.k, ins:null, moved:false, color:sg.line.color, sx, sy, ox:sx, oy:sy}; }
+    else if(!st){ if(S.selLine){ S.selLine=null; rebuildUI(); } return; }
+    else if(S.selLine && S.selLine.path.includes(st.i)){ removeStop(S.selLine, st.i); return; }
+    else {
+    if(linesFree()<=0){ toast("No quedan líneas libres. Alarga una línea desde su extremo o bórrala."); return; }
+    if(busesFree()<=0){ toast("No quedan guaguas libres. Quita una guagua de otra línea."); return; }
+    S.drag={mode:"new", path:[st.i], color:freeColor(), sx, sy};
+    }
+  }
+  activePointer=e.pointerId; cv.setPointerCapture(e.pointerId); e.preventDefault();
+});
+cv.addEventListener("pointermove",e=>{
+  const d=S.drag; if(!d||e.pointerId!==activePointer) return;
+  d.sx=e.clientX; d.sy=e.clientY;
+  if(d.mode==="insert"){
+    if(Math.hypot(d.sx-d.ox,d.sy-d.oy)>8) d.moved=true;
+    const st=stationAt(d.sx,d.sy, e.pointerType==="touch"?26:18);
+    if(!st || d.line.path.includes(st.i)){ d.ins=null; return; }
+    const A=S.stations[d.line.path[d.k]], B=S.stations[d.line.path[d.k+1]];
+    const need=crossCount(A,st)+crossCount(st,B)-crossCount(A,B);
+    if(need>bridgesFree()){ if(d.ins!==st.i) toast("No te quedan puentes para cruzar el mar o el barranco."); d.ins=null; return; }
+    d.ins=st.i; return;
+  }
+  const st=stationAt(d.sx,d.sy, e.pointerType==="touch"?26:18); if(!st) return;
+  if(d.mode==="extend" && d.ext.length===0){
+    const P=d.end==="head"?d.line.path:d.line.path.slice().reverse();
+    if(st.i===P[d.cut+1] && P.length-d.cut>1){ d.cut++; d.base=P[d.cut]; if(P.length-d.cut===1) toast("Suelta para borrar la línea entera."); return; }
+    if(d.cut>0 && st.i===P[d.cut-1]){ d.cut--; d.base=P[d.cut]; return; }
+  }
+  const seq = d.mode==="new" ? d.path : [d.base,...d.ext];
+  const last=seq[seq.length-1];
+  if(st.i===last) return;
+  if(seq.length>=2 && st.i===seq[seq.length-2]){ seq.pop(); if(d.mode==="extend") d.ext.pop(); return; }
+  if(seq.includes(st.i)) return;
+  if(d.mode==="extend"){ const P=d.end==="head"?d.line.path:d.line.path.slice().reverse(); if(P.slice(d.cut).includes(st.i)) return; }
+  // puentes
+  const need=crossCount(S.stations[last],st);
+  if(need>0){
+    let pending=0; for(let k=0;k<seq.length-1;k++) pending+=crossCount(S.stations[seq[k]],S.stations[seq[k+1]]);
+    if(bridgesFree()-pending<need){ toast("No te quedan puentes para cruzar el mar o el barranco."); return; }
+  }
+  if(d.mode==="new") d.path.push(st.i); else d.ext.push(st.i);
+});
+function endDrag(e){
+  const d=S.drag; if(!d||e.pointerId!==activePointer) return;
+  activePointer=null; S.drag=null;
+  if(d.mode==="new"){ if(d.path.length>=2) createLine(d.path); return; }
+  if(d.mode==="insert"){
+    const l=d.line;
+    if(d.ins!=null){
+      const k=d.k; l.path.splice(k+1,0,d.ins);
+      for(const b of l.buses){
+        const lo=Math.min(b.from,b.to), hi=Math.max(b.from,b.to);
+        if(lo===k && hi===k+1){ if(b.from===k){ b.to=k+1; } else { b.from=k+2; b.to=k+1; b.t=0; } }
+        else { if(b.from>k) b.from++; if(b.to>k) b.to++; }
+      }
+      S.dirty=true; rebuildUI();
+    } else if(!d.moved){ S.selLine = S.selLine===l?null:l; rebuildUI(); }
+    return;
+  }
+  if(d.mode==="extend" && d.cut>0 && d.line.path.length-d.cut<2){ deleteLine(d.line); return; }
+  if(d.mode==="extend" && d.cut>0){
+    const l=d.line, n=l.path.length, c=d.cut;
+    if(d.end==="tail"){
+      for(const b of l.buses) if(Math.max(b.from,b.to)>n-1-c){ dropRiders(b,l); b.from=n-1-c; b.to=n-2-c; b.t=0; }
+      l.path.splice(n-c,c);
+    } else {
+      for(const b of l.buses){ if(Math.min(b.from,b.to)<c){ dropRiders(b,l); b.from=c; b.to=c+1; b.t=0; } b.from-=c; b.to-=c; }
+      l.path.splice(0,c);
+    }
+    S.dirty=true;
+  }
+  if(d.ext.length){
+    const l=d.line;
+    if(d.end==="tail") l.path.push(...d.ext);
+    else { const pre=d.ext.slice().reverse(); l.path.unshift(...pre); for(const b of l.buses){ b.from+=pre.length; b.to+=pre.length; } }
+    S.dirty=true;
+  }
+  rebuildUI();
+}
+cv.addEventListener("pointerup",endDrag);
+cv.addEventListener("pointercancel",endDrag);
+
+// ---------------------------------------------------------------
+//  Interfaz HTML
+// ---------------------------------------------------------------
+const $=id=>document.getElementById(id);
+function updateScore(){ $("scoreN").textContent=S.score; $("scoreL").textContent=S.score===1?" pasajero":" pasajeros"; }
+function updateClock(){
+  const day=Math.floor(S.t/DAY_SEC); const w=Math.floor(day/7)+1;
+  $("clockT").textContent="Semana "+w+" · "+DAYS[day%7];
+  $("weekBar").style.width=(((S.t/DAY_SEC)%7)/7*100).toFixed(1)+"%";
+}
+function rebuildUI(){
+  const ch=$("chips"); ch.innerHTML="";
+  for(let k=0;k<S.linesTotal;k++){
+    const l=S.lines[k]; const b=document.createElement("button");
+    b.className="chip"+(l?"":" empty")+(l&&S.selLine===l?" sel":"");
+    if(l){ b.style.background=l.color; b.textContent=l.buses.length; b.title="Línea: toca para gestionarla";
+      b.onclick=()=>{ S.selLine = S.selLine===l?null:l; rebuildUI(); };
+    } else { b.textContent="+"; b.onclick=()=>toast("Arrastra entre paradas para crear una línea."); }
+    ch.appendChild(b);
+  }
+  $("res").innerHTML=
+    `<span class="pill" title="Guaguas libres">Guaguas ${busesFree()}</span>`+
+    `<span class="pill" title="Puentes libres">Puentes ${bridgesFree()}</span>`+
+    (S.artStock?`<span class="pill">Articuladas ${S.artStock}</span>`:"");
+  const m=$("lineMenu");
+  if(S.selLine && S.lines.includes(S.selLine)){
+    const l=S.selLine; m.className="show";
+    m.innerHTML=`<div class="t">Línea con ${l.path.length} paradas · ${l.buses.length} guagua${l.buses.length>1?"s":""}<br>Toca una de sus paradas para quitarla</div>`;
+    const mk=(txt,cls,fn,dis)=>{ const b=document.createElement("button"); b.className="btn "+cls; b.textContent=txt; b.disabled=!!dis; b.onclick=fn; m.appendChild(b); };
+    mk("+ Guagua","",()=>addBus(l), busesFree()<=0);
+    mk("− Guagua","alt",()=>removeBus(l), l.buses.length<=1);
+    mk("Articular","alt",()=>articulate(l), S.artStock<=0 || !l.buses.some(b=>!b.art));
+    mk("Borrar línea","warn",()=>deleteLine(l));
+  } else { m.className=""; S.selLine=null; }
+  updateScore();
+}
+let toastT=0;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2200); }
+
+const UPGRADES = {
+  linea:{t:"Nueva línea", d:"Un color más para trazar", f:()=>S.linesTotal++, ok:()=>S.linesTotal<LINE_COLORS.length},
+  guagua:{t:"Guagua extra", d:"Asígnala desde el color de una línea", f:()=>S.busesTotal++, ok:()=>true},
+  puente:{t:"Puente extra", d:"Cruza el mar o el Guiniguada", f:()=>S.bridgesTotal++, ok:()=>true},
+  articulada:{t:"Guagua articulada", d:"Una guagua pasa de 6 a 10 plazas", f:()=>S.artStock++, ok:()=>true},
+};
+function showUpgrade(week){
+  S.modal=true; $("upTitle").textContent="Fin de la semana "+week;
+  const keys=Object.keys(UPGRADES).filter(k=>UPGRADES[k].ok()).sort(()=>Math.random()-.5).slice(0,2);
+  const o=$("opts"); o.innerHTML="";
+  for(const k of keys){ const u=UPGRADES[k]; const b=document.createElement("button"); b.className="opt";
+    b.innerHTML=`<b>${u.t}</b><small>${u.d}</small>`;
+    b.onclick=()=>{ u.f(); S.modal=false; $("upScr").classList.remove("show"); rebuildUI();
+      if(k==="articulada") toast("Toca el color de una línea y pulsa «Articular».");
+      if(k==="guagua") toast("Toca el color de una línea y pulsa «+ Guagua».");
+      last=performance.now(); };
+    o.appendChild(b); }
+  $("upScr").classList.add("show");
+}
+// récord local (solo en este navegador, sin cuentas)
+const RECORD_KEY="hbt-red-guagua-record";
+function getRecord(){ try{ return +localStorage.getItem(RECORD_KEY)||0; }catch(e){ return 0; } }
+function setRecord(n){ try{ localStorage.setItem(RECORD_KEY,String(n)); }catch(e){} }
+function showRecordIni(){ const r=getRecord(), el=$("recordIni"); if(r>0){ el.textContent="Tu récord: "+r+" pasajeros"; el.hidden=false; } }
+showRecordIni();
+function gameOver(st){
+  S.over=true; S.running=false; S.selLine=null; rebuildUI();
+  const w=Math.floor(S.t/DAY_SEC/7)+1;
+  const prev=getRecord(), nuevo=S.score>prev; if(nuevo) setRecord(S.score);
+  const rec = nuevo && prev>0 ? `<br><b>¡Nuevo récord!</b> (antes ${prev})` : (!nuevo && prev>0 ? `<br>Tu récord: ${prev}` : "");
+  $("overTxt").innerHTML=`La parada de <b>${st.name}</b> se llenó de gente.<br><br>Pasajeros llevados: <b style="font-size:22px">${S.score}</b><br>Aguantaste hasta la semana ${w}.${rec}`;
+  $("overScr").classList.add("show");
+  if(window.hbtMedir) window.hbtMedir("juego_fin",{juego:"red-guagua",resultado:"semana-"+w});
+}
+function setPause(p){ if(!S.running) return; S.paused=p; $("pauseScr").classList.toggle("show",p); document.body.classList.toggle("isPaused",p); last=performance.now(); }
+$("pauseBtn").onclick=()=>setPause(!S.paused);
+$("resumeBtn").onclick=()=>setPause(false);
+$("playBtn").onclick=()=>{ $("startScr").classList.remove("show"); newGame(); S.running=true; last=performance.now(); if(!TUT.done) tutStart(); else toast("Arrastra desde una parada hasta otra para crear tu primera línea."); };
+$("againBtn").onclick=()=>{ $("overScr").classList.remove("show"); newGame(); S.running=true; last=performance.now(); if(window.hbtMedir) window.hbtMedir("juego_empieza",{juego:"red-guagua",modo:"libre"}); };
+addEventListener("keydown",e=>{ if(e.key===" "||e.key==="p"){ setPause(!S.paused); e.preventDefault(); } });
+
+// leyenda de símbolos
+(function(){
+  const L=$("legend");
+  for(const T of TYPES){ const d=document.createElement("div"); const c=document.createElement("canvas"); const dpr=window.devicePixelRatio||1;
+    c.width=26*dpr; c.height=26*dpr; const x=c.getContext("2d"); x.scale(dpr,dpr);
+    x.fillStyle="#fffcf5"; x.strokeStyle="#2b2a28"; x.lineWidth=2; x.beginPath(); x.arc(13,13,11,0,7); x.fill(); x.stroke();
+    drawIcon(x,T,13,13,13,"#2b2a28");
+    d.appendChild(c); d.appendChild(document.createTextNode(TYPE_NAME[T])); L.appendChild(d); }
+})();
+
+// ---------------------------------------------------------------
+let last=performance.now();
+// ---------------------------------------------------------------
+//  Minitutorial
+// ---------------------------------------------------------------
+const TUT={on:false,done:false,step:0,t0:0};
+try{ TUT.done = localStorage.getItem("hbt-red-guagua-tut")==="1"; }catch(e){}
+const TUT_STEPS=[
+  {t:"Traza tu primera línea: pon el dedo en una parada y arrástralo hasta otra. Puedes encadenar varias paradas sin soltar.", wait:()=>S.lines.length>0, btn:null},
+  {t:"Cada parada tiene un símbolo: playa, compras, hospital o universidad. Los pasajeros esperan con el símbolo del sitio al que van, y la guagua los lleva a una parada con ese símbolo.", btn:"Siguiente"},
+  {t:"Ahora prueba a desviar la línea: coge un tramo por el medio y arrástralo hasta otra parada.", wait:()=>S.lines.some(l=>l.path.length>=3), btn:"Siguiente", hint:"seg"},
+  {t:"Para recortar, tira del círculo del extremo hacia atrás, pasando por encima de las paradas que sobran. Si tocas la línea, se abre su menú para borrarla o añadir guaguas.", btn:"Siguiente", hint:"handle"},
+  {t:"Cruzar el mar o el Guiniguada gasta un puente, y tienes pocos. Si una parada se llena, sale un reloj rojo: si se completa, se acaba la partida. Con la pausa (II) el tiempo se para y puedes editar las líneas con calma.", btn:"¡A jugar!"},
+];
+function tutStart(){ TUT.on=true; TUT.step=0; $("tut").classList.add("show"); tutShow(); }
+function tutEnd(){ TUT.on=false; TUT.done=true; try{ localStorage.setItem("hbt-red-guagua-tut","1"); }catch(e){} $("tut").classList.remove("show"); last=performance.now(); }
+function tutShow(){
+  const st=TUT_STEPS[TUT.step]; TUT.t0=performance.now();
+  $("tutStep").textContent="Tutorial · "+(TUT.step+1)+" de "+TUT_STEPS.length;
+  $("tutTxt").textContent=st.t;
+  const nb=$("tutNext"); nb.style.display=st.btn?"":"none"; nb.textContent=st.btn||"";
+}
+function tutNext(){ TUT.step++; if(TUT.step>=TUT_STEPS.length) tutEnd(); else tutShow(); }
+function tutTick(){ const st=TUT_STEPS[TUT.step]; if(st.wait && st.wait() && !S.drag) tutNext(); }
+$("tutNext").onclick=tutNext; $("tutSkip").onclick=tutEnd;
+function drawTut(){
+  if(!TUT.on) return;
+  const ph=(performance.now()/1000)%1.2/1.2, st=TUT_STEPS[TUT.step];
+  ctx.save(); ctx.strokeStyle="rgba(232,182,20,"+(1-ph)+")"; ctx.lineWidth=4;
+  if(TUT.step===0){ for(const s of S.stations){ if(!s.active) continue; const [x,y]=W2S(s.x,s.y); ctx.beginPath(); ctx.arc(x,y,16+ph*18,0,7); ctx.stroke(); } }
+  else if(st.hint==="seg" && S.lines[0]){ const l=S.lines[0], A=S.stations[l.path[0]], B=S.stations[l.path[1]];
+    const [x1,y1]=W2S(A.x,A.y), [x2,y2]=W2S(B.x,B.y); ctx.beginPath(); ctx.arc((x1+x2)/2,(y1+y2)/2,12+ph*16,0,7); ctx.stroke(); }
+  else if(st.hint==="handle" && S.lines[0]){ for(const end of ["head","tail"]){ const [hx,hy]=handlePos(S.lines[0],end); ctx.beginPath(); ctx.arc(hx,hy,10+ph*16,0,7); ctx.stroke(); } }
+  ctx.restore();
+}
+function frame(now){
+  let dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(S){
+    if(S.running && !S.paused && !S.modal && !S.over && !TUT.on) update(dt);
+    if(TUT.on) tutTick();
+    updateCam(dt); render();
+  } else { ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle="#b9dbe4"; ctx.fillRect(0,0,VW,VH); }
+  requestAnimationFrame(frame);
+}
+newGame(); // mapa de fondo tras la pantalla de inicio
+requestAnimationFrame(frame);
+</script>
+<script defer src="../../assets/medicion.js?v=a18fa58b6b"></script>
+</body>
+</html>
