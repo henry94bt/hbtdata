@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Imágenes para compartir (1200×630) de /datos/: assets/og-datos.png, og-gasolina.png y og-gasolina-<isla>.png.
 
-    python3 _taller/datos/og.py
+    python3 _taller/datos/og.py [og-gasolina.png ...]   # sin nombres, todas
 
 No llevan precios (se harían viejas): solo la pregunta y la isla. Se rehacen a mano si cambia el diseño.
 Necesita Playwright con Chromium.
@@ -42,7 +42,7 @@ def silueta(islas, resaltar=None):
     return f'<svg viewBox="0 0 {w:.4f} {h:.4f}" class="islas">{caminos}</svg>'
 
 
-def html(titulo, subtitulo, ruta, islas, resaltar=None):
+def html(titulo, subtitulo, ruta, islas, resaltar=None, origen="Datos del Ministerio · cada día"):
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../assets/fuentes/fuentes.css"><style>
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -63,7 +63,7 @@ p.s{{font-size:23px;color:rgba(247,243,236,.75);max-width:30ch;line-height:1.4}}
 <span class="firma">{VOLCAN}<span class="mono">hbt<b>data</b> / datos</span></span>
 <h1>{escape(titulo)}</h1>
 <p class="s">{escape(subtitulo)}</p>
-<div class="abajo"><span class="mono">Datos del Ministerio · cada día</span><span class="mono"><b>hbtdata.es</b>/{escape(ruta)}</span></div>
+<div class="abajo"><span class="mono">{escape(origen)}</span><span class="mono"><b>hbtdata.es</b>/{escape(ruta)}</span></div>
 </div></body></html>"""
 
 
@@ -77,6 +77,10 @@ def main():
     ] + [(f"og-gasolina-{s}.png", html(f"¿Dónde está la gasolina más barata {DE_ISLA[s]}?",
                                        "Ranking de gasolineras, mapa y evolución, actualizado cada mañana.",
                                        f"datos/gasolina/{s}", [s], s)) for s, _ in ISLAS]
+    piezas.append(("og-vivienda-vacacional.png", html("¿Dónde crece la vivienda vacacional?", "Busca tu municipio y mira qué cambió en un año.",
+                                                      "datos/vivienda-vacacional", todas, origen="Datos del ISTAC")))
+    if sys.argv[1:]:  # solo las imágenes pedidas
+        piezas = [p for p in piezas if p[0] in sys.argv[1:]]
     tmp = AQUI / "og-tmp.html"
     with sync_playwright() as p:
         nav = p.chromium.launch()

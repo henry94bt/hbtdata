@@ -44,6 +44,7 @@ https://hbtdata.es/datos/ · Preguntas de Canarias respondidas con datos públic
 - **¿Dónde está la gasolina más barata de La Palma?** https://hbtdata.es/datos/gasolina/la-palma/
 - **¿Dónde está la gasolina más barata de El Hierro?** https://hbtdata.es/datos/gasolina/el-hierro/
 - Datos abiertos (CSV): https://hbtdata.es/datos/gasolina/precios.csv (precios del día por gasolinera) y https://hbtdata.es/datos/gasolina/historico.csv (mediana diaria por isla y combustible)
+- **¿Dónde crece la vivienda vacacional en Canarias?** https://hbtdata.es/datos/vivienda-vacacional/ (viviendas e ingreso por vivienda en islas y municipios, con datos del ISTAC; CSV: https://hbtdata.es/datos/vivienda-vacacional/h2_donde_crece.csv)
 
 ## Juegos
 
@@ -53,7 +54,7 @@ https://hbtdata.es/juegos/ · Juegos cortos con datos oficiales de Canarias, sin
 - **¿Más o menos?** (https://hbtdata.es/juegos/mas-o-menos/): racha con los 88 municipios de Canarias, ¿más o menos habitantes? (Padrón del INE).
 - **Canarismos** (https://hbtdata.es/juegos/canarismos/): elegir el significado de palabras canarias, comprobadas en el Diccionario básico de canarismos de la Academia Canaria de la Lengua.
 - **¿Cuánto crees?** (https://hbtdata.es/juegos/cuanto-crees/): adivinar con un deslizador cifras oficiales de Canarias (turistas, ganado, coches, nacimientos, pasajeros…) del ISTAC y del INE; puntúa la cercanía.
-- **Red Guagua** (https://hbtdata.es/juegos/red-guagua/): juego de estrategia para trazar líneas de guagua entre paradas reales de Las Palmas de Gran Canaria y llevar a cada pasajero a su destino (playa, centro, hospital o universidad) sin que se llene ninguna parada. Partida sin fin, sin reto diario.
+- **¿Y la guagua?** (https://hbtdata.es/juegos/red-guagua/): juego de estrategia para trazar líneas de guagua entre paradas reales de Las Palmas de Gran Canaria y llevar a cada pasajero a su destino (playa, centro, hospital o universidad) sin que se llene ninguna parada. Partida sin fin, sin reto diario.
 - Cada juego tiene un reto del día igual para todos, con ranking diario y semanal por alias (sin cuentas ni correo).
 
 ## Recursos de Claude

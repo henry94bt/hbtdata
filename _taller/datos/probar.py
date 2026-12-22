@@ -20,7 +20,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import ISLAS  # noqa: E402
 
-PAGINAS = ["datos/", "datos/gasolina/"] + [f"datos/gasolina/{s}/" for s, _ in ISLAS]
+PAGINAS = ["datos/", "datos/gasolina/"] + [f"datos/gasolina/{s}/" for s, _ in ISLAS] + ["datos/vivienda-vacacional/"]
 TAMANOS = {"movil": (360, 800), "escritorio": (1366, 900)}
 
 

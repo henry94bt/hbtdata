@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import fuente_gasolina as fg  # noqa: E402
+import vivienda  # noqa: E402
 from comun import (DE_ISLA, ISLAS, MESES, NOMBRE_ISLA, ahora, centimos, enumera, fecha_con_dia,  # noqa: E402
                    fecha_corta, fecha_larga, precio)
 from graficos import lineas, mapa, puntos  # noqa: E402
@@ -544,7 +545,8 @@ def pagina_datos(estaciones, fecha):
                 f'({precio(med[barata])}). Las siete islas comparadas, con su evolución desde abril.</p>'
                 f'<div class="pie"><span class="mono">Ver la comparación</span><svg class="ico trazo"><use href="#i-flecha"/></svg></div></li>'
                 + "".join(tarjeta_isla(s, por_isla[s], raiz) for s, _ in ISLAS))
-    paginas = [("¿En qué isla está más barata la gasolina?", f"{DOMINIO}/datos/gasolina/")] + \
+    paginas = [(vivienda.PREGUNTA, f"{DOMINIO}/{vivienda.RUTA}"),
+               ("¿En qué isla está más barata la gasolina?", f"{DOMINIO}/datos/gasolina/")] + \
               [(f"¿Dónde está la gasolina más barata {DE_ISLA[s]}?", f"{DOMINIO}/datos/gasolina/{s}/") for s, _ in ISLAS]
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": f"{url}#coleccion", "url": url, "name": titulo, "description": descripcion,
@@ -574,6 +576,13 @@ def pagina_datos(estaciones, fecha):
     </div>
   </section>
 
+  <section>
+    <div class="envuelve">
+      <div class="cabeza-seccion"><p class="mono"><b>//</b> Vivienda</p><h2>¿Qué pasa con la vivienda vacacional?</h2></div>
+      <ul class="rejilla-tarjetas">{vivienda.tarjeta(raiz)}</ul>
+    </div>
+  </section>
+
   <section class="panel">
     <div class="envuelve">
       <div class="cabeza-seccion"><p class="mono"><b>//</b> Cómo leer estos datos</p><h2>Tres reglas que se cumplen en todas las páginas.</h2></div>
@@ -593,14 +602,14 @@ def pagina_datos(estaciones, fecha):
 # ---------- sitemap y llms.txt ----------
 
 def urls_datos():
-    return ["datos/", "datos/gasolina/"] + [f"datos/gasolina/{s}/" for s, _ in ISLAS]
+    return ["datos/", "datos/gasolina/"] + [f"datos/gasolina/{s}/" for s, _ in ISLAS] + [vivienda.RUTA]
 
 
 def actualiza_sitemap(dia):
     ruta = RAIZ / "sitemap.xml"
     xml = ruta.read_text(encoding="utf-8")
     xml = re.sub(r"\s*<!-- datos -->.*?<!-- /datos -->", "", xml, flags=re.S)
-    urls = "\n".join(f"  <url>\n    <loc>{DOMINIO}/{u}</loc>\n    <lastmod>{dia}</lastmod>\n  </url>" for u in urls_datos())
+    urls = "\n".join(f"  <url>\n    <loc>{DOMINIO}/{u}</loc>\n    <lastmod>{vivienda.actualizado() if u == vivienda.RUTA else dia}</lastmod>\n  </url>" for u in urls_datos())
     bloque = f"\n  <!-- datos -->\n{urls}\n  <!-- /datos -->"
     if "<!-- recursos -->" in xml:
         xml = xml.replace("\n  <!-- recursos -->", bloque + "\n  <!-- recursos -->", 1)
@@ -622,6 +631,7 @@ def actualiza_llms():
         f"- **¿En qué isla está más barata la gasolina?** {DOMINIO}/datos/gasolina/\n{islas}\n"
         f"- Datos abiertos (CSV): {DOMINIO}/datos/gasolina/precios.csv (precios del día por gasolinera) y "
         f"{DOMINIO}/datos/gasolina/historico.csv (mediana diaria por isla y combustible)\n"
+        + vivienda.linea_llms()
     )
     txt = txt.replace("## Juegos", bloque + "\n## Juegos", 1) if "\n## Juegos" in txt else txt.rstrip() + "\n\n" + bloque
     ruta.write_text(re.sub(r"\n{3,}", "\n\n", txt), encoding="utf-8")
@@ -662,6 +672,7 @@ def main():
             sys.exit(f"No hay gasolineras de {NOMBRE_ISLA[s]}: algo raro pasa con la fuente. No se publica.")
         escribe(GASOLINA / s / "index.html", pagina_isla(s, estaciones, historico, fecha))
     escribe(GASOLINA / "index.html", pagina_gasolina(estaciones, historico, fecha))
+    vivienda.genera()
     escribe(DATOS / "index.html", pagina_datos(estaciones, fecha))
     actualiza_sitemap(fecha.date().isoformat())
     actualiza_llms()
