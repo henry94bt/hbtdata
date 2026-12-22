@@ -113,6 +113,40 @@
   #tut .tstep{font-size:12px;color:var(--suave);font-weight:600}
   #tut p{margin:6px 0 10px;font-size:15px;line-height:1.4;color:#2b2a28}
   #tut .tbtns{display:flex;gap:8px;justify-content:flex-end}
+  /* ranking y diálogo del alias (lo crea assets/juegos/ranking.js) */
+  .enlace{background:none;color:var(--suave);text-decoration:underline;font-size:14px;padding:6px}
+  .pildora{background:#e9e0cc;color:var(--tinta);border-radius:10px;padding:11px 16px;font-size:15px}
+  .pildora.llena{background:var(--tinta);color:#fff}
+  .pildora:disabled{opacity:.45}
+  .rk{margin-top:16px;text-align:left}
+  .rk .msg{margin:0 0 10px;text-align:center;font-size:15px}
+  .rk .entra{display:block;margin:0 auto 12px}
+  .rk [hidden]{display:none}
+  .pest{display:flex;gap:4px;background:#efe6d3;border-radius:10px;padding:4px}
+  .pest button{flex:1;background:none;border-radius:7px;padding:9px 6px;font-size:14px;color:#5f594e}
+  .pest button[aria-selected=true]{background:#fffcf5;color:var(--tinta);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .rk ol{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+  .rk li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:6px;padding:7px 8px;border-bottom:1px solid #eee4d0}
+  .rk li span:nth-child(1){color:#6b6458;font-variant-numeric:tabular-nums}
+  .rk li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rk li span:nth-child(3){font-weight:700;font-variant-numeric:tabular-nums}
+  .rk li.yo{background:#fdeeb9;border-radius:8px;border-color:transparent}
+  .rk li.vacio{display:block;text-align:center;color:#6b6458;border:none;padding:14px 8px}
+  .rk .pie{margin:8px 0 0;font-size:13px;color:#6b6458;text-align:center}
+  .rk .linea-jugador{margin:4px 0 0;font-size:13px;color:#6b6458;text-align:center}
+  .rk .linea-jugador .enlace{font-size:13px}
+  .dialogo-alias{margin:auto;width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto;background:#fffcf5;color:var(--tinta);border:none;border-radius:18px;padding:22px 20px}
+  .dialogo-alias::backdrop{background:rgba(43,42,40,.5)}
+  .dialogo-alias h2{margin:6px 0 8px;font-size:21px;line-height:1.25}
+  .dialogo-alias .mono{margin:0;font-size:12px;color:#6b6458}
+  .dialogo-alias .nota-dlg{margin:0;font-size:14px;line-height:1.4;color:#4a463f}
+  .dialogo-alias .campo input{width:100%;margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid #b9af9c;background:#fff;color:var(--tinta);font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
+  .dialogo-alias .error-dlg{margin:8px 0 0;min-height:1.3em;font-size:14px;color:#b0341f}
+  .dialogo-alias .botones-dlg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .dialogo-alias .botones-dlg .pildora{flex:1 1 auto}
+  .dialogo-alias .codigo{margin:14px 0 4px;padding:12px;border:1px dashed #b9af9c;border-radius:10px;background:#f4ecdc;text-align:center;font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:.05em;-webkit-user-select:all;user-select:all}
+  .dialogo-alias .aviso-copia{margin:4px 0;font-size:13px;color:#4a463f}
+  .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:480px){ #res{font-size:11px} .chip{width:27px;height:27px} #clock .bar{display:none} #top{gap:6px;padding:0 8px} .pill{padding:6px 10px} }
   @media (max-width:370px){ #scoreL{display:none} }
 </style>
@@ -144,8 +178,13 @@
     <div class="legend" id="legend"></div>
     <button class="big" id="playBtn" data-accion="empezar">Jugar</button>
     <p class="record" id="recordIni" hidden></p>
+    <button class="enlace" id="rankBtn" hidden>Ver el ranking</button>
     <a class="volver" href="../">← Volver a los juegos</a>
   </div>
+</div>
+
+<div class="overlay" id="rankScr">
+  <div class="card"><h2>Ranking</h2><div class="rk" id="rkIni"></div><button class="big" id="rankX" style="margin-top:14px">Volver</button></div>
 </div>
 
 <div class="overlay" id="pauseScr">
@@ -153,18 +192,21 @@
 </div>
 
 <div class="overlay" id="upScr">
-  <div class="card"><h2 id="upTitle">Fin de la semana</h2><p>Elige una mejora para tu red:</p><div class="opts" id="opts"></div></div>
+  <div class="card"><h2 id="upTitle">Fin de la semana</h2><p>Elige una mejora para tus líneas:</p><div class="opts" id="opts"></div></div>
 </div>
 
 <div class="overlay" id="overScr">
   <div class="card">
-    <h2>La red colapsó</h2>
+    <h2>¡Se te llenó la parada!</h2>
     <p id="overTxt"></p>
     <button class="big" id="againBtn">Reiniciar</button>
+    <div class="rk" id="rkFin"></div>
     <a class="volver" href="../">← Volver a los juegos</a>
   </div>
 </div>
 
+<script src="../../assets/juegos/comun.js?v=565bb59188"></script>
+<script src="../../assets/juegos/ranking.js?v=aff920e05b"></script>
 <script>
 "use strict";
 // ---------------------------------------------------------------
@@ -839,21 +881,83 @@ function getRecord(){ try{ return +localStorage.getItem(RECORD_KEY)||0; }catch(e
 function setRecord(n){ try{ localStorage.setItem(RECORD_KEY,String(n)); }catch(e){} }
 function showRecordIni(){ const r=getRecord(), el=$("recordIni"); if(r>0){ el.textContent="Tu récord: "+r+" pasajeros"; el.hidden=false; } }
 showRecordIni();
+// ---------------------------------------------------------------
+//  Ranking: tu mejor partida de la semana y la de siempre (/api/record). Si el servidor falla, se juega igual.
+// ---------------------------------------------------------------
+const JUEGO="red-guagua", R=window.Ranking||null;
+const pasajeros=n=>n+(n===1?" pasajero":" pasajeros");
+function empieza(){
+  newGame(); S.running=true; last=performance.now();
+  const g=S; g.token=null;
+  g.firma = R ? R.api("record?juego="+JUEGO+"&empieza=1").then(r=>{ g.token=r.token; },()=>{}) : Promise.resolve();
+}
+// Tabla con dos pestañas. datos = lo que devuelve /api/record
+let rkPeriodo="semana";
+function pintaRanking(nodo,datos){
+  nodo.innerHTML='<div class="pest" role="tablist"><button type="button" role="tab" data-p="semana">Esta semana</button><button type="button" role="tab" data-p="siempre">De siempre</button></div><ol></ol><p class="pie"></p>';
+  const ol=nodo.querySelector("ol"), pie=nodo.querySelector(".pie");
+  const fila=f=>{ const li=document.createElement("li"); if(f.yo) li.className="yo";
+    for(const t of [f.tope?"…":f.puesto+"º", f.alias+(f.yo?" (tú)":""), f.puntos]){ const s=document.createElement("span"); s.textContent=t; li.appendChild(s); } return li; };
+  const ver=p=>{ rkPeriodo=p; const r=datos[p];
+    for(const b of nodo.querySelectorAll("[data-p]")) b.setAttribute("aria-selected",String(b.dataset.p===p));
+    ol.innerHTML=""; if(!r.top.length) ol.innerHTML='<li class="vacio">Todavía no hay nadie. Estrena tú la tabla.</li>';
+    for(const f of r.top) ol.appendChild(fila(f));
+    if(r.yo && !r.top.some(f=>f.yo)) ol.appendChild(fila(Object.assign({},r.yo,{yo:true})));
+    pie.textContent=p==="semana" ? "Pasajeros en tu mejor partida. Se reinicia el domingo a medianoche." : "Pasajeros en tu mejor partida. Esta tabla no se borra."; };
+  for(const b of nodo.querySelectorAll("[data-p]")) b.onclick=()=>ver(b.dataset.p);
+  ver(rkPeriodo);
+  if(R.jugador()) nodo.appendChild(R.lineaJugador(true));
+}
+// «Vas 3º esta semana, a 5 pasajeros de Ana»
+function pique(r,cuando){
+  const y=r.yo; if(!y) return "";
+  if(y.puesto===1) return "Vas en cabeza "+cuando;
+  const d=r.top[y.puesto-2], dif=d?d.puntos-y.puntos:0;
+  return "Vas "+(y.tope?"más allá del "+(y.puesto-1):y.puesto+"º")+" "+cuando+(d?(dif>0?", a "+pasajeros(dif)+" de ":", con los mismos que ")+d.alias:"");
+}
+function cierraRanking(g){
+  const caja=$("rkFin"); caja.innerHTML=""; if(!R||g.score<1) return;
+  const msg=document.createElement("p"), bot=document.createElement("button"), tabla=document.createElement("div");
+  msg.className="msg"; msg.setAttribute("role","status"); bot.type="button"; bot.className="pildora llena entra"; bot.hidden=true;
+  caja.append(msg,bot,tabla);
+  const boton=(t,f)=>{ bot.textContent=t; bot.onclick=f; bot.hidden=false; };
+  const mira=()=>R.api("record?juego="+JUEGO).then(r=>{ if(S===g) pintaRanking(tabla,r); return r; });
+  const guarda=()=>{ bot.hidden=true; msg.textContent="Guardando tu partida…";
+    R.asegura().then(()=>R.api("record",{metodo:"POST",cuerpo:{juego:JUEGO,token:g.token,puntos:g.score,segundos:g.t},espera:20000})).then(r=>{
+      if(S!==g) return;
+      msg.textContent=pique(r.semana,"esta semana")+". "+pique(r.siempre,"en la de siempre")+"."; pintaRanking(tabla,r);
+    }).catch(e=>{ if(S!==g) return;
+      if(e.message==="cancelado"){ msg.textContent="Sin alias no sales en el ranking."; boton("Entrar en el ranking",guarda); }
+      else if(e.temporal){ msg.textContent="No se pudo guardar ahora mismo."; boton("Reintentar",guarda); }
+      else msg.textContent=e.message; }); };
+  g.firma.then(()=>{ if(S!==g) return;
+    if(!g.token){ msg.textContent="No había conexión al empezar, así que esta partida no entra en el ranking."; mira().catch(()=>{}); return; }
+    if(R.jugador()) return guarda();
+    msg.textContent="¿Quieres salir en el ranking? Solo hace falta un alias, sin registro."; boton("Entrar en el ranking",guarda);
+    mira().then(r=>{ if(S!==g||bot.hidden) return; const t=r.semana.top, p=t.filter(f=>f.puntos>=g.score).length+1;
+      if(p<=10) msg.textContent="Con "+pasajeros(g.score)+" entrarías "+p+"º esta semana. Solo hace falta un alias, sin registro."; }).catch(()=>{});
+  });
+}
+if(R){ $("rankBtn").hidden=false;
+  $("rankBtn").onclick=()=>{ const n=$("rkIni"); $("startScr").classList.remove("show"); $("rankScr").classList.add("show"); n.innerHTML='<p class="msg">Cargando…</p>';
+    R.api("record?juego="+JUEGO).then(r=>pintaRanking(n,r)).catch(e=>{ n.innerHTML='<p class="msg"></p>'; n.firstChild.textContent=e.message; }); };
+  $("rankX").onclick=()=>{ $("rankScr").classList.remove("show"); $("startScr").classList.add("show"); }; }
 function gameOver(st){
   S.over=true; S.running=false; S.selLine=null; rebuildUI();
   const w=Math.floor(S.t/DAY_SEC/7)+1;
   const prev=getRecord(), nuevo=S.score>prev; if(nuevo) setRecord(S.score);
   const rec = nuevo && prev>0 ? `<br><b>¡Nuevo récord!</b> (antes ${prev})` : (!nuevo && prev>0 ? `<br>Tu récord: ${prev}` : "");
-  $("overTxt").innerHTML=`La parada de <b>${st.name}</b> se llenó de gente.<br><br>Pasajeros llevados: <b style="font-size:22px">${S.score}</b><br>Aguantaste hasta la semana ${w}.${rec}`;
+  $("overTxt").innerHTML=`En <b>${st.name}</b> ya no cabe nadie más.<br><br>Pasajeros llevados: <b style="font-size:22px">${S.score}</b><br>Aguantaste hasta la semana ${w}.${rec}`;
   $("overScr").classList.add("show");
+  cierraRanking(S);
   if(window.hbtMedir) window.hbtMedir("juego_fin",{juego:"red-guagua",resultado:"semana-"+w});
 }
 function setPause(p){ if(!S.running) return; S.paused=p; $("pauseScr").classList.toggle("show",p); document.body.classList.toggle("isPaused",p); last=performance.now(); }
 $("pauseBtn").onclick=()=>setPause(!S.paused);
 $("resumeBtn").onclick=()=>setPause(false);
-$("playBtn").onclick=()=>{ $("startScr").classList.remove("show"); newGame(); S.running=true; last=performance.now(); if(!TUT.done) tutStart(); else toast("Arrastra desde una parada hasta otra para crear tu primera línea."); };
-$("againBtn").onclick=()=>{ $("overScr").classList.remove("show"); newGame(); S.running=true; last=performance.now(); if(window.hbtMedir) window.hbtMedir("juego_empieza",{juego:"red-guagua",modo:"libre"}); };
-addEventListener("keydown",e=>{ if(e.key===" "||e.key==="p"){ setPause(!S.paused); e.preventDefault(); } });
+$("playBtn").onclick=()=>{ $("startScr").classList.remove("show"); empieza(); if(!TUT.done) tutStart(); else toast("Arrastra desde una parada hasta otra para crear tu primera línea."); };
+$("againBtn").onclick=()=>{ $("overScr").classList.remove("show"); empieza(); if(window.hbtMedir) window.hbtMedir("juego_empieza",{juego:"red-guagua",modo:"libre"}); };
+addEventListener("keydown",e=>{ if(!S.running||e.target.closest("dialog,button,a")) return; if(e.key===" "||e.key==="p"){ setPause(!S.paused); e.preventDefault(); } });
 
 // leyenda de símbolos
 (function(){

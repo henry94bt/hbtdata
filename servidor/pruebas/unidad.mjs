@@ -82,6 +82,36 @@ const sin = await crea('Dani');
 g = await S.general(ctx, 'dia', '2026-12-07', sin);
 ok(g.yo && g.yo.puesto === null && g.yo.puntos === 0, 'sin puntos en la general: puesto null');
 
+console.log('# Récords (¿Y la guagua?)');
+const RG = 'red-guagua', fresca = { fresca: true };
+await S.guardaRecord(db, ana, RG, '2026-12-08', 40, 90000);
+await S.guardaRecord(db, ana, RG, '2026-12-09', 25, 60000);
+await S.guardaRecord(db, ben, RG, '2026-12-09', 40, 80000);
+let rr = await S.rankingRecord(ctx, RG, '2026-12-09', ana, fresca);
+ok(rr.semana.top.map((f) => f.alias + f.puntos).join() === 'Ben40,Ana40', 'cuenta la mejor partida, no la suma; empate para quien tardó menos');
+ok(rr.semana.total === 2 && rr.siempre.total === 2 && rr.siempre.yo.puesto === 2 && rr.siempre.yo.dias === 2, 'dos personas y dos partidas de Ana');
+await S.guardaRecord(db, ana, RG, '2026-12-15', 30, 70000);
+rr = await S.rankingRecord(ctx, RG, '2026-12-15', ana, fresca);
+ok(rr.semana.top.map((f) => f.alias + f.puntos).join() === 'Ana30' && rr.semana.total === 1, 'la semana nueva empieza de cero');
+ok(rr.siempre.top.map((f) => f.alias + f.puntos).join() === 'Ben40,Ana40' && rr.siempre.total === 2, 'la de siempre se queda');
+await S.guardaRecord(db, ana, RG, '2026-12-16', 55, 120000);
+rr = await S.rankingRecord(ctx, RG, '2026-12-16', ana, fresca);
+ok(rr.semana.yo.puntos === 55 && rr.siempre.top[0].alias === 'Ana' && rr.siempre.top[0].ms === 120000, 'un récord nuevo sube en las dos');
+g = await S.general(ctx, 'semana', '2026-12-16', ana);
+ok(!g.top.length, 'no suma en la clasificación general');
+const falla = (...a) => { try { S.compruebaRecord(RG, ...a); return false; } catch (e) { return e.estado === 400; } };
+ok(!falla(60, 120, 121000), 'partida normal vale');
+ok(falla(5000, 120, 121000) && falla(60, 600, 121000), 'puntos imposibles o más juego que reloj, no');
+ok(falla(0, 60, 90000) && falla(1.5, 60, 90000) && falla('9', 60, 90000) && falla(9, NaN, 90000) && falla(9, '60', 90000), 'valores raros, no');
+{ // el tope nunca puede quedarse por debajo de lo que genera el juego
+  let peor = Infinity;
+  for (const T of [30, 60, 120, 300, 900, 3600]) { let t = 0, a = 0, n = 0; while (t < T) { t += 1 / 60; a += 1 / 60; const i = Math.max(0.42, 2.5 * Math.pow(0.955, t / 6)); while (a >= i) { a -= i; n++; } } peor = Math.min(peor, S.maxPasajeros(T) - n); }
+  ok(peor >= 25, 'el tope deja pasar cualquier partida real (margen mínimo ' + peor + ')');
+}
+const tk = await S.firmaReto(env, RG, '2026-12-16');
+ok((await S.compruebaReto(env, tk, RG, S.RECORDS[RG].duracionMax)).ms >= 0, 'firma de la partida válida');
+let otro = null; try { await S.compruebaReto(env, tk, 'test'); } catch (e) { otro = e; } ok(otro && otro.estado === 400, 'esa firma no sirve para otro juego');
+
 console.log('# Puntuación');
 const pre = JSON.parse(fs.readFileSync(RAIZ + '/juegos/datos/preguntas-canarias.json'));
 const ids = await S.retoDelDia(ctx, 'test', '2026-12-07');
