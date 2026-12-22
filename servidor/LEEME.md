@@ -7,6 +7,7 @@ La web sigue siendo estática. Solo `/api/*` se ejecuta en servidor, con Cloudfl
 | `GET /api/reto?juego=…` | Reto de hoy: los mismos identificadores para todo el mundo, una firma con la hora de inicio y el número de reto. **No necesita la base de datos**: si D1 falla, el reto se juega igual (`ranking: false`). |
 | `POST /api/partida` | Corrige en el servidor y guarda en una sola transacción la partida, los totales del día y de la semana y la racha. Devuelve el puesto del día y de la semana y la racha. |
 | `GET /api/ranking?juego=…&periodo=dia\|semana` | Top 10 (en caché 30 s) y tu puesto si mandas `X-Codigo`. Con `juego=general`, la clasificación general (cada día, en cada juego, los 8 primeros suman 10, 8, 6, 5, 4, 3, 2 y 1 puntos). Con `juego=todos`, los cinco juegos y la general en una petición (portada). |
+| `GET/POST /api/record?juego=red-guagua` | Ranking de «¿Y la guagua?», que no tiene reto diario: cuenta la mejor partida, en la semana y en una tabla de siempre que no se borra. `&empieza=1` da la firma de inicio. No suma en la clasificación general. |
 | `POST /api/jugador` / `GET /api/jugador` | Crea un alias (devuelve el código) / recupera el alias y la racha con el código. |
 | `POST /api/aviso` | Botón «Avisar de un fallo» y errores de JavaScript de los juegos (automáticos, como mucho 2 por página). |
 | `GET/POST /api/admin` | Solo para administración, con el secreto `ADMIN`: avisos, cifras y moderación. Lo usa la página `/juegos/avisos/`. |
@@ -106,12 +107,13 @@ Después abre `http://localhost:8788/juegos/`. `.dev.vars` y `.wrangler/` están
 ## Trampas: qué se evita y qué no
 
 - **Lo que se evita:**
-  - Mandar una puntuación inventada: la corrige el servidor.
+  - Mandar una puntuación inventada: la corrige el servidor (salvo en «¿Y la guagua?», ver abajo).
   - Repetir el reto con el mismo alias (la base de datos lo impide aunque lleguen dos envíos a la vez).
   - Firmar retos falsos o usar el de otro juego.
   - Partidas imposiblemente rápidas.
   - Crear alias, mandar partidas o avisos en masa desde una conexión: hay límites por IP, cifrada con una clave diaria y borrada a los dos días.
   - Que otra web cree alias o mande partidas desde el navegador de alguien: la API solo acepta JSON del mismo origen.
+- **«¿Y la guagua?»:** la partida ocurre entera en el navegador, así que el servidor no puede corregirla. Comprueba que la partida empezó de verdad, que no se jugó más tiempo del que pasó y que los pasajeros caben en ese tiempo (`maxPasajeros` en `servidor/juegos.js`: si cambias el ritmo del juego, cámbialo también ahí). Quien sepa programar puede inventarse una puntuación creíble; se saca del ranking desde `/juegos/avisos/`.
 - **Lo que no se evita:** que alguien busque las respuestas mientras juega, porque los datos son públicos, o que cree un segundo alias para ver el reto antes. Para el desempate cuenta el tiempo, y desde `/juegos/avisos/` se puede sacar un alias del ranking.
 
 ## Caché del navegador (importante al publicar cambios)

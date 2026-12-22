@@ -54,7 +54,7 @@ https://hbtdata.es/juegos/ · Juegos cortos con datos oficiales de Canarias, sin
 - **¿Más o menos?** (https://hbtdata.es/juegos/mas-o-menos/): racha con los 88 municipios de Canarias, ¿más o menos habitantes? (Padrón del INE).
 - **Canarismos** (https://hbtdata.es/juegos/canarismos/): elegir el significado de palabras canarias, comprobadas en el Diccionario básico de canarismos de la Academia Canaria de la Lengua.
 - **¿Cuánto crees?** (https://hbtdata.es/juegos/cuanto-crees/): adivinar con un deslizador cifras oficiales de Canarias (turistas, ganado, coches, nacimientos, pasajeros…) del ISTAC y del INE; puntúa la cercanía.
-- **¿Y la guagua?** (https://hbtdata.es/juegos/red-guagua/): juego de estrategia para trazar líneas de guagua entre paradas reales de Las Palmas de Gran Canaria y llevar a cada pasajero a su destino (playa, centro, hospital o universidad) sin que se llene ninguna parada. Partida sin fin, sin reto diario.
+- **¿Y la guagua?** (https://hbtdata.es/juegos/red-guagua/): juego de estrategia para trazar líneas de guagua entre paradas reales de Las Palmas de Gran Canaria y llevar a cada pasajero a su destino (playa, centro, hospital o universidad) sin que se llene ninguna parada. Partida sin fin, sin reto diario, con ranking semanal y otro permanente por mejor partida.
 - Cada juego tiene un reto del día igual para todos, con ranking diario y semanal por alias (sin cuentas ni correo).
 
 ## Recursos de Claude

@@ -26,6 +26,11 @@ export const JUEGOS = {
   'mas-o-menos': { nombre: '¿Más o menos?', datos: '/juegos/datos/municipios-canarias.json', minMs: 0 },
   'cuanto-crees': { nombre: '¿Cuánto crees?', datos: '/juegos/datos/cifras-canarias.json', minMs: 5000, tipo: 'cifra' },
 };
+// Juegos sin reto diario: se juega las veces que se quiera y cuenta la mejor partida (ver functions/api/record.js).
+// Van aparte de JUEGOS para no entrar en la clasificación general ni en los retos.
+export const RECORDS = {
+  'red-guagua': { nombre: '¿Y la guagua?', duracionMax: 12 * 60 * 60 * 1000 },
+};
 const ZONA = 'Atlantic/Canary';
 const DURACION_MAX = 2 * 60 * 60 * 1000;     // un reto empezado vale durante 2 horas
 const TOPE_PUESTO = 2000;                    // a partir de aquí el puesto propio se da como «más allá del 2.000»
@@ -175,14 +180,14 @@ export async function firmaReto(env, juego, fecha) {
   const carga = b64(JSON.stringify({ j: juego, f: fecha, t: Date.now() }));
   return carga + '.' + (await hmac(env.SAL, 'reto:' + carga));
 }
-export async function compruebaReto(env, token, juego) {
+export async function compruebaReto(env, token, juego, duracionMax = DURACION_MAX) {
   const [carga, firma, sobra] = String(token || '').split('.');
   if (!carga || !firma || sobra !== undefined || !(await iguales(firma, await hmac(env.SAL, 'reto:' + carga)))) throw new Fallo(400, 'Reto no válido.');
   let d;
   try { d = JSON.parse(deB64(carga)); } catch { throw new Fallo(400, 'Reto no válido.'); }
   const ms = Date.now() - d.t;
   if (d.j !== juego) throw new Fallo(400, 'El reto es de otro juego.');
-  if (!(ms >= 0) || ms > DURACION_MAX) throw new Fallo(400, 'Este reto caducó (dura dos horas). Vuelve a empezar el de hoy.');
+  if (!(ms >= 0) || ms > duracionMax) throw new Fallo(400, duracionMax === DURACION_MAX ? 'Este reto caducó (dura dos horas). Vuelve a empezar el de hoy.' : 'Esta partida empezó hace demasiado tiempo y ya no entra en el ranking.');
   return { fecha: d.f, ms };
 }
 
@@ -464,7 +469,7 @@ async function miPuesto(db, juego, periodo, claveP, jugadorId) {
 }
 
 export async function ranking(contexto, juego, periodo, fecha, jugador, opciones = {}) {
-  const semana = semanaDe(fecha), claveP = periodo === 'semana' ? semana : fecha;
+  const semana = semanaDe(fecha), claveP = periodo === 'siempre' ? 'siempre' : periodo === 'semana' ? semana : fecha;
   const p = await publica(contexto, juego, periodo, claveP, opciones);
   let yo = null;
   if (jugador) yo = await miPuesto(await bd(contexto.env), juego, periodo, claveP, jugador.id);
@@ -483,6 +488,44 @@ export async function rankingTrasPartida(contexto, juego, fecha, jugador) {
     ranking(contexto, juego, 'semana', fecha, jugador, opciones),
   ]);
   return { dia, semana };
+}
+
+// ---------------------------------------------------------------- récords (juegos sin reto diario)
+
+// Pasajeros que pueden haber salido como mucho en una partida de ¿Y la guagua? de esos segundos de juego.
+// Mismo ritmo que spawnPassenger() en juegos/red-guagua/index.html (DAY_SEC = 6): si cambia allí, cambiar aquí.
+export function maxPasajeros(segundos) {
+  let n = 30;                                        // margen: el primer pasajero de cada parada nueva
+  for (let d = 0; d * 6 < segundos; d++) n += Math.min(6, segundos - d * 6) / Math.max(0.42, 2.5 * Math.pow(0.955, d + 1));
+  return Math.ceil(n);
+}
+export function compruebaRecord(juego, puntos, segundos, ms) {
+  if (!Number.isInteger(puntos) || puntos < 1 || typeof segundos !== 'number' || !isFinite(segundos) || segundos <= 0) throw new Fallo(400, 'Partida no válida.');
+  // El tiempo de juego nunca corre más que el reloj (las pausas solo lo atrasan).
+  if (segundos * 1000 > ms + 3000 || puntos > maxPasajeros(segundos)) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
+}
+// Una fila por jugador en la semana y otra en «siempre», las dos con su mejor partida. «dias» cuenta aquí las partidas.
+// Empates: gana quien lo hizo en menos tiempo de juego.
+export async function guardaRecord(db, j, juego, fecha, puntos, ms) {
+  const lote = [];
+  for (const [periodo, claveP] of [['semana', semanaDe(fecha)], ['siempre', 'siempre']]) {
+    lote.push(
+      db.prepare(`INSERT INTO conteos (juego, periodo, clave, n) SELECT ?, ?, ?, 1
+                  WHERE NOT EXISTS (SELECT 1 FROM totales WHERE juego = ? AND periodo = ? AND clave = ? AND jugador = ?)
+                  ON CONFLICT (juego, periodo, clave) DO UPDATE SET n = n + 1`)
+        .bind(juego, periodo, claveP, juego, periodo, claveP, j.id),
+      db.prepare(`INSERT INTO totales (juego, periodo, clave, jugador, alias, oculto, puntos, ms, dias) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
+                  ON CONFLICT (juego, periodo, clave, jugador) DO UPDATE SET
+                    ms = CASE WHEN excluded.puntos > puntos THEN excluded.ms WHEN excluded.puntos = puntos THEN MIN(ms, excluded.ms) ELSE ms END,
+                    puntos = MAX(puntos, excluded.puntos), dias = dias + 1`)
+        .bind(juego, periodo, claveP, j.id, j.alias, j.oculto ? 1 : 0, puntos, ms),
+    );
+  }
+  await db.batch(lote);
+}
+export async function rankingRecord(contexto, juego, fecha, jugador, opciones = {}) {
+  const [semana, siempre] = await Promise.all(['semana', 'siempre'].map((p) => ranking(contexto, juego, p, fecha, jugador, opciones)));
+  return { juego, semana, siempre };
 }
 
 // ---------------------------------------------------------------- clasificación general (los cinco juegos)
