@@ -17,9 +17,14 @@ from pathlib import Path
 
 from comun import CANARIAS, ISLAS, isla_de_municipio, nombre_natural
 
-# El mismo servicio se sirve desde dos direcciones del Ministerio. Desde el 3 dic 2026 la de siempre
-# (sedeaplicaciones.minetur) responde 503 a GitHub Actions; se prueban las dos, y cada una también
-# forzando IPv4, por si el fallo es solo de una de ellas o de la conexión por IPv6.
+# Fuente principal desde el 23 dic 2026: los precios que publica Canarias Gas Tracker. El 3 dic el
+# Ministerio paró la dirección de siempre (sedeaplicaciones.minetur, 503 para todo el mundo) y la nueva
+# (energia.serviciosmin) no acepta conexiones desde GitHub. El tracker los descarga cada mañana desde
+# un PC propio y los deja en este JSON (ver docs/diagnostico-api.md y docs/descarga-local.md de ese repo).
+URL_TRACKER = ("https://raw.githubusercontent.com/henry94bt/canarias-gas-tracker/main/"
+               "datos/web/precios.json")
+
+# Plan B: la API del Ministerio, en sus dos direcciones y cada una también forzando IPv4.
 BASES = ("https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes",
          "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes")
 RUTA = "/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/{}"
@@ -81,7 +86,74 @@ def _pide_insistiendo(prov, veces=8):
             time.sleep(3 * n)
 
 
-def descarga(esperas_minutos=(5, 10, 15)):
+def desde_tracker():
+    """Devuelve (estaciones, fecha) con los precios de Canarias Gas Tracker, con los mismos campos que
+    `limpia`. Falla si el archivo no se puede leer o parece incompleto."""
+    datos = _pide_insistiendo_url(URL_TRACKER)
+    nombre_a_slug = {n: s for s, n in ISLAS}
+    estaciones = []
+    for x in datos["estaciones"]:
+        precios = x.get("precios") or {}
+        g95, diesel = precios.get("g95"), precios.get("diesel")
+        lat, lon = x.get("lat"), x.get("lon")
+        if (g95 is None and diesel is None) or lat is None or lon is None:
+            continue
+        isla = (nombre_a_slug.get(x.get("isla")) or isla_de_municipio(x.get("municipio", ""))
+                or isla_por_coordenadas(lat, lon))
+        if not isla:
+            print(f"Sin isla, se deja fuera: {x.get('nombre')} ({x.get('municipio')})", file=sys.stderr)
+            continue
+        estaciones.append({
+            "id": str(x.get("id", "")).strip(),
+            "isla": isla,
+            "municipio": nombre_natural(x.get("municipio", "")),
+            "localidad": " ".join(str(x.get("localidad", "")).split()),
+            "rotulo": " ".join(str(x.get("nombre", "")).split()) or "Sin nombre",
+            "direccion": " ".join(str(x.get("direccion", "")).split()),
+            "cp": str(x.get("cp", "")).strip(),
+            "horario": " ".join(str(x.get("horario", "")).split()),
+            "lat": round(float(lat), 6), "lon": round(float(lon), 6),
+            "g95": g95, "diesel": diesel,
+        })
+    if len(estaciones) < MINIMO_ESTACIONES:
+        raise ValueError(f"El tracker solo trae {len(estaciones)} gasolineras: posible respuesta parcial")
+    fecha = datetime.fromisoformat(datos["fuente_actualizada"]).astimezone(CANARIAS).replace(microsecond=0)
+    return estaciones, fecha
+
+
+def _pide_insistiendo_url(url, veces=4):
+    for n in range(1, veces + 1):
+        try:
+            return _pide(url)
+        except Exception as e:  # noqa: BLE001
+            if n == veces:
+                raise
+            print(f"  {url}: {e}; otra vez en {5 * n} s", file=sys.stderr)
+            time.sleep(5 * n)
+
+
+def descarga_dia(hoy, esperas_minutos=(5, 10, 15)):
+    """Precios de `hoy` (fecha canaria): primero del tracker; si allí aún no están, del Ministerio.
+    Si ninguno tiene los de hoy pero el tracker trae algo, se devuelve eso (mejor que nada)."""
+    previo = None
+    try:
+        estaciones, fecha = desde_tracker()
+        print(f"Tracker: {len(estaciones)} gasolineras del {fecha:%d/%m/%Y %H:%M}")
+        if fecha.date() == hoy:
+            return estaciones, fecha
+        previo = (estaciones, fecha)
+    except Exception as e:  # noqa: BLE001
+        print(f"Tracker sin datos: {e}", file=sys.stderr)
+    try:
+        return descarga(esperas_minutos, salir=False)
+    except RuntimeError:
+        if previo:
+            print("El Ministerio no responde: se usan los últimos precios del tracker.", file=sys.stderr)
+            return previo
+        sys.exit("Ni el tracker ni la API del Ministerio tienen precios. No se publica nada nuevo.")
+
+
+def descarga(esperas_minutos=(5, 10, 15), salir=True):
     """Devuelve (estaciones, fecha_ministerio). Reintenta con esperas crecientes: la API
     corta a veces las peticiones (y a ratos las de GitHub Actions). Si no hay forma, sale con error
     y no se toca nada de lo publicado."""
@@ -105,6 +177,8 @@ def descarga(esperas_minutos=(5, 10, 15)):
                 espera = esperas_minutos[n - 1]
                 print(f"  Reintento en {espera} min", file=sys.stderr)
                 time.sleep(espera * 60)
+    if not salir:
+        raise RuntimeError("La API del Ministerio no ha respondido")
     sys.exit("La API del Ministerio no ha respondido. No se publica nada nuevo.")
 
 
