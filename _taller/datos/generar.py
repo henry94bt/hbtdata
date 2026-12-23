@@ -663,7 +663,7 @@ def main():
         estaciones, fecha = fg.lee_precios(PRECIOS)
     else:
         esperas = (0.05, 0.1) if "--sin-esperas" in args else (5, 10, 15)
-        estaciones, fecha = fg.descarga(esperas)
+        estaciones, fecha = fg.descarga_dia(ahora().date(), esperas)
         fg.guarda_precios(PRECIOS, estaciones, fecha)
     historico = fg.actualiza_historico(HISTORICO, fecha.date().isoformat(), estaciones)
 
