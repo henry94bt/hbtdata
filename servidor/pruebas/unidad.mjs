@@ -112,6 +112,21 @@ const tk = await S.firmaReto(env, RG, '2026-12-16');
 ok((await S.compruebaReto(env, tk, RG, S.RECORDS[RG].duracionMax)).ms >= 0, 'firma de la partida válida');
 let otro = null; try { await S.compruebaReto(env, tk, 'test'); } catch (e) { otro = e; } ok(otro && otro.estado === 400, 'esa firma no sirve para otro juego');
 
+console.log('# Contrarreloj (Las Canteras)');
+const CC = 'carrera-canteras';
+const corre = (j, f, s) => S.guardaRecord(db, j, CC, f, S.puntosTiempo(s), Math.round(s * 1000));
+await corre(ana, '2026-12-22', 44.5); await corre(ben, '2026-12-22', 41.25); await corre(ana, '2026-12-23', 47);
+rr = await S.rankingRecord(ctx, CC, '2026-12-23', ana, fresca);
+ok(rr.semana.top.map((f) => f.alias + f.ms).join() === 'Ben41250,Ana44500' && rr.semana.yo.puesto === 2, 'gana el menor tiempo y uno peor no estropea el tuyo');
+await corre(ana, '2026-12-24', 39.98);
+rr = await S.rankingRecord(ctx, CC, '2026-12-24', ana, fresca);
+ok(rr.semana.top[0].alias === 'Ana' && rr.siempre.top[0].ms === 39980, 'mejorar el tiempo sube en las dos tablas');
+rr = await S.rankingRecord(ctx, RG, '2026-12-16', ana, fresca);
+ok(rr.siempre.top[0].puntos === 55, 'no se mezcla con ¿Y la guagua?');
+const tarde = (...a) => { try { S.compruebaTiempo(CC, ...a); return false; } catch (e) { return e.estado === 400; } };
+ok(!tarde(40, 44000) && !tarde(49, 53000), 'tiempos normales valen');
+ok(tarde(20, 44000) && tarde(48, 30000) && tarde(60, 90000) && tarde('40', 44000) && tarde(NaN, 44000) && tarde(-1, 44000), 'imposibles, tarde o raros, no');
+
 console.log('# Puntuación');
 const pre = JSON.parse(fs.readFileSync(RAIZ + '/juegos/datos/preguntas-canarias.json'));
 const ids = await S.retoDelDia(ctx, 'test', '2026-12-07');

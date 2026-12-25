@@ -30,6 +30,9 @@ export const JUEGOS = {
 // Van aparte de JUEGOS para no entrar en la clasificación general ni en los retos.
 export const RECORDS = {
   'red-guagua': { nombre: '¿Y la guagua?', duracionMax: 12 * 60 * 60 * 1000 },
+  // Contrarreloj de /lascanteras: gana quien tarda menos. minMs: ni con todas las pellas de gofio se baja de 34 s
+  // (290 m a 9,2 m/s). maxMs: a los 49 s se va la guagua. Si cambia el recorrido en el juego, cambiar aquí.
+  'carrera-canteras': { nombre: 'La carrera de la guagua', duracionMax: 60 * 60 * 1000, tiempo: true, minMs: 33000, maxMs: 52000 },
 };
 const ZONA = 'Atlantic/Canary';
 const DURACION_MAX = 2 * 60 * 60 * 1000;     // un reto empezado vale durante 2 horas
@@ -498,6 +501,14 @@ export function maxPasajeros(segundos) {
   let n = 30;                                        // margen: el primer pasajero de cada parada nueva
   for (let d = 0; d * 6 < segundos; d++) n += Math.min(6, segundos - d * 6) / Math.max(0.42, 2.5 * Math.pow(0.955, d + 1));
   return Math.ceil(n);
+}
+// En una contrarreloj los puntos salen del tiempo (menos tiempo, más puntos): así sirve la misma tabla y el mismo orden.
+export const puntosTiempo = (segundos) => 600000 - Math.round(segundos * 1000);
+export function compruebaTiempo(juego, segundos, ms) {
+  if (typeof segundos !== 'number' || !isFinite(segundos) || segundos <= 0) throw new Fallo(400, 'Partida no válida.');
+  const t = Math.round(segundos * 1000), r = RECORDS[juego];
+  if (t < r.minMs || t > ms + 3000) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
+  if (t > r.maxMs) throw new Fallo(400, 'Con ese tiempo ya se había ido la guagua.');
 }
 export function compruebaRecord(juego, puntos, segundos, ms) {
   if (!Number.isInteger(puntos) || puntos < 1 || typeof segundos !== 'number' || !isFinite(segundos) || segundos <= 0) throw new Fallo(400, 'Partida no válida.');

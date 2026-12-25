@@ -21,8 +21,8 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-v.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-h.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-		<script type="module" crossorigin src="/lascanteras/assets/index-CEpYiFnJ.js"></script>
-		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-Zdc0du6G.css">
+		<script type="module" crossorigin src="/lascanteras/assets/index-BLcICld4.js"></script>
+		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-CF5SSmjd.css">
 		<script src="/assets/medicion.js" defer></script>
 	</head>
 	<body>
@@ -64,6 +64,7 @@
 			<div class="opciones">
 				<button id="luz" type="button" title="Cambiar la luz (L)"><span>Luz</span><b></b></button>
 				<button id="marea" type="button" title="Cambiar la marea (N)"><span>Marea</span><b></b></button>
+				<button id="verranking" class="ancho" type="button"><span>La carrera de la guagua</span><b>Ver el ranking</b></button>
 				<button id="ayudame" type="button" title="Cómo se juega (H)"><b>Cómo se juega</b></button>
 				<button id="invita" type="button"><b>Compartir el juego</b></button>
 			</div>
@@ -74,13 +75,13 @@
 			<header><h2>¿Adónde vas?</h2><button class="cierra" type="button">Cerrar</button></header>
 			<div class="corredera"><div id="pliego"><canvas id="hoja"></canvas></div></div>
 			<footer><p>Toca un sitio, o cualquier punto del paseo, y apareces allí. Los puntos amarillos son postales por encontrar.</p>
-				<div class="reto"><div><h3>¡Que se va la guagua!</h3><p>De La Cícer a la parada del Auditorio, corriendo y cogiendo pellas de gofio. </p><ol class="tiempos"></ol></div><button id="correr" type="button">Correr</button></div></footer>
+				<div class="reto"><div><h3>¡Que se va la guagua!</h3><p>De La Cícer a la meta de la avenida, todo recto y cogiendo pellas de gofio.</p><ol class="tiempos"></ol></div><div class="dos"><button id="correr" type="button">Correr</button><button id="ranking2" type="button">Ranking</button></div></div></footer>
 		</dialog>
 		<dialog id="como">
 			<header><h2>Cómo se juega</h2><button class="cierra" type="button">Cerrar</button></header>
 			<div class="pasos">
 				<section><h3>Busca las ocho postales</h3><ol><li>Sigue la <b>chincheta amarilla</b>, o toca <b>Llévame</b> y vas directo.</li><li>Al llegar, saca la cámara: <span class="raton">tecla <kbd>F</kbd> o </span>botón <b>Foto</b>.</li><li>Mueve la vista hasta que el marco se ponga amarillo y ponga <b>¡Ahora!</b> Dale otra vez a la foto.</li></ol></section>
-				<section><h3>Que no se te vaya la guagua</h3><ol><li>Abre el mapa y dale a <b>Correr</b>.</li><li>Coge las bolas de gofio: corres el doble unos segundos.</li><li>Llega a la parada del Auditorio, donde pone <b>META</b>, antes de que se acabe el tiempo.</li></ol></section>
+				<section><h3>Que no se te vaya la guagua</h3><ol><li>Abre el mapa y dale a <b>Correr</b>.</li><li>Coge las bolas de gofio: corres el doble unos segundos.</li><li>Todo recto hasta el arco de <b>META</b>, antes de que se acabe el tiempo.</li><li>Ponle un alias a tu tiempo y sales en el <b>ranking</b>.</li></ol></section>
 				<section class="teclas raton"><h3>Teclas</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> andar · <kbd>Mayús</kbd> correr · <kbd>F</kbd> foto · <kbd>M</kbd> mapa · <kbd>P</kbd> postales · <kbd>V</kbd> cambiar la vista · <kbd>L</kbd> luz · <kbd>N</kbd> marea</p></section>
 				<section class="teclas dedo"><h3>Con el dedo</h3><p>El pulgar izquierdo anda y, si lo llevas lejos, corre. El derecho mira. El mapa se abre tocando el pequeño.</p></section>
 			</div>
@@ -88,8 +89,18 @@
 		</dialog>
 		<dialog id="final">
 			<h2></h2><p id="tufinal"></p>
-			<h3>Mejores tiempos</h3><ol class="tiempos"></ol>
-			<div class="pie"><button id="otra" class="principal" type="button">Otra vez</button><button id="presume" type="button">Compartir</button><button class="cierra" type="button">Seguir paseando</button></div>
+			<section id="tabla" hidden>
+				<p id="pique" role="status"></p><button id="reintenta" type="button" hidden>Reintentar</button>
+				<form id="apuntame" hidden><label><span>Tu alias</span><input name="alias" autocomplete="nickname" spellcheck="false" required /></label><button class="principal" type="submit">Salir en el ranking</button><p class="error" role="alert"></p><p class="nota">Sin registro ni correo. <button id="yatengo" class="suave" type="button">Ya tengo alias</button> · <a href="https://hbtdata.es/privacidad/" target="_blank" rel="noopener">Qué se guarda</a></p></form>
+				<div class="ranking"></div>
+			</section>
+			<details><summary>Tus tiempos en este móvil</summary><ol class="tiempos"></ol></details>
+			<div class="pie"><button id="otra" class="principal" type="button" autofocus>Otra vez</button><button id="presume" type="button">Compartir</button><button class="cierra" type="button">Seguir paseando</button></div>
+		</dialog>
+		<dialog id="clasifica" aria-label="Ranking de la carrera">
+			<header><h2>Los más rápidos</h2><button class="cierra" type="button">Cerrar</button></header>
+			<div class="ranking"></div>
+			<div class="pie"><p class="van">La de la semana se reinicia el domingo a medianoche.</p><button id="corre2" class="principal" type="button">Correr</button></div>
 		</dialog>
 		<dialog id="album" aria-label="Tus postales">
 			<header><h2>Tus postales</h2><button class="cierra" type="button">Cerrar</button></header>
