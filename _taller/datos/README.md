@@ -6,7 +6,9 @@ Sección de datos de Canarias. Cada página responde a una pregunta («¿Dónde 
 
 `/datos/vivienda-vacacional/`: ¿dónde crece la vivienda vacacional? Buscador con los 88 municipios (cada uno tiene su enlace: `#mogan`), quién gana y quién pierde viviendas, precio o noches, y el salto de agosto de 2026.
 
-Los datos los calcula y comprueba el proyecto `observatorio-vv-canarias` desde la API del ISTAC. Aquí solo se copian y se pintan. Cuando el ISTAC publique un mes nuevo:
+Los datos los calcula y comprueba el proyecto `observatorio-vv-canarias` desde la API del ISTAC. Aquí solo se copian y se pintan.
+
+`.github/workflows/datos-vivienda.yml` lo hace solo: del 17 al 29 de cada mes mira si el observatorio tiene datos nuevos, los revisa, rehace la página, pasa `probar.py` y la sube a `main`. Si algo falla no se publica nada y GitHub avisa. A mano:
 
 ```bash
 python3 _taller/datos/vivienda.py --desde RUTA/observatorio-vv-canarias/exportado

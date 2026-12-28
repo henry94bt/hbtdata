@@ -1,0 +1,77 @@
+# Publica en hbtdata.es/datos/vivienda-vacacional/ los datos nuevos del ISTAC.
+# Los calcula y comprueba henry94bt/observatorio-vv-canarias (días 17 a 28 de cada mes);
+# aquí se copian, se rehace la página y se prueba antes de subirla a main.
+# Si algo falla no se sube nada: la web sigue con el último mes bueno, que lleva su fecha.
+name: Datos · vivienda vacacional
+
+on:
+  schedule:
+    - cron: '11 22 17-28 * *'   # el observatorio suele acabar entre las 16 y las 21 UTC
+    - cron: '26 6 18-29 * *'    # repesca a la mañana siguiente
+  workflow_dispatch:
+    inputs:
+      ensayo:
+        description: 'Ensayo: rehace y prueba las páginas, pero no publica'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-vivienda
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Traer los datos del observatorio
+        uses: actions/checkout@v4
+        with:
+          repository: henry94bt/observatorio-vv-canarias
+          path: observatorio
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sacar los datos del repositorio de la web
+        run: mv observatorio "$RUNNER_TEMP/observatorio"
+
+      - name: Revisar, copiar y rehacer la página
+        id: datos
+        run: |
+          python3 _taller/datos/vivienda.py --desde "$RUNNER_TEMP/observatorio/exportado"
+          if [ -z "$(git status --porcelain datos)" ] && [ "${{ inputs.ensayo }}" != "true" ]; then
+            echo "Sin datos nuevos"
+          else
+            python3 _taller/datos/generar.py --sin-descarga
+            git checkout -- datos/gasolina   # de la gasolina se encarga su propia tarea
+            echo "nuevos=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Probar las páginas
+        if: steps.datos.outputs.nuevos == 'si'
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 _taller/datos/probar.py
+
+      - name: Subir a main
+        if: steps.datos.outputs.nuevos == 'si' && !inputs.ensayo
+        run: |
+          hasta=$(python3 -c "import json; print(json.load(open('datos/vivienda-vacacional/fuente.json', encoding='utf-8'))['datos_hasta'])")
+          git config user.name 'hbtdata-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add datos sitemap.xml llms.txt
+          git commit -m "Datos: vivienda vacacional hasta $hasta"
+          for intento in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1

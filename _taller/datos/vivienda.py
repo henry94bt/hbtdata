@@ -32,11 +32,35 @@ def lee(nombre):
     return json.loads((CARPETA / f"{nombre}.json").read_text(encoding="utf-8"))
 
 
+def revisa(origen):
+    """Se publica sin nadie delante: si algo no cuadra, se para antes de copiar nada."""
+    docs = {a: json.loads((origen / f"{a}.json").read_text(encoding="utf-8")) for a in (*ARCHIVOS, "fuente")}
+    nueva = docs["fuente"]
+    fallos = []
+    if (CARPETA / "fuente.json").exists() and nueva["datos_hasta"] < lee("fuente")["datos_hasta"]:
+        fallos.append(f'los datos nuevos ({nueva["datos_hasta"]}) son más viejos que los publicados')
+    for a in ("h1_evolucion", "h2_donde_crece", "h3_precio_o_noches", "cifras_clave"):
+        if docs[a]["periodo"]["hasta"] != nueva["datos_hasta"]:
+            fallos.append(f"{a} no es del mismo mes que fuente.json")
+    comparables = {m["municipio_id"] for m in docs["municipios"]["datos"] if m["comparable"]}
+    if len(docs["municipios"]["datos"]) != 88:
+        fallos.append("no están los 88 municipios")
+    if len(comparables) < 40 or comparables != {r["municipio_id"] for r in docs["h2_donde_crece"]["datos"]}:
+        fallos.append("los municipios comparables no coinciden con h2_donde_crece")
+    if fallos:
+        sys.exit("No se copia nada: " + "; ".join(fallos))
+    return nueva
+
+
 def copia(origen):
     origen = Path(origen)
+    fuente = revisa(origen)
     CARPETA.mkdir(parents=True, exist_ok=True)
-    for n in [f"{a}.{x}" for a in ARCHIVOS for x in ("csv", "json")] + ["fuente.json"]:
+    for n in [f"{a}.{x}" for a in ARCHIVOS for x in ("csv", "json")]:
         shutil.copyfile(origen / n, CARPETA / n)
+    # el observatorio exporta más cosas: aquí solo se listan las que se publican
+    fuente["archivos"] = [a for a in fuente["archivos"] if a["id"] in ARCHIVOS]
+    (CARPETA / "fuente.json").write_text(json.dumps(fuente, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 # ---------- formatos ----------
@@ -65,9 +89,18 @@ def meses_texto(periodo):
 
 # ---------- textos que dependen del dato ----------
 
-def respuesta(c):
-    """La frase que responde. Cambia sola si cambian los datos."""
+def respuesta(c, salto=None):
+    """La frase que responde. Cambia sola si cambian los datos.
+
+    salto: si la comparación pasa por el salto de agosto de 2026, una subida del total no se da por buena.
+    """
     v, i = c["var_viviendas"], c["var_ingreso_por_vivienda"]
+    if salto is None:
+        salto = any(a.startswith("Agosto de 2026") for a in lee("h2_donde_crece")["avisos"])
+    if v >= 1 and salto:
+        cola = "casi lo mismo" if abs(i) < 1 else "más" if i > 0 else "menos"
+        return ("En los datos salen más viviendas vacacionales que hace un año, pero puede deberse a cómo se recogen. "
+                f"Cada una ingresa {cola}")
     oferta = ("En Canarias hay casi las mismas viviendas vacacionales que hace un año" if abs(v) < 1 else
               f"En Canarias hay {'más' if v > 0 else 'menos'} viviendas vacacionales que hace un año")
     ingreso = (" y cada una ingresa casi lo mismo" if abs(i) < 1 else
@@ -354,7 +387,7 @@ def pagina():
     <div class="envuelve">
       <div class="texto">
         <p class="mono"><b>//</b> Cómo está hecho</p>
-        <p>Los datos se descargan de la API del ISTAC con Python y se calculan con SQL en DuckDB. Antes de publicar pasan siete comprobaciones: que no falten municipios, que las sumas cuadren, que no cambien las unidades o que no haya saltos raros sin revisar.</p>
+        <p>Los datos se descargan de la API del ISTAC con Python y se calculan con SQL en DuckDB. Antes de publicar pasan varias comprobaciones: que no falten municipios, que las sumas cuadren, que no cambien las unidades o que no haya saltos raros sin revisar. La página se rehace sola cuando el ISTAC publica un mes nuevo. El código está en <a href="https://github.com/henry94bt/observatorio-vv-canarias">GitHub</a>.</p>
         <p>Los datos, para que los uses (CSV): <a href="h1_evolucion.csv">serie mensual</a>, <a href="h2_donde_crece.csv">municipios</a> y <a href="h3_precio_o_noches.csv">precio y noches</a>. Si los publicas, cita al ISTAC y la fecha, que están en <a href="fuente.json">fuente.json</a>. El ISTAC no participa en este análisis ni lo avala.</p>
       </div>
     </div>
