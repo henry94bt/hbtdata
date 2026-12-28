@@ -17,23 +17,23 @@ export default [
  {
   "url": "https://hbtdata.es/#inicio",
   "titulo": "Portfolio · Datos explicados con cosas de aquí.",
-  "texto": "//00 hbtdata / Datos de Canarias\nDatos explicados con cosas de aquí.\nSoy Henry Barrios Thornhill, analista de datos en Gran Canaria. Construyo mis propias herramientas con datos públicos y enseño cómo están hechas.\n//01 Canarias en datos\nSiete islas. Muchos datos.\nGasolina, fútbol, historias y quinielas. Datos de aquí que se comparten por aquí, contados para que se entiendan a la primera.\n//02 Proyecto / Canarias Gas Tracker\nLa gasolina más barata de las islas.\nCada punto es una gasolinera real, de turquesa (más barata) a ocre (más cara). Los precios salen cada día de la API del Ministerio y GitHub Actions actualiza la web solo.\nGasolina 95 / precios del 13 oct. 2026 / Ministerio\nCómo está hecho\n//03 Proyecto / Moleiro y el Mundial\nMoleiro frente al resto.\n¿Cuánto produce Alberto Moleiro comparado con otros jugadores de las cinco grandes ligas? Un pipeline en Python baja los datos de FBref y un dashboard en Power BI los pone a hablar.\nCódigo y dashboard",
+  "texto": "//00 hbtdata / Datos de Canarias\nDatos explicados con cosas de aquí.\nSoy Henry Barrios Thornhill, analista de datos en Gran Canaria. Construyo mis propias herramientas con datos públicos y enseño cómo están hechas.\nEntrar Jugar : ¿cuánto sabes de Canarias?\n//01 Canarias en datos\nSiete islas. Muchos datos.\nGasolina, fútbol, historias y quinielas. Datos de aquí que se comparten por aquí, contados para que se entiendan a la primera.\n//02 Proyecto / Canarias Gas Tracker\nLa gasolina más barata de las islas.\nCada punto es una gasolinera real, de turquesa (más barata) a ocre (más cara). Los precios salen cada día de la API del Ministerio y GitHub Actions actualiza la web solo.\nGasolina 95 / precios del 13 oct. 2026 / Ministerio\nCómo está hecho\n//03 Proyecto / Moleiro y el Mundial\nMoleiro frente al resto.\n¿Cuánto produce Alberto Moleiro comparado con otros jugadores de las cinco grandes ligas? Un pipeline en Python baja los datos de FBref y un dashboard en Power BI los pone a hablar.",
   "idioma": "es",
-  "id": "77b48d49946ae1219c2e"
+  "id": "c81f1bae395afb6946cb"
  },
  {
   "url": "https://hbtdata.es/#inicio",
   "titulo": "Portfolio · Datos explicados con cosas de aquí.",
-  "texto": "//04 Proyecto / Historia para Gandules\n121 historias en su sitio.\nCada vídeo de @historiaparagandules , la cuenta de Luis Cabrera, anclado al lugar del que habla. Con filtros por isla y categoría, buscador y un juego para adivinar dónde pasó cada historia.\n//05 Proyecto / La Quiniela\nUno, equis, dos.\nEl panel de una quiniela entre tres amigos: los resultados van a una hoja de Google publicada como CSV y la web calcula aciertos, mejor jornada y evolución.\nAbrir el panel\n//06 Por dentro / Fábrica de contenido\nLos carruseles salen de un script.\nLos carruseles, reels y stories de @hbtdata no se maquetan a mano: los genera un conjunto de scripts con la identidad de la marca y gráficos propios. Estas partículas, también son código.\nVerlo en Instagram\n//07 Cómo trabajo / Reglas fijas\nLas barras empiezan en cero.\nAquí, en el nivel del mar: la cumbre más alta de cada isla, de oeste a este. Para los precios uso medianas y todo gráfico lleva fecha y fuente. De estos picos sale también el logo.",
+  "texto": "Código y dashboard\n//04 Proyecto / Historia para Gandules\n121 historias en su sitio.\nCada vídeo de @historiaparagandules , la cuenta de Luis Cabrera, anclado al lugar del que habla. Con filtros por isla y categoría, buscador y un juego para adivinar dónde pasó cada historia.\n//05 Proyecto / La Quiniela\nUno, equis, dos.\nEl panel de una quiniela entre tres amigos: los resultados van a una hoja de Google publicada como CSV y la web calcula aciertos, mejor jornada y evolución.\nAbrir el panel\n//06 Por dentro / Fábrica de contenido\nLos carruseles salen de un script.\nLos carruseles, reels y stories de @hbtdata no se maquetan a mano: los genera un conjunto de scripts con la identidad de la marca y gráficos propios. Estas partículas, también son código.\nVerlo en Instagram\n//07 Cómo trabajo / Reglas fijas\nLas barras empiezan en cero.",
   "idioma": "es",
-  "id": "d455cd7fcefb44a41702"
+  "id": "a259355b8bdd7611341e"
  },
  {
   "url": "https://hbtdata.es/#inicio",
   "titulo": "Portfolio · Datos explicados con cosas de aquí.",
-  "texto": "Altura máxima en metros / IGN y Wikipedia, oct. 2026\n//08 hbtdata / Contacto\n¿Tienes unos datos y una pregunta?\nEscríbeme si quieres comentar un proyecto, proponer un dato de aquí que merezca contarse o encargar un análisis o un dashboard.\nEscríbeme\nVer todos los proyectos\nPara negocios",
+  "texto": "Aquí, en el nivel del mar: la cumbre más alta de cada isla, de oeste a este. Para los precios uso medianas y todo gráfico lleva fecha y fuente. De estos picos sale también el logo.\nAltura máxima en metros / IGN y Wikipedia, oct. 2026\n//08 hbtdata / Contacto\n¿Tienes unos datos y una pregunta?\nEscríbeme si quieres comentar un proyecto, proponer un dato de aquí que merezca contarse o encargar un análisis o un dashboard.\nEscríbeme\nVer todos los proyectos\nPara negocios",
   "idioma": "es",
-  "id": "4a33fe58fbb0f51e8676"
+  "id": "616e1f0afd47ac5b7964"
  },
  {
   "url": "https://hbtdata.es/#proyectos",
@@ -227,30 +227,37 @@ export default [
  {
   "url": "https://hbtdata.es/juegos/#inicio",
   "titulo": "Juegos · Juegos con cosas de aquí.",
-  "texto": "//juegos Datos de Canarias\nJuegos con cosas de aquí.\nCinco juegos cortos para poner a prueba lo que sabes de las islas. Cada día, el mismo reto para todo el mundo y un solo intento, con ranking diario y semanal. Los datos son oficiales y cada respuesta trae su fuente.\nVer los retos de hoy\nQuién va primero\n//hoy\nDatos oficiales\nSin registro\nSin cookies",
+  "texto": "//juegos Datos de Canarias\nJuegos con cosas de aquí.\nPon a prueba lo que sabes de las islas. Cada día hay cinco retos cortos, iguales para todo el mundo y con un solo intento. Haz uno o hazlos todos.\nQuién va primero\nTodos los juegos\nDatos oficiales\nSin registro\nSin cookies\n//hoy",
   "idioma": "es",
-  "id": "d4d4f81f69c307631b9d"
- },
- {
-  "url": "https://hbtdata.es/juegos/#juegos",
-  "titulo": "Juegos · Elige juego.",
-  "texto": "//02 Elige\nElige juego.\nCada juego tiene un reto del día, igual para todo el mundo, con ranking diario y semanal. Si solo quieres jugar, la partida libre no tiene límite.\n// ¿más o menos?\n¿Tejeda tiene más o menos habitantes que Betancuria?\nMás Menos\nTejeda: 1.806 · Betancuria: 801 · INE, 1/1/2025\n//01 Test\nTest de Canarias\nDiez preguntas sobre islas, municipios, habitantes y superficie: «¿qué isla…?», «¿más o menos?», «ordena» y alguna curiosidad.\n10 preguntas · 3 min Jugar\n//02 Mapa\n¿Dónde está?\nTe damos un pueblo, un roque o una playa y tú lo marcas en el mapa. Cuantos menos kilómetros de error, más puntos. Puedes jugar por isla o por tipo de sitio.\n5 o 10 sitios · 7 islas Jugar\n// racha · 4\nTelde\n104.168 hab. Arona\n¿más o menos?\n▲ Más ▼ Menos\n88 municipios · Padrón del INE, 1/1/2025\n//03 Racha\n¿Más o menos?\nDos municipios: ¿el segundo tiene más o menos habitantes que el primero? Si aciertas, sigue otro. Hasta que falles.\nSin fin · 88 municipios Jugar\n// canarismo",
-  "idioma": "es",
-  "id": "7558cc68c09c994c7116"
- },
- {
-  "url": "https://hbtdata.es/juegos/#juegos",
-  "titulo": "Juegos · Elige juego.",
-  "texto": "¿Qué significa «jilorio»?\nHambre Canica Chancla Látigo\nAcademia Canaria de la Lengua · Diccionario básico de canarismos\n//04 Palabras\nCanarismos\nDiez palabras canarias y cuatro significados para cada una. Del baifo al jilorio, todas comprobadas en el diccionario de la Academia Canaria de la Lengua.\n10 palabras · 2 min Jugar\n// cifra · 2 de 5\n¿Cuántas cabras había en Fuerteventura en 2025?\n60.000 cabras\nReal: 68.174 · ISTAC, censo ganadero\n//05 Cifras\n¿Cuánto crees?\nTuristas, cabras, coches, bebés… Cinco cifras oficiales para adivinar con un deslizador. Cuanto más cerca, más puntos.\n5 cifras · ISTAC e INE Jugar\n//06 En camino Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.\nProponer una idea",
-  "idioma": "es",
-  "id": "32583dfb344a2d88190e"
+  "id": "b43635a42f1c810d3288"
  },
  {
   "url": "https://hbtdata.es/juegos/#ranking",
   "titulo": "Juegos · Quién va primero.",
-  "texto": "//03 Ranking\nQuién va primero.\nSolo cuenta el reto del día. Para salir aquí basta un alias, sin cuentas ni correo.\nClasificación general\nLos cinco juegos juntos. Cada día, en cada juego, los 8 primeros suman puntos (10, 8, 6, 5, 4, 3, 2 y 1). El domingo a medianoche, quien va primero en la semana es el campeón absoluto.\nTest de Canarias\n¿Dónde está?\n¿Más o menos?\nCanarismos\n¿Cuánto crees?",
+  "texto": "//02 Ranking\nQuién va primero.\nSolo cuenta el reto del día. Para salir aquí basta un alias, sin cuentas ni correo.\nClasificación general\nLos cinco juegos juntos. Cada día, en cada juego, los 8 primeros suman puntos (10, 8, 6, 5, 4, 3, 2 y 1). El domingo a medianoche, quien va primero en la semana es el campeón absoluto.\nTest de Canarias\n¿Dónde está?\n¿Más o menos?\nCanarismos\n¿Cuánto crees?",
   "idioma": "es",
-  "id": "67042811c274324f844b"
+  "id": "ed2b089f3ea99d398744"
+ },
+ {
+  "url": "https://hbtdata.es/juegos/#juegos",
+  "titulo": "Juegos · Elige juego.",
+  "texto": "//03 Elige\nElige juego.\nTodos tienen reto del día y ranking. Si solo quieres jugar, la partida libre no tiene límite.\n// ¿más o menos?\n¿Tejeda tiene más o menos habitantes que Betancuria?\nMás Menos\nTejeda: 1.806 · Betancuria: 801 · INE, 1/1/2025\n//01 Test\nTest de Canarias\nDiez preguntas sobre islas, municipios, habitantes y superficie: «¿qué isla…?», «¿más o menos?», «ordena» y alguna curiosidad.\n10 preguntas · 3 min Jugar\n//02 Mapa\n¿Dónde está?\nTe damos un pueblo, un roque o una playa y tú lo marcas en el mapa. Cuantos menos kilómetros de error, más puntos. Puedes jugar por isla o por tipo de sitio.\n5 o 10 sitios · 7 islas Jugar\n// racha · 4\nTelde\n104.168 hab. Arona\n¿más o menos?\n▲ Más ▼ Menos\n88 municipios · Padrón del INE, 1/1/2025\n//03 Racha\n¿Más o menos?\nDos municipios: ¿el segundo tiene más o menos habitantes que el primero? Si aciertas, sigue otro. Hasta que falles.\nSin fin · 88 municipios Jugar\n// canarismo\n¿Qué significa «jilorio»?\nHambre Canica Chancla Látigo",
+  "idioma": "es",
+  "id": "334d3d8648056c5f4909"
+ },
+ {
+  "url": "https://hbtdata.es/juegos/#juegos",
+  "titulo": "Juegos · Elige juego.",
+  "texto": "Academia Canaria de la Lengua · Diccionario básico de canarismos\n//04 Palabras\nCanarismos\nDiez palabras canarias y cuatro significados para cada una. Del baifo al jilorio, todas comprobadas en el diccionario de la Academia Canaria de la Lengua.\n10 palabras · 2 min Jugar\n// cifra · 2 de 5\n¿Cuántas cabras había en Fuerteventura en 2025?\n60.000 cabras\nReal: 68.174 · ISTAC, censo ganadero\n//05 Cifras\n¿Cuánto crees?\nTuristas, cabras, coches, bebés… Cinco cifras oficiales para adivinar con un deslizador. Cuanto más cerca, más puntos.\n5 cifras · ISTAC e INE Jugar\n//06 En camino Hay más juegos en la cocina. Si tienes una idea con datos de Canarias, cuéntamela.\nProponer una idea",
+  "idioma": "es",
+  "id": "fc9e952b3ed41d61ec87"
+ },
+ {
+  "url": "https://hbtdata.es/juegos/#aparte",
+  "titulo": "Juegos · Y para echar el rato.",
+  "texto": "// Aparte\nY para echar el rato.\nJuegos sin preguntas ni reto del día. Tienen su propio ranking, de la semana y de siempre, y no cuentan para la clasificación general de los juegos de cultura.\n// Estrategia\n¿Y la guagua?\nTraza líneas de guagua por Las Palmas de Gran Canaria, de La Isleta a Tafira, y lleva a cada pasajero a su destino antes de que se llene una parada.\nRanking semanal y de siempre Jugar",
+  "idioma": "es",
+  "id": "53d94a5f47d82c678c57"
  },
  {
   "url": "https://hbtdata.es/juegos/#como-estan-hechos",
@@ -335,6 +342,111 @@ export default [
   "texto": "//resultado ¿Cuánto crees?\nGuardar en el ranking\nCompartir\nDescargar imagen\nCopiar texto\nOtra partida libre\nMás juegos\nEstos juegos los hago yo con datos públicos. ¿Quieres algo así para tu negocio? · ¿Dónde está la gasolina más barata?\nCifras del ISTAC y del Padrón municipal del INE , del último año completo disponible. Puntos: 1.000 si te quedas a menos de un 1 %; con un 10 % de error, unos 750; si dices el doble o la mitad, unos 125.",
   "idioma": "es",
   "id": "92bfe1d325dacaf67cd0"
+ },
+ {
+  "url": "https://hbtdata.es/juegos/red-guagua/",
+  "titulo": "¿Y la guagua? · Otros",
+  "texto": "←\n0 pasajeros\nSemana 1 · Lunes\nII\nSaltar tutorial Siguiente\nhbtdata · Juegos\n¿Y la guagua?\nArrastra de una parada a otra para trazar líneas de guagua por Las Palmas de Gran Canaria. Lleva a cada pasajero a una parada con el símbolo que busca antes de que se llene ninguna. Para cambiar una línea, arrastra un tramo hasta otra parada, o arrastra su extremo hacia atrás para recortarla. Si tocas la línea, puedes borrarla.\nVer el ranking\n← Volver a los juegos\nRanking\nVolver\nEn pausa\nPuedes editar las líneas mientras tanto.\nSeguir\nFin de la semana\nElige una mejora para tus líneas:\n¡Se te llenó la parada!\nReiniciar\n← Volver a los juegos",
+  "idioma": "es",
+  "id": "2d6f655d05c36ed2c264"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · ¿Dónde crece la vivienda vacacional en Canarias?",
+  "texto": "// datos / vivienda vacacional\n¿Dónde crece la vivienda vacacional en Canarias?\nEn Canarias hay casi las mismas viviendas vacacionales que hace un año, pero cada una ingresa más. Suben 24 de los 59 municipios analizados. Se comparan octubre y noviembre de 2026 con los mismos meses del año anterior.\nViviendas 45.655 de media al mes, −0,6 % en un año\nIngreso por vivienda 2.497 € al mes +11 % en un año, sin descontar la inflación\nIngresos totales 228 millones de € en los dos meses, +10,3 % en un año\nFuente: ISTAC, Estadística Experimental de Vivienda Vacacional . Datos hasta noviembre de 2026, actualizados el 18 de diciembre de 2026. Elaboración propia.",
+  "idioma": "es",
+  "id": "74a01b99c9b1dfcb644d"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/#municipio",
+  "titulo": "Vivienda vacacional · ¿Qué pasa en tu municipio?",
+  "texto": "// Tu municipio\n¿Qué pasa en tu municipio?",
+  "idioma": "es",
+  "id": "79ab017b4da20383dbcd"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/#municipio",
+  "titulo": "Vivienda vacacional · ¿Qué pasa en tu municipio?",
+  "texto": "El Pinar de El Hierro Frontera Valverde Antigua Betancuria La Oliva Puerto del Rosario Pájara Tuineje Agaete Agüimes Artenara Arucas Firgas Gáldar Ingenio La Aldea de San Nicolás Las Palmas de Gran Canaria Mogán Moya San Bartolomé de Tirajana Santa Brígida Santa Lucía de Tirajana Santa María de Guía de Gran Canaria Tejeda Telde Teror Valleseco Valsequillo de Gran Canaria Vega de San Mateo Agulo Alajeró Hermigua San Sebastián de La Gomera Valle Gran Rey Vallehermoso Barlovento Breña Alta Breña Baja El Paso Fuencaliente de La Palma Garafía Los Llanos de Aridane Puntagorda Puntallana San Andrés y Sauces Santa Cruz de La Palma Tazacorte Tijarafe Villa de Mazo Arrecife Haría San Bartolomé Teguise Tinajo Tías Yaiza Adeje Arafo Arico Arona Buenavista del Norte Candelaria El Rosario El Sauzal El Tanque Fasnia Garachico Granadilla de Abona Guía de Isora Güímar Icod de los Vinos La Guancha La Matanza de Acentejo La Orotava La Victoria de Acentejo Los Realejos Los Silos Puerto de la Cruz San Cristóbal de La Laguna San Juan de la Rambla San Miguel de Abona Santa Cruz de Tenerife Santa Úrsula Santiago del Teide Tacoronte Tegueste Vilaflor de Chasna En Las Palmas de Gran Canaria hay 2.269 viviendas vacacionales , 228 menos que hace un año. Cada una ingresa de media 2.140 € al mes , un 13 % más.",
+  "idioma": "es",
+  "id": "e9921b83b3c8dbc968fb"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/#municipio",
+  "titulo": "Vivienda vacacional · ¿Qué pasa en tu municipio?",
+  "texto": "La diferencia de ingresos viene tanto del precio como de las noches reservadas.\nFuente: ISTAC, Estadística Experimental de Vivienda Vacacional . Datos hasta noviembre de 2026, actualizados el 18 de diciembre de 2026. Elaboración propia.",
+  "idioma": "es",
+  "id": "791113f3b3087d1a0654"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · Ver los 59 municipios",
+  "texto": "Ver los 59 municipios\nMunicipio Viviendas Saldo Cambio € por vivienda y mes Cambio\nArona Tenerife 4.675 +242 +5,4 % 2.616 € +12 %\nAdeje Tenerife 4.155 +165 +4,1 % 3.346 € +7,9 %\nLa Oliva Fuerteventura 3.512 −70 −2 % 2.468 € +8,8 %\nSan Bartolomé de Tirajana Gran Canaria 3.451 −127 −3,5 % 2.920 € +5,9 %\nLas Palmas de Gran Canaria Gran Canaria 2.269 −228 −9,1 % 2.140 € +13 %\nYaiza Lanzarote 2.158 −63 −2,8 % 3.513 € +0,9 %\nTías Lanzarote 2.056 +53 +2,6 % 3.235 € +11,8 %\nMogán Gran Canaria 1.789 +79 +4,6 % 2.674 € +18,4 %\nTeguise Lanzarote 1.631 +81 +5,2 % 2.468 € +7,7 %\nGranadilla de Abona Tenerife 1.141 −51 −4,3 % 2.152 € +6,1 %\nPájara Fuerteventura 1.130 +10 +0,9 % 2.140 € +12,7 %\nPuerto de la Cruz Tenerife 1.077 −79 −6,8 % 1.974 € +11 %\nSantiago del Teide Tenerife 1.018 +60 +6,3 % 2.722 € +11,9 %\nAntigua Fuerteventura 1.017 +54 +5,6 % 2.268 € +11,3 %\nSan Miguel de Abona Tenerife 954 +45 +4,9 % 2.642 € +16,2 %\nSanta Cruz de Tenerife Tenerife 888 −64 −6,7 % 2.021 € +10,3 %\nGuía de Isora Tenerife 566 −8 −1,4 % 2.486 € +30,3 %\nSan Cristóbal de La Laguna Tenerife 527 −39 −6,9 % 1.850 € +15,2 %\nHaría Lanzarote 517 −2 −0,3 % 2.337 € +11,5 %\nArrecife Lanzarote 510 +38 +7,9 % 1.912 € +6,8 %\nIcod de los Vinos Tenerife 492 −5 −1 % 1.701 € +11,6 %\nArico Tenerife 456 −61 −11,7 % 1.853 € +6,6 %\nLos Llanos de Aridane La Palma 437 +11 +2,6 % 1.655 € +29,4 %\nTelde Gran Canaria 386 −28 −6,7 % 2.099 € +21,7 %\nSan Bartolomé Lanzarote 362 +9 +2,6 % 2.257 € +14,5 %\nValle Gran Rey La Gomera 355 +24 +7,3 % 1.492 € +12,3 %\nTuineje Fuerteventura 351 −27 −7,2 % 2.182 € +29,4 %\nCandelaria Tenerife 348 −38 −9,9 % 1.821 € +6,2 %\nPuerto del Rosario Fuerteventura 301 −13 −4,1 % 2.019 € +15,8 %\nTacoronte Tenerife 298 −18 −5,6 % 1.730 € +2,1 %\nLa Orotava Tenerife 290 −65 −18,2 % 2.214 € +12 %\nAgüimes Gran Canaria 260 +16 +6,4 % 1.779 € +21 %\nLos Realejos Tenerife 260 +4 +1,6 % 2.294 € +3,4 %\nTijarafe La Palma 259 +5 +1,8 % 2.614 € +18,9 %\nTinajo Lanzarote 249 −1 −0,4 % 2.326 € +23,5 %\nAgaete Gran Canaria 248 −15 −5,5 % 2.311 € +5,8 %\nEl Rosario Tenerife 229 −41 −15,1 % 2.363 € −7,7 %\nGüímar Tenerife 226 −20 −8 % 1.701 € +12,2 %\nSanta Cruz de La Palma La Palma 221 +38 +20,8 % 1.712 € +10,2 %\nValverde El Hierro 210 +27 +14,4 % 1.442 € +36,1 %\nSanta Lucía de Tirajana Gran Canaria 198 +2 +1 % 1.709 € +12,6 %\nGarachico Tenerife 188 −11 −5,3 % 1.967 € +8,8 %\nEl Paso La Palma 187 −12 −6 % 1.881 € +25,6 %\nBreña Baja La Palma 164 +46 +38,4 % 1.671 € +21,8 %\nFrontera El Hierro 155 −2 −1 % 1.543 € +29,6 %\nGáldar Gran Canaria 155 −38 −19,5 % 1.983 € +34 %\nSanta Úrsula Tenerife 148 −37 −20,1 % 2.887 € +29,8 %\nLa Matanza de Acentejo Tenerife 147 −18 −10,7 % 2.494 € +7,8 %\nEl Pinar de El Hierro El Hierro 142 +24 +19,8 % 1.426 € +34,3 %\nTazacorte La Palma 141 −20 −12,5 % 1.821 € +27,5 %\nSan Sebastián de La Gomera La Gomera 130 −1 −0,8 % 1.511 € +12,1 %\nHermigua La Gomera 129 −5 −3,7 % 1.365 € +13 %\nVallehermoso La Gomera 129 +7 +5,3 % 1.380 € +46,2 %\nTejeda Gran Canaria 115 +15 +14,5 % 1.918 € +20,2 %\nVega de San Mateo Gran Canaria 110 +4 +3,8 % 1.879 € +27,5 %\nPuntagorda La Palma 108 −2 −1,8 % 2.213 € +6,5 %\nEl Sauzal Tenerife 104 −1 −0,5 % 3.205 € +16,2 %\nArucas Gran Canaria 102 −16 −13,6 % 2.020 € −6,6 %\nLos Silos Tenerife 102 −11 −9,8 % 1.560 € +17 %",
+  "idioma": "es",
+  "id": "ea36461f9a994d3205af"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · Dónde crece y dónde baja",
+  "texto": "// Municipios\nDónde crece y dónde baja\nLos que más viviendas ganan y los que más pierden en un año.\nGana viviendas\nPierde viviendas\nArona +242 (+5,4 %)\nAdeje +165 (+4,1 %)\nTeguise +81 (+5,2 %)\nMogán +79 (+4,6 %)\nSantiago del Teide +60 (+6,3 %)\nAntigua +54 (+5,6 %)\nTías +53 (+2,6 %)\nBreña Baja +46 (+38,4 %)\nSan Miguel de Abona +45 (+4,9 %)\nSanta Cruz de La Palma +38 (+20,8 %)\nEl Rosario −41 (−15,1 %)\nGranadilla de Abona −51 (−4,3 %)\nArico −61 (−11,7 %)\nYaiza −63 (−2,8 %)\nSanta Cruz de Tenerife −64 (−6,7 %)\nLa Orotava −65 (−18,2 %)\nLa Oliva −70 (−2 %)\nPuerto de la Cruz −79 (−6,8 %)\nSan Bartolomé de Tirajana −127 (−3,5 %)\nLas Palmas de Gran Canaria −228 (−9,1 %)\nFuente: ISTAC, Estadística Experimental de Vivienda Vacacional . Datos hasta noviembre de 2026, actualizados el 18 de diciembre de 2026. Elaboración propia.",
+  "idioma": "es",
+  "id": "93c060121dc211c66440"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · Por qué cambia lo que ingresa cada vivienda",
+  "texto": "// Precio o noches\nPor qué cambia lo que ingresa cada vivienda\nEl ingreso depende de dos cosas: a cuánto se alquila la noche y cuántas noches se reservan.\nTerritorio Ingreso al mes Cambio Precio por noche Noches por vivienda\nCanarias 2.497 € +11 % +9,6 % +1,3 %\nEl Hierro 1.468 € +32,9 % +3,6 % +28,3 %\nLa Gomera 1.466 € +18,3 % +14 % +3,8 %\nLa Palma 1.816 € +17,3 % +11,2 % +5,5 %\nGran Canaria 2.471 € +12,2 % +7,5 % +4,3 %\nTenerife 2.544 € +11,7 % +10 % +1,5 %\nFuerteventura 2.335 € +11 % +13,3 % −2 %\nLanzarote 2.918 € +6,5 % +9,4 % −2,6 %\nFuente: ISTAC, Estadística Experimental de Vivienda Vacacional . Datos hasta noviembre de 2026, actualizados el 18 de diciembre de 2026. Elaboración propia.",
+  "idioma": "es",
+  "id": "e5a9a6a32429309fdb41"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · El dato que no me creí",
+  "texto": "// Control de calidad\nEl dato que no me creí\nEn agosto de 2026 las viviendas disponibles subieron de golpe, y en casi todos los municipios a la vez. Contado tal cual, parecía el regreso del crecimiento.\nLo comparé con otros años. Entre 2022 y 2025 el cambio de julio a agosto rondaba el 1 %. Entre 2019 y 2021 hubo subidas parecidas, aunque menores.\n2019 +6,3 %\n2020 +7,4 %\n2021 +7,1 %\n2022 +0,7 %\n2023 +1,6 %\n2024 +1 %\n2025 +1,1 %\n2026 +9,6 %\nPuede ser real o puede que cambiara la forma de recoger los datos. No está confirmado, así que aquí no se afirma que el total vuelva a crecer. Qué municipios suben más que otros es más fiable: un cambio en la recogida afectaría a todos de forma parecida.\nFuente: ISTAC, Estadística Experimental de Vivienda Vacacional . Datos hasta noviembre de 2026, actualizados el 18 de diciembre de 2026. Elaboración propia.",
+  "idioma": "es",
+  "id": "72610fcdac823635cc7e"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · Viviendas disponibles en Canarias, mes a mes",
+  "texto": "// Desde 2019\nViviendas disponibles en Canarias, mes a mes\n0 20.000 40.000 60.000\n2019 2020 2021 2022 2023 2024 2025 2026\nFuente: ISTAC, Estadística Experimental de Vivienda Vacacional . Datos hasta noviembre de 2026, actualizados el 18 de diciembre de 2026. Elaboración propia.",
+  "idioma": "es",
+  "id": "b118a741de7c88eecce0"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · ¿Qué cuenta como vivienda vacacional disponible?",
+  "texto": "¿Qué cuenta como vivienda vacacional disponible?\nLa que se alquila entera en plataformas digitales y se reservó al menos una vez ese mes o el anterior. No son todas las anunciadas ni las inscritas en el registro. Si baja la demanda, también baja esta cifra.",
+  "idioma": "es",
+  "id": "f18caa7d3b8525e7c34c"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · ¿Los ingresos son lo que gana el propietario?",
+  "texto": "¿Los ingresos son lo que gana el propietario?\nNo. Es lo que se paga por el alojamiento, sin descontar comisiones, limpieza, impuestos ni otros gastos. Tampoco se descuenta la inflación.",
+  "idioma": "es",
+  "id": "7760183ab850806cf914"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · ¿Por qué no salen todos los municipios?",
+  "texto": "¿Por qué no salen todos los municipios?\nSolo se comparan los que tienen 100 viviendas o más de media en los tres años que se miran. Con menos, unas pocas casas cambian mucho el porcentaje. Entran 59 de los 88.",
+  "idioma": "es",
+  "id": "23dd5570084021f86218"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · ¿Por qué se comparan dos meses y no el año entero?",
+  "texto": "¿Por qué se comparan dos meses y no el año entero?\nPorque en octubre de 2025 la estancia media y el precio por noche cambian de golpe en casi todos los municipios, y puede deberse a cómo se recogen los datos. Los dos periodos que se comparan son posteriores a ese salto.",
+  "idioma": "es",
+  "id": "a8b28fd13c774bfebfc3"
+ },
+ {
+  "url": "https://hbtdata.es/datos/vivienda-vacacional/",
+  "titulo": "Vivienda vacacional · Inicio",
+  "texto": "// Cómo está hecho\nLos datos se descargan de la API del ISTAC con Python y se calculan con SQL en DuckDB. Antes de publicar pasan siete comprobaciones: que no falten municipios, que las sumas cuadren, que no cambien las unidades o que no haya saltos raros sin revisar.\nLos datos, para que los uses (CSV): serie mensual , municipios y precio y noches . Si los publicas, cita al ISTAC y la fecha, que están en fuente.json . El ISTAC no participa en este análisis ni lo avala.",
+  "idioma": "es",
+  "id": "4cc24e6722b936dc80b8"
  },
  {
   "url": "https://hbtdata.es/recursos/",
@@ -472,23 +584,30 @@ export default [
  {
   "url": "https://hbtdata.es/datos/",
   "titulo": "Datos · Datos de Canarias, con su fuente y su fecha.",
-  "texto": "// datos\nDatos de Canarias, con su fuente y su fecha.\nPreguntas de aquí respondidas con datos públicos. Cada gráfico dice de dónde sale y de qué día es, y las páginas con precios se rehacen solas cada mañana.\nPrecios del miércoles 2 de diciembre de 2026, 04:35 Se actualiza cada mañana\nOjo: estos precios son del miércoles 2 de diciembre de 2026. El Ministerio no está publicando datos nuevos ahora mismo; la página se pondrá al día sola en cuanto vuelva.",
+  "texto": "// datos\nDatos de Canarias, con su fuente y su fecha.\nPreguntas de aquí respondidas con datos públicos. Cada gráfico dice de dónde sale y de qué día es, y las páginas con precios se rehacen solas cada mañana.\nPrecios del lunes 28 de diciembre de 2026, 15:33 Se actualiza cada mañana\nOjo: estos precios son del lunes 28 de diciembre de 2026. El Ministerio no está publicando datos nuevos ahora mismo; la página se pondrá al día sola en cuanto vuelva.",
   "idioma": "es",
-  "id": "753c52884a3a551ce6a8"
+  "id": "e149eb095091b1899742"
  },
  {
   "url": "https://hbtdata.es/datos/",
   "titulo": "Datos · ¿Dónde echo gasolina más barata?",
-  "texto": "// Gasolina\n¿Dónde echo gasolina más barata?\n// Gasolina · Canarias · se actualiza cada día ¿En qué isla está más barata la gasolina?\nPrecios del 2 de diciembre de 2026: la mediana más baja de gasolina 95 está en Lanzarote (1,429 €). Las siete islas comparadas, con su evolución desde abril.\nVer la comparación\n// Lanzarote ¿Dónde está la gasolina más barata de Lanzarote?\nGasolina 95 desde 1,197 € el litro, en 3 gasolineras con el mismo precio (Arrecife).\nVer la isla\n// Fuerteventura ¿Dónde está la gasolina más barata de Fuerteventura?\nGasolina 95 desde 1,335 € el litro, en SANTANA DOMINGUEZ (Tuineje).\nVer la isla\n// Gran Canaria ¿Dónde está la gasolina más barata de Gran Canaria?\nGasolina 95 desde 1,265 € el litro, en 6 gasolineras con el mismo precio (Ingenio y Las Palmas de Gran Canaria).\nVer la isla\n// Tenerife ¿Dónde está la gasolina más barata de Tenerife?\nGasolina 95 desde 1,150 € el litro, en CANARY OIL, S.L. (Santa Cruz de Tenerife).\nVer la isla",
+  "texto": "// Gasolina\n¿Dónde echo gasolina más barata?\n// Gasolina · Canarias · se actualiza cada día ¿En qué isla está más barata la gasolina?\nPrecios del 28 de diciembre de 2026: la mediana más baja de gasolina 95 está en Lanzarote (1,349 €). Las siete islas comparadas, con su evolución desde abril.\nVer la comparación\n// Lanzarote ¿Dónde está la gasolina más barata de Lanzarote?\nGasolina 95 desde 1,177 € el litro, en 3 gasolineras con el mismo precio (Arrecife).\nVer la isla\n// Fuerteventura ¿Dónde está la gasolina más barata de Fuerteventura?\nGasolina 95 desde 1,325 € el litro, en SANTANA DOMINGUEZ (Tuineje).\nVer la isla\n// Gran Canaria ¿Dónde está la gasolina más barata de Gran Canaria?\nGasolina 95 desde 1,169 € el litro, en 2 gasolineras con el mismo precio (Las Palmas de Gran Canaria).\nVer la isla\n// Tenerife ¿Dónde está la gasolina más barata de Tenerife?\nGasolina 95 desde 1,135 € el litro, en 2 gasolineras con el mismo precio (Santa Cruz de Tenerife).\nVer la isla",
   "idioma": "es",
-  "id": "1fd71ec3f6d42231d319"
+  "id": "7ca8570dc2d7d6c3ddc5"
  },
  {
   "url": "https://hbtdata.es/datos/",
   "titulo": "Datos · ¿Dónde echo gasolina más barata?",
-  "texto": "// La Gomera ¿Dónde está la gasolina más barata de La Gomera?\nGasolina 95 desde 1,699 € el litro, en 5 gasolineras con el mismo precio (Hermigua, San Sebastián de la Gomera y otros 2 municipios).\nVer la isla\n// La Palma ¿Dónde está la gasolina más barata de La Palma?\nGasolina 95 desde 1,369 € el litro, en PLENERGY (Santa Cruz de la Palma).\nVer la isla\n// El Hierro ¿Dónde está la gasolina más barata de El Hierro?\nGasolina 95 desde 1,639 € el litro, en DEL VALLE COMBUSTIBLES, S.L. (Frontera).\nVer la isla",
+  "texto": "// La Gomera ¿Dónde está la gasolina más barata de La Gomera?\nGasolina 95 desde 1,589 € el litro, en 6 gasolineras con el mismo precio (Alajeró, Hermigua y otros 3 municipios).\nVer la isla\n// La Palma ¿Dónde está la gasolina más barata de La Palma?\nGasolina 95 desde 1,349 € el litro, en PLENERGY (Santa Cruz de la Palma).\nVer la isla\n// El Hierro ¿Dónde está la gasolina más barata de El Hierro?\nGasolina 95 desde 1,529 € el litro, en DEL VALLE COMBUSTIBLES, S.L. (Frontera).\nVer la isla",
   "idioma": "es",
-  "id": "f7b0446d27a1dc0395bc"
+  "id": "33bf7ee401e77fa0af44"
+ },
+ {
+  "url": "https://hbtdata.es/datos/",
+  "titulo": "Datos · ¿Qué pasa con la vivienda vacacional?",
+  "texto": "// Vivienda\n¿Qué pasa con la vivienda vacacional?\n// Vivienda vacacional · Canarias · por municipios ¿Dónde crece la vivienda vacacional en Canarias?\nEn Canarias hay casi las mismas viviendas vacacionales que hace un año, pero cada una ingresa más. Busca tu municipio y mira qué cambió en un año.\nVer tu municipio",
+  "idioma": "es",
+  "id": "54e8a226e0fcdcde2fdb"
  },
  {
   "url": "https://hbtdata.es/datos/",
@@ -507,9 +626,9 @@ export default [
  {
   "url": "https://hbtdata.es/en/#inicio",
   "titulo": "Portfolio (English) · Data explained with things from here.",
-  "texto": "//00 hbtdata / Data from the Canary Islands\nData explained with things from here.\nI'm Henry Barrios Thornhill, a data analyst in Gran Canaria, in the Canary Islands. I build my own tools with public data and show how they are made.\nEnter\n//01 The Canary Islands in data\nSeven islands. Lots of data.\nFuel, football, local history and football pools. Data from the islands that people here actually share, told so it makes sense at first glance.\n//02 Project / Canarias Gas Tracker\nThe cheapest fuel on the islands.\nEach dot is a real petrol station, from turquoise (cheapest) to ochre (most expensive). Prices come every day from the Spanish government's public API, and GitHub Actions updates the site on its own.\nUnleaded 95 / prices on 13 Oct 2026 / Spanish government\nHow it's built (in Spanish)\n//03 Project / Moleiro and the World Cup\nMoleiro against the rest.",
+  "texto": "//00 hbtdata / Data from the Canary Islands\nData explained with things from here.\nI'm Henry Barrios Thornhill, a data analyst in Gran Canaria, in the Canary Islands. I build my own tools with public data and show how they are made.\nEnter Play the Canary Islands quiz (in Spanish)\n//01 The Canary Islands in data\nSeven islands. Lots of data.\nFuel, football, local history and football pools. Data from the islands that people here actually share, told so it makes sense at first glance.\n//02 Project / Canarias Gas Tracker\nThe cheapest fuel on the islands.\nEach dot is a real petrol station, from turquoise (cheapest) to ochre (most expensive). Prices come every day from the Spanish government's public API, and GitHub Actions updates the site on its own.\nUnleaded 95 / prices on 13 Oct 2026 / Spanish government\nHow it's built (in Spanish)\n//03 Project / Moleiro and the World Cup\nMoleiro against the rest.",
   "idioma": "en",
-  "id": "5d7f83296b1d1a32a304"
+  "id": "9b7a1ea59f5b02fca24f"
  },
  {
   "url": "https://hbtdata.es/en/#inicio",
@@ -605,9 +724,9 @@ export default [
  {
   "url": "https://hbtdata.es/datos/",
   "titulo": "Resumen · Datos de Canarias",
-  "texto": "- **¿Dónde está la gasolina más barata de La Palma?** https://hbtdata.es/datos/gasolina/la-palma/\n- **¿Dónde está la gasolina más barata de El Hierro?** https://hbtdata.es/datos/gasolina/el-hierro/\n- Datos abiertos (CSV): https://hbtdata.es/datos/gasolina/precios.csv (precios del día por gasolinera) y https://hbtdata.es/datos/gasolina/historico.csv (mediana diaria por isla y combustible)",
+  "texto": "- **¿Dónde está la gasolina más barata de La Palma?** https://hbtdata.es/datos/gasolina/la-palma/\n- **¿Dónde está la gasolina más barata de El Hierro?** https://hbtdata.es/datos/gasolina/el-hierro/\n- Datos abiertos (CSV): https://hbtdata.es/datos/gasolina/precios.csv (precios del día por gasolinera) y https://hbtdata.es/datos/gasolina/historico.csv (mediana diaria por isla y combustible)\n- **¿Dónde crece la vivienda vacacional en Canarias?** https://hbtdata.es/datos/vivienda-vacacional/ (viviendas e ingreso por vivienda en islas y municipios, con datos del ISTAC; CSV: https://hbtdata.es/datos/vivienda-vacacional/h2_donde_crece.csv)",
   "idioma": "es",
-  "id": "7a2f28e79c939aba35a4"
+  "id": "0a65b37930993103623e"
  },
  {
   "url": "https://hbtdata.es/juegos/",
@@ -619,9 +738,9 @@ export default [
  {
   "url": "https://hbtdata.es/juegos/",
   "titulo": "Resumen · Juegos",
-  "texto": "- **¿Cuánto crees?** (https://hbtdata.es/juegos/cuanto-crees/): adivinar con un deslizador cifras oficiales de Canarias (turistas, ganado, coches, nacimientos, pasajeros…) del ISTAC y del INE; puntúa la cercanía.\n- Cada juego tiene un reto del día igual para todos, con ranking diario y semanal por alias (sin cuentas ni correo).",
+  "texto": "- **¿Cuánto crees?** (https://hbtdata.es/juegos/cuanto-crees/): adivinar con un deslizador cifras oficiales de Canarias (turistas, ganado, coches, nacimientos, pasajeros…) del ISTAC y del INE; puntúa la cercanía.\n- **¿Y la guagua?** (https://hbtdata.es/juegos/red-guagua/): juego de estrategia para trazar líneas de guagua entre paradas reales de Las Palmas de Gran Canaria y llevar a cada pasajero a su destino (playa, centro, hospital o universidad) sin que se llene ninguna parada. Partida sin fin, sin reto diario, con ranking semanal y otro permanente por mejor partida.\n- Cada juego tiene un reto del día igual para todos, con ranking diario y semanal por alias (sin cuentas ni correo).",
   "idioma": "es",
-  "id": "b6cb1c36bb17f7a35b0e"
+  "id": "6a560ee51fac18393c51"
  },
  {
   "url": "https://hbtdata.es/recursos/",

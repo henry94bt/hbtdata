@@ -32,6 +32,8 @@ const PAGINAS = [
   { archivo: 'juegos/canarismos/index.html', url: `${WEB}/juegos/canarismos/`, nombre: 'Canarismos', idioma: 'es' },
   { archivo: 'juegos/mas-o-menos/index.html', url: `${WEB}/juegos/mas-o-menos/`, nombre: '¿Más o menos?', idioma: 'es' },
   { archivo: 'juegos/cuanto-crees/index.html', url: `${WEB}/juegos/cuanto-crees/`, nombre: '¿Cuánto crees?', idioma: 'es' },
+  { archivo: 'juegos/red-guagua/index.html', url: `${WEB}/juegos/red-guagua/`, nombre: '¿Y la guagua?', idioma: 'es' },
+  { archivo: 'datos/vivienda-vacacional/index.html', url: `${WEB}/datos/vivienda-vacacional/`, nombre: 'Vivienda vacacional', idioma: 'es' },
   { archivo: 'recursos/index.html', url: `${WEB}/recursos/`, nombre: 'Recursos', idioma: 'es' },
   { archivo: 'proyectos/canarias-gas-tracker/index.html', url: `${WEB}/proyectos/canarias-gas-tracker/`, nombre: 'Canarias Gas Tracker', idioma: 'es' },
   { archivo: 'datos/index.html', url: `${WEB}/datos/`, nombre: 'Datos', idioma: 'es' },
