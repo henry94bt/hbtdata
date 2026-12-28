@@ -1,0 +1,60 @@
+{
+  "organismo": "Instituto Canario de Estadística (ISTAC)",
+  "estadistica": "Estadística Experimental de Vivienda Vacacional (operación C00065A)",
+  "cita": "Fuente: Instituto Canario de Estadística (ISTAC), Estadística Experimental de Vivienda Vacacional. Datos hasta noviembre de 2026, actualizados el 18/12/2026. Elaboración propia.",
+  "cita_corta": "Fuente: ISTAC, datos hasta noviembre de 2026. Elaboración propia.",
+  "datos_hasta": "2026-11",
+  "actualizado_por_istac": "2026-12-18",
+  "condiciones_de_uso": "https://www.gobiernodecanarias.org/istac/aviso_legal.html",
+  "datasets": [
+    {
+      "id": "C00065A_000061",
+      "version": "1.35",
+      "actualizado": "2026-12-18",
+      "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000061/1.35"
+    },
+    {
+      "id": "C00065A_000062",
+      "version": "1.31",
+      "actualizado": "2026-12-16",
+      "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000062/1.31"
+    }
+  ],
+  "archivos": [
+    {
+      "id": "cifras_clave",
+      "titulo": "Cifras clave para titulares y textos",
+      "filas": 10,
+      "csv": "cifras_clave.csv",
+      "json": "cifras_clave.json"
+    },
+    {
+      "id": "h1_evolucion",
+      "titulo": "Viviendas vacacionales disponibles y variación interanual",
+      "filas": 760,
+      "csv": "h1_evolucion.csv",
+      "json": "h1_evolucion.json"
+    },
+    {
+      "id": "h2_donde_crece",
+      "titulo": "Dónde crece y dónde baja la vivienda vacacional, por municipios",
+      "filas": 59,
+      "csv": "h2_donde_crece.csv",
+      "json": "h2_donde_crece.json"
+    },
+    {
+      "id": "h3_precio_o_noches",
+      "titulo": "De dónde sale el cambio en el ingreso por vivienda: precio o noches",
+      "filas": 67,
+      "csv": "h3_precio_o_noches.csv",
+      "json": "h3_precio_o_noches.json"
+    },
+    {
+      "id": "municipios",
+      "titulo": "Los 88 municipios y si se pueden comparar",
+      "filas": 88,
+      "csv": "municipios.csv",
+      "json": "municipios.json"
+    }
+  ]
+}

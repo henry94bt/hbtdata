@@ -1,0 +1,11 @@
+cifra,valor,unidad
+viviendas,45655.0,"viviendas, media mensual"
+var_viviendas,-0.6,%
+ingresos,227994452.0,euros en el periodo
+var_ingresos,10.3,%
+ingreso_por_vivienda_mes,2497.0,euros por vivienda y mes
+var_ingreso_por_vivienda,11.0,%
+municipios_analizados,59.0,municipios
+municipios_que_crecen,24.0,municipios
+municipios_que_vuelven_a_crecer,20.0,municipios
+municipios_que_ganan_mas_por_vivienda,57.0,municipios

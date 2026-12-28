@@ -2,6 +2,18 @@
 
 Sección de datos de Canarias. Cada página responde a una pregunta («¿Dónde está la gasolina más barata de Gran Canaria?»), con gráfico en la paleta de la marca, fecha y fuente debajo de cada gráfico, y los datos descargables.
 
+## Vivienda vacacional
+
+`/datos/vivienda-vacacional/`: ¿dónde crece la vivienda vacacional? Buscador con los 88 municipios (cada uno tiene su enlace: `#mogan`), quién gana y quién pierde viviendas, precio o noches, y el salto de agosto de 2026.
+
+Los datos los calcula y comprueba el proyecto `observatorio-vv-canarias` desde la API del ISTAC. Aquí solo se copian y se pintan. Cuando el ISTAC publique un mes nuevo:
+
+```bash
+python3 _taller/datos/vivienda.py --desde RUTA/observatorio-vv-canarias/exportado
+```
+
+`generar.py` rehace también esta página cada mañana con los datos que ya hay, para que no se pierda de la portada, el sitemap ni `llms.txt`. No calcula nada nuevo.
+
 ## Gasolina
 
 | Página | Qué tiene |

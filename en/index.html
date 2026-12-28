@@ -82,12 +82,16 @@
   .menu-boton:hover .circulo{border-color:var(--ocre)}
   .menu-boton:hover .circulo i{background:var(--ocre)}
   body.debajo .barra{background:linear-gradient(var(--fondo) 55%,transparent);padding-bottom:18px}
-  body.debajo .quien>.enlace:not(#destacado){display:none}
-  #destacado{display:block;margin-top:4px;text-decoration:none}
-  #destacado b{color:var(--ocre)}
+  body.debajo .quien>.enlace{display:none}
+  /* Juegos: siempre a la vista en la cabecera, también al bajar */
+  #destacado{margin:4px 26px 0 auto;padding:12px 18px;border-color:var(--ocre);color:var(--ocre);background:var(--fondo)}
+  #destacado:hover{background:var(--ocre);color:var(--fondo)}
   @media(max-width:760px){
     .barra{padding-top:18px}
-    .quien .rol,.barra .redes,.menu-boton>.mono,.quien .largo{display:none}
+    .quien .rol,.barra .redes,.menu-boton>.mono,.quien .largo,.acciones .largo{display:none}
+    .barra{flex-wrap:wrap}
+    .barra .quien{flex:1 1 calc(100% - 130px);min-width:0}
+    #destacado{order:3;margin:10px auto 0 0;padding:9px 14px}
     .quien{gap:8px}
     .menu-boton .circulo{width:42px;height:42px}
   }
@@ -346,8 +350,8 @@
       <span class="mono" style="color:var(--claro)">Henry Barrios Thornhill<span class="rol"> / Data analyst</span></span>
     </a>
     <a class="enlace" href="#proyectos"><span class="largo">Skip the experience / </span>See all projects</a>
-    <a id="destacado" class="enlace" href="../juegos/" hreflang="es"><b>●</b> Games<span class="largo">: how much do you know about the Canary Islands? (in Spanish)</span></a>
   </div>
+  <a id="destacado" class="pildora" href="../juegos/" hreflang="es">Games</a>
   <div class="derecha">
     <nav class="idioma mono" aria-label="Language"><a href="../" hreflang="es" lang="es" title="Versión en español">ES</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></nav>
     <nav class="redes" aria-label="Social media">
@@ -394,7 +398,7 @@
         <p class="mono"><b>//00</b> &nbsp;hbtdata / Data from the Canary Islands</p>
         <h1 class="titular">Data explained with things from here.</h1>
         <p class="texto">I'm Henry Barrios Thornhill, a data analyst in Gran Canaria, in the Canary Islands. I build my own tools with public data and show how they are made.</p>
-        <div class="acciones"><a class="pildora" href="#proyectos" data-escena="1">Enter <svg class="ico trazo"><use href="#i-abajo"/></svg></a></div>
+        <div class="acciones"><a class="pildora" href="#proyectos" data-escena="1">Enter <svg class="ico trazo"><use href="#i-abajo"/></svg></a><a class="pildora llena" href="../juegos/" hreflang="es"><span>Play<span class="largo"> the Canary Islands quiz (in Spanish)</span></span></a></div>
       </article>
 
       <article class="escena" data-forma="islas" data-tono="suave" data-etiquetas="Seven islands / Public data / Open source">

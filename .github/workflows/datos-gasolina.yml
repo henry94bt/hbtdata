@@ -5,7 +5,7 @@ name: Datos · gasolina
 
 on:
   schedule:
-    - cron: '23 7 * * *'    # 07:23 UTC: 7:23 en Canarias en invierno, 8:23 en verano
+    - cron: '23 9 * * *'    # 09:23 UTC: tras la descarga de las 8:30 (hora canaria) de Canarias Gas Tracker
     - cron: '41 12 * * *'   # repescas: solo hacen algo si a esa hora aún no están los precios de hoy
     - cron: '17 16 * * *'   # (la API del Ministerio a veces pasa horas o días dando 503, y GitHub
     - cron: '47 19 * * *'   #  retrasa a menudo las tareas programadas, así que hay más de una repesca)
@@ -31,8 +31,10 @@ jobs:
 
       - name: Descargar precios y rehacer las páginas
         run: |
-          if [ -n "${{ github.event.schedule }}" ] && [ "${{ github.event.schedule }}" != "23 7 * * *" ]; then
-            python3 _taller/datos/generar.py --si-falta
+          if [ -n "${{ github.event.schedule }}" ] && [ "${{ github.event.schedule }}" != "23 9 * * *" ]; then
+            # Una repesca que no consigue los precios no se marca como fallo: así GitHub avisa
+            # por correo como mucho una vez al día (la tirada de las 7:23), no cuatro.
+            python3 _taller/datos/generar.py --si-falta || echo "::warning::Repesca sin precios: la API del Ministerio sigue sin responder"
           else
             python3 _taller/datos/generar.py
           fi

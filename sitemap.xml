@@ -47,42 +47,50 @@
     <loc>https://hbtdata.es/juegos/cuanto-crees/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
+  <url>
+    <loc>https://hbtdata.es/juegos/red-guagua/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
   <!-- datos -->
   <url>
     <loc>https://hbtdata.es/datos/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/lanzarote/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/fuerteventura/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/gran-canaria/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/tenerife/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/la-gomera/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/la-palma/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hbtdata.es/datos/gasolina/el-hierro/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://hbtdata.es/datos/vivienda-vacacional/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <!-- /datos -->
   <!-- recursos -->
@@ -155,4 +163,8 @@
     <lastmod>2026-11-25</lastmod>
   </url>
   <!-- /recursos -->
+  <url>
+    <loc>https://hbtdata.es/lascanteras</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
 </urlset>

@@ -1,0 +1,59 @@
+{
+  "id": "cifras_clave",
+  "titulo": "Cifras clave para titulares y textos",
+  "pregunta": "¿Qué números se citan en la web y en redes?",
+  "periodo": {
+    "desde": "2026-10",
+    "hasta": "2026-11",
+    "comparado_con": [
+      "2025-10",
+      "2025-11"
+    ]
+  },
+  "fuente": {
+    "organismo": "Instituto Canario de Estadística (ISTAC)",
+    "estadistica": "Estadística Experimental de Vivienda Vacacional (operación C00065A)",
+    "cita": "Fuente: Instituto Canario de Estadística (ISTAC), Estadística Experimental de Vivienda Vacacional. Datos hasta noviembre de 2026, actualizados el 18/12/2026. Elaboración propia.",
+    "cita_corta": "Fuente: ISTAC, datos hasta noviembre de 2026. Elaboración propia.",
+    "datos_hasta": "2026-11",
+    "actualizado_por_istac": "2026-12-18",
+    "condiciones_de_uso": "https://www.gobiernodecanarias.org/istac/aviso_legal.html",
+    "datasets": [
+      {
+        "id": "C00065A_000061",
+        "version": "1.35",
+        "actualizado": "2026-12-18",
+        "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000061/1.35"
+      },
+      {
+        "id": "C00065A_000062",
+        "version": "1.31",
+        "actualizado": "2026-12-16",
+        "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000062/1.31"
+      }
+    ]
+  },
+  "avisos": [
+    "«Disponible» es la vivienda reservada al menos una vez en el mes o en el anterior, no toda la anunciada.",
+    "Importes en euros corrientes, sin descontar la inflación.",
+    "Estadística experimental: el ISTAC puede revisar meses ya publicados.",
+    "Agosto de 2026: las viviendas disponibles suben un 9,6 % en un mes y en casi todos los municipios a la vez. Posible cambio en la captura de datos, sin confirmar con el ISTAC."
+  ],
+  "columnas": {
+    "cifra": "Identificador estable de la cifra",
+    "valor": "Valor numérico",
+    "unidad": "Unidad del valor"
+  },
+  "datos": [
+    {"cifra": "viviendas", "valor": 45655.0, "unidad": "viviendas, media mensual"},
+    {"cifra": "var_viviendas", "valor": -0.6, "unidad": "%"},
+    {"cifra": "ingresos", "valor": 227994452.0, "unidad": "euros en el periodo"},
+    {"cifra": "var_ingresos", "valor": 10.3, "unidad": "%"},
+    {"cifra": "ingreso_por_vivienda_mes", "valor": 2497.0, "unidad": "euros por vivienda y mes"},
+    {"cifra": "var_ingreso_por_vivienda", "valor": 11.0, "unidad": "%"},
+    {"cifra": "municipios_analizados", "valor": 59.0, "unidad": "municipios"},
+    {"cifra": "municipios_que_crecen", "valor": 24.0, "unidad": "municipios"},
+    {"cifra": "municipios_que_vuelven_a_crecer", "valor": 20.0, "unidad": "municipios"},
+    {"cifra": "municipios_que_ganan_mas_por_vivienda", "valor": 57.0, "unidad": "municipios"}
+  ]
+}

@@ -1,0 +1,60 @@
+municipio_id,municipio,isla,viviendas_hace_1_anio,viviendas,saldo_viviendas,var_viviendas_pct,var_viviendas_anterior_pct,volvio_a_crecer,var_ingresos_pct,ingreso_vivienda_mes_eur,var_ingreso_vivienda_pct,situacion,tendencia_firme
+38006,Arona,Tenerife,4433,4675,241.5,5.4,-2.1,true,18.1,2616,12.0,crece y gana mas,true
+38001,Adeje,Tenerife,3990,4155,165.0,4.1,-2.4,true,12.3,3346,7.9,crece y gana mas,true
+35024,Teguise,Lanzarote,1550,1631,80.5,5.2,-7.3,true,13.3,2468,7.7,crece y gana mas,true
+35012,Mogán,Gran Canaria,1710,1789,79.0,4.6,-0.5,true,23.9,2674,18.4,crece y gana mas,true
+38040,Santiago del Teide,Tenerife,958,1018,60.0,6.3,-2.5,true,18.9,2722,11.9,crece y gana mas,true
+35003,Antigua,Fuerteventura,963,1017,54.0,5.6,-2.1,true,17.5,2268,11.3,crece y gana mas,true
+35028,Tías,Lanzarote,2003,2056,53.0,2.6,-6.7,true,14.7,3235,11.8,crece y gana mas,true
+38009,Breña Baja,La Palma,119,164,45.5,38.4,-12.5,true,68.6,1671,21.8,crece y gana mas,true
+38035,San Miguel de Abona,Tenerife,910,954,44.5,4.9,-6.2,true,21.9,2642,16.2,crece y gana mas,true
+38037,Santa Cruz de La Palma,La Palma,183,221,38.0,20.8,0.0,false,33.0,1712,10.2,crece y gana mas,true
+35004,Arrecife,Lanzarote,472,510,37.5,7.9,-7.4,true,15.3,1912,6.8,crece y gana mas,true
+38048,Valverde,El Hierro,184,210,26.5,14.4,-15.2,true,55.7,1442,36.1,crece y gana mas,true
+38049,Valle Gran Rey,La Gomera,331,355,24.0,7.3,-2.7,true,20.4,1492,12.3,crece y gana mas,true
+38901,El Pinar de El Hierro,El Hierro,119,142,23.5,19.8,-0.4,true,60.9,1426,34.3,crece y gana mas,true
+35002,Agüimes,Gran Canaria,244,260,15.5,6.4,3.2,false,28.7,1779,21.0,crece y gana mas,true
+35025,Tejeda,Gran Canaria,100,115,14.5,14.5,-4.8,true,37.7,1918,20.2,crece y gana mas,true
+38024,Los Llanos de Aridane,La Palma,426,437,11.0,2.6,2.2,false,32.8,1655,29.4,crece y gana mas,true
+35015,Pájara,Fuerteventura,1120,1130,10.0,0.9,-4.3,true,13.7,2140,12.7,crece y gana mas,true
+35018,San Bartolomé,Lanzarote,353,362,9.0,2.6,8.1,false,17.4,2257,14.5,crece y gana mas,true
+38050,Vallehermoso,La Gomera,123,129,6.5,5.3,-3.5,true,53.9,1380,46.2,crece y gana mas,true
+38047,Tijarafe,La Palma,254,259,4.5,1.8,-16.7,true,21.0,2614,18.9,crece y gana mas,true
+35033,Vega de San Mateo,Gran Canaria,106,110,4.0,3.8,-5.4,true,32.3,1879,27.5,crece y gana mas,true
+38031,Los Realejos,Tenerife,256,260,4.0,1.6,-5.7,true,5.0,2294,3.4,crece y gana mas,true
+35022,Santa Lucía de Tirajana,Gran Canaria,196,198,2.0,1.0,-20.0,true,13.8,1709,12.6,crece y gana mas,false
+38041,El Sauzal,Tenerife,105,104,-0.5,-0.5,-19.3,false,15.7,3205,16.2,baja y gana mas,false
+35029,Tinajo,Lanzarote,250,249,-1.0,-0.4,-11.7,false,23.0,2326,23.5,baja y gana mas,false
+38036,San Sebastián de La Gomera,La Gomera,131,130,-1.0,-0.8,-3.7,false,11.3,1511,12.1,baja y gana mas,true
+35010,Haría,Lanzarote,519,517,-1.5,-0.3,-13.9,false,11.2,2337,11.5,baja y gana mas,false
+38013,Frontera,El Hierro,156,155,-1.5,-1.0,-6.6,false,28.4,1543,29.6,baja y gana mas,false
+38029,Puntagorda,La Palma,110,108,-2.0,-1.8,-12.4,false,4.5,2213,6.5,baja y gana mas,true
+38021,Hermigua,La Gomera,134,129,-5.0,-3.7,-14.9,false,8.7,1365,13.0,baja y gana mas,true
+38022,Icod de los Vinos,Tenerife,497,492,-5.0,-1.0,-8.3,false,10.5,1701,11.6,baja y gana mas,false
+38019,Guía de Isora,Tenerife,574,566,-8.0,-1.4,-12.6,false,28.5,2486,30.3,baja y gana mas,true
+38015,Garachico,Tenerife,199,188,-10.5,-5.3,6.1,false,3.0,1967,8.8,baja y gana mas,true
+38042,Los Silos,Tenerife,113,102,-11.0,-9.8,-4.7,false,5.6,1560,17.0,baja y gana mas,true
+38027,El Paso,La Palma,199,187,-12.0,-6.0,-18.0,false,18.0,1881,25.6,baja y gana mas,true
+35017,Puerto del Rosario,Fuerteventura,314,301,-13.0,-4.1,-8.2,false,11.0,2019,15.8,baja y gana mas,false
+35001,Agaete,Gran Canaria,262,248,-14.5,-5.5,1.9,false,-0.1,2311,5.8,baja y gana mas,true
+35006,Arucas,Gran Canaria,118,102,-16.0,-13.6,-5.6,false,-19.3,2020,-6.6,baja y gana menos,true
+38025,La Matanza de Acentejo,Tenerife,164,147,-17.5,-10.7,1.5,false,-3.7,2494,7.8,baja y gana mas,true
+38043,Tacoronte,Tenerife,315,298,-17.5,-5.6,-4.0,false,-3.6,1730,2.1,baja y gana mas,true
+38020,Güímar,Tenerife,245,226,-19.5,-8.0,-13.4,false,3.2,1701,12.2,baja y gana mas,true
+38045,Tazacorte,La Palma,161,141,-20.0,-12.5,9.6,false,11.6,1821,27.5,baja y gana mas,true
+35030,Tuineje,Fuerteventura,378,351,-27.0,-7.2,-2.8,false,20.1,2182,29.4,baja y gana mas,true
+35026,Telde,Gran Canaria,414,386,-27.5,-6.7,-7.3,false,13.6,2099,21.7,baja y gana mas,true
+38039,Santa Úrsula,Tenerife,185,148,-37.0,-20.1,-14.0,false,3.7,2887,29.8,baja y gana mas,true
+35009,Gáldar,Gran Canaria,193,155,-37.5,-19.5,1.6,false,7.9,1983,34.0,baja y gana mas,true
+38011,Candelaria,Tenerife,386,348,-38.0,-9.9,-4.0,false,-4.3,1821,6.2,baja y gana mas,true
+38023,San Cristóbal de La Laguna,Tenerife,566,527,-39.0,-6.9,-5.8,false,7.2,1850,15.2,baja y gana mas,true
+38032,El Rosario,Tenerife,269,229,-40.5,-15.1,-1.5,false,-21.6,2363,-7.7,baja y gana menos,true
+38017,Granadilla de Abona,Tenerife,1192,1141,-51.0,-4.3,-9.3,false,1.5,2152,6.1,baja y gana mas,true
+38005,Arico,Tenerife,517,456,-60.5,-11.7,-15.3,false,-5.8,1853,6.6,baja y gana mas,true
+35034,Yaiza,Lanzarote,2221,2158,-63.0,-2.8,-8.8,false,-1.9,3513,0.9,baja y gana mas,true
+38038,Santa Cruz de Tenerife,Tenerife,952,888,-64.0,-6.7,2.1,false,2.9,2021,10.3,baja y gana mas,true
+38026,La Orotava,Tenerife,354,290,-64.5,-18.2,-11.4,false,-8.4,2214,12.0,baja y gana mas,true
+35014,La Oliva,Fuerteventura,3582,3512,-70.0,-2.0,-0.7,false,6.7,2468,8.8,baja y gana mas,true
+38028,Puerto de la Cruz,Tenerife,1156,1077,-79.0,-6.8,-0.0,false,3.5,1974,11.0,baja y gana mas,true
+35019,San Bartolomé de Tirajana,Gran Canaria,3578,3451,-126.5,-3.5,-5.4,false,2.2,2920,5.9,baja y gana mas,true
+35016,Las Palmas de Gran Canaria,Gran Canaria,2496,2269,-227.5,-9.1,8.0,false,2.7,2140,13.0,baja y gana mas,true

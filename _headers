@@ -8,3 +8,16 @@
 /juegos/avisos/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# Postales de Las Canteras: lo que lleva huella en el nombre no caduca; el resto, un día
+/lascanteras
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/lascanteras/*
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=86400
+
+/lascanteras/assets/index-*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
