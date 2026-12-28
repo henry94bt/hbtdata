@@ -9,7 +9,7 @@ export const RESPUESTAS = [
     es: /\b(chat(bot)?|asistente)\b.*\b(mi|tu|una|para)\b.*\b(web|p[aá]gina|negocio|empresa|tienda|restaurante)|\b(montar|hacer|poner|tener)\b.*\b(un )?(chat|chatbot|asistente)\b|\bun (chat|chatbot|asistente) (as[ií]|como este|igual)\b/i,
     en: /\b(chat(bot)?|assistant)\b.*\b(my|your|a)\b.*\b(site|website|page|business)|\b(build|make|add|get)\b.*\b(a )?(chat|chatbot|assistant)\b/i,
     textos: {
-      es: 'Sí. Este chat lo ha montado Henry y puede hacer uno igual para la web de tu negocio: responde solo con tu información (servicios, carta, horarios, preguntas frecuentes), no guarda las conversaciones y te avisa cuando alguien quiere contratar. El precio y el plazo te los da por escrito antes de empezar. Cuéntale tu negocio en el formulario y te contesta con una propuesta sin compromiso.',
+      es: 'Sí. Este chat lo ha montado Henry y puede hacer uno igual para la web de tu negocio: responde solo con tu información (servicios, carta, horarios, preguntas frecuentes), no guarda las conversaciones y manda a tu formulario de contacto a quien quiere contratar. El precio y el plazo te los da por escrito antes de empezar. Cuéntale tu negocio en el formulario y te contesta con una propuesta sin compromiso.',
       en: 'Yes. Henry built this chat and can build one like it for your business website: it only answers with your own information (services, menu, opening hours, FAQ), it does not store conversations and it points people to you when they want to hire. Price and timing are given in writing before starting. Tell him about your business through the contact form and he will reply with a no-obligation proposal.',
     },
     fuente: { url: '/webs/#procesos', titulo: 'Procesos con IA' },
