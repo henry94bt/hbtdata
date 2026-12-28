@@ -50,15 +50,35 @@ AJUSTES.umbral = 0.15; // los vectores de juguete se parecen menos que los de bg
 const db = d1();
 const base = { DB: db, SAL: 'sal-de-pruebas', ADMIN: 'clave-de-pruebas-larga-123' };
 
-// 1. Sin enlace AI: avisa de que no está activado, sin romper.
-let r = await pregunta({ ...base }, '¿Cuánto cuesta una web?');
+// 1. Sin enlace AI: avisa de que no está activado, sin romper. Las preparadas funcionan igual.
+let r = await pregunta({ ...base }, '¿Qué webs has hecho?');
 assert.equal(r.tipo, 'apagado');
+r = await pregunta({ ...base }, '¿Cuánto cuesta una web?');
+assert.equal(r.tipo, 'preparada');
+
+// 1b. Respuestas preparadas: sin IA, con botón de contacto, y no se confunden con otros temas.
+const casos = [
+  ['¿Cuánto cuesta una web?', 'es', 'precio'], ['¿Cuánto tardas en hacerla?', 'es', 'plazo'],
+  ['¿Puedes montar un chat así en mi web?', 'es', 'chat'], ['¿Trabajas con negocios de Tenerife?', 'es', 'zona'],
+  ['¿Y en inglés?', 'es', 'ingles'], ['¿Saldré en Google?', 'es', 'google'], ['How much does a website cost?', 'en', 'precio'],
+];
+for (const [q, idioma, id] of casos) {
+  const ai = aiFalso();
+  const x = await pregunta({ ...base, AI: ai }, q, { idioma });
+  assert.equal(x.tipo, 'preparada', q);
+  assert.equal(x.contacto, true);
+  assert.equal(ai.llamadas.emb + ai.llamadas.modelo.length, 0, q);
+  const { RESPUESTAS } = await import('../chat-respuestas.js');
+  assert.equal(x.respuesta, RESPUESTAS.find((r) => r.id === id).textos[idioma], q);
+}
+r = await pregunta({ ...base, AI: aiFalso() }, '¿Cuánto cuesta la gasolina en Tenerife?');
+assert.notEqual(r.tipo, 'preparada');
+console.log('✔ respuestas preparadas');
 
 // 2. Pregunta de la web: responde, con fuentes y botón de contacto. Primera vez: calcula los vectores de todos los trozos.
 let ai = aiFalso();
-r = await pregunta({ ...base, AI: ai }, '¿Cuánto cuesta una web para mi negocio?');
+r = await pregunta({ ...base, AI: ai }, '¿Qué webs has hecho para negocios?');
 assert.equal(r.tipo, 'ok', JSON.stringify(r));
-assert.equal(r.contacto, true);
 assert.ok(r.fuentes.length >= 1 && r.fuentes.every((f) => f.url.startsWith('/')), JSON.stringify(r.fuentes));
 const guardados = (await db.prepare('SELECT COUNT(*) n FROM chat_vectores').first()).n;
 assert.ok(guardados > 50, `vectores guardados: ${guardados}`);
@@ -66,7 +86,7 @@ console.log(`✔ responde con contexto (${guardados} trozos indexados en D1, fue
 
 // 3. Segunda pregunta: ya no recalcula los trozos (solo el embedding de la pregunta).
 ai = aiFalso();
-await pregunta({ ...base, AI: ai }, '¿Haces webs en inglés?');
+await pregunta({ ...base, AI: ai }, '¿Qué proyectos de datos tienes?');
 assert.equal(ai.llamadas.textos, 1);
 console.log('✔ reutiliza los vectores guardados');
 

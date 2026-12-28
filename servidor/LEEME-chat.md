@@ -1,6 +1,6 @@
 # Chat de hbtdata.es
 
-Una burbuja abajo a la derecha de `/webs/` que responde **solo con lo que pone en la web**. Sirve para que los negocios pregunten (qué haces, cómo trabajas, si haces webs en inglés…) y, de paso, para enseñarles que Henry sabe montar un chat así en su web. Cuando la pregunta suena a cliente, la respuesta trae un botón «Contarle mi caso a Henry» que lleva al formulario de contacto.
+Una burbuja abajo a la derecha de la portada, `/en/` y `/webs/` que responde **solo con lo que pone en la web**. Sirve para que los negocios pregunten (qué haces, cómo trabajas, si haces webs en inglés…) y, de paso, para enseñarles que Henry sabe montar un chat así en su web. Cuando la pregunta suena a cliente, la respuesta trae un botón «Contarle mi caso a Henry» que lleva al formulario de contacto.
 
 ```
 navegador (assets/chat.js)
@@ -8,6 +8,7 @@ navegador (assets/chat.js)
    ▼
 Pages Function (functions/api/chat.js → servidor/chat.js)
    1. ¿mismo origen? ¿pregunta corta? ¿pinta de código? ¿saludo?
+   1b. ¿es una pregunta típica de cliente (precio, plazo, un chat así…)? → respuesta preparada, SIN IA
    2. límites del día: 30 preguntas por conexión y 300 en total (tabla limites de D1)
    3. embedding de la pregunta (Workers AI, bge-m3) y parecido con cada trozo de la web
    4. si ninguno pasa el UMBRAL → texto fijo, SIN llamar al modelo
@@ -26,6 +27,7 @@ No guarda conversaciones ni cookies. Está contado en `/privacidad/`.
 | `assets/chat.js` | La burbuja. Se añade a una página con `<script defer src="../assets/chat.js"></script>` (en inglés, `data-idioma="en"`). |
 | `functions/api/chat.js` | La ruta `/api/chat`. |
 | `servidor/chat.js` | La lógica: textos, reglas del modelo (`SISTEMA`), filtros y `AJUSTES` (modelos, umbral, límites). |
+| `servidor/chat-respuestas.js` | Las **respuestas preparadas**: lo que más pregunta un cliente (precio, plazo, un chat así, otras islas, inglés, Google, dominio, mantenimiento, cómo se trabaja, contacto). Se contestan siempre igual, con el texto de la web, sin gastar IA. Aquí se cambian los textos. |
 | `servidor/chat-trozos.js` | Los trozos de la web que conoce el chat. **Se genera**, no se edita a mano. |
 | `servidor/chat-indexar.mjs` | Genera los trozos a partir de las páginas, `llms.txt` y los textos de `EXTRA`. |
 | `servidor/pruebas/chat.mjs` | Pruebas sin Cloudflare (IA simulada): `node servidor/pruebas/chat.mjs`. |
@@ -78,7 +80,7 @@ Nada en el plan gratis:
 
 ## Medición (GoatCounter)
 
-Sin guardar nada de lo escrito: `chat/abre`, `chat/pregunta/<tipo>` (ok, fuera, codigo, saludo, limite, cupo, error) y `chat/contacto` (clic en el botón de contacto).
+Sin guardar nada de lo escrito: `chat/abre`, `chat/pregunta/<tipo>` (ok, preparada, fuera, codigo, saludo, limite, cupo, error) y `chat/contacto` (clic en el botón de contacto).
 
 ## Para llevarlo a clientes
 

@@ -16,6 +16,7 @@
 // No se guarda ni se registra el texto de las conversaciones.
 
 import TROZOS from './chat-trozos.js';
+import { preparada } from './chat-respuestas.js';
 import { json, cuerpo, Fallo, bd, limite, fechaCanaria, sha256 } from './juegos.js';
 
 export const AJUSTES = {
@@ -90,9 +91,14 @@ export async function responde(contexto) {
 
   if (pregunta.length < 2) throw new Fallo(400, 'Pregunta vacía.');
   if (pregunta.length > LIMITES.pregunta) return responder(t.largo, 'largo');
-  if (!env.AI) return responder(t.apagado, 'apagado');
   if (pareceCodigo(pregunta)) return responder(t.codigo, 'codigo', { contacto: true });
   if (esSaludo(pregunta)) return responder(t.saludo, 'saludo');
+
+  // Lo que más pregunta un cliente tiene respuesta preparada (servidor/chat-respuestas.js): sin IA y siempre igual.
+  const fija = preparada(pregunta, idioma);
+  if (fija) return json({ respuesta: fija.textos[idioma], fuentes: [fija.fuente], tipo: 'preparada', contacto: true });
+
+  if (!env.AI) return responder(t.apagado, 'apagado');
 
   // Límites: por conexión (IP cifrada con SAL y distinta cada día) y en total al día.
   let db = null;

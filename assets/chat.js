@@ -24,6 +24,7 @@
       subtitulo: 'Webs, procesos con IA y proyectos',
       bienvenida: 'Hola. Soy el asistente de hbtdata.es, una IA que responde con lo que pone en esta web. Por cierto: este chat lo ha montado Henry, y puede hacer uno igual para tu negocio. ¿Qué quieres saber?',
       sugerencias: ['¿Cuánto cuesta una web?', '¿Qué tareas se pueden hacer con IA?', '¿Puedes montar un chat así en mi web?'],
+      sugerenciasPortada: ['¿Qué proyectos ha hecho Henry?', '¿Haces webs para negocios?', '¿Puedes montar un chat así en mi web?'],
       contacto: 'Contarle mi caso a Henry',
       placeholder: 'Escribe tu pregunta',
       enviar: 'Enviar',
@@ -41,6 +42,7 @@
       subtitulo: 'Websites, AI processes and projects',
       bienvenida: "Hi. I'm the hbtdata.es assistant, an AI that answers with what's on this site. By the way, Henry built this chat and can build one like it for your business. What would you like to know?",
       sugerencias: ['What projects has Henry built?', 'Can you build my website in English?', 'Could you add a chat like this to my site?'],
+      sugerenciasPortada: ['What projects has Henry built?', 'Do you build websites for businesses?', 'Could you add a chat like this to my site?'],
       contacto: 'Tell Henry about my project',
       placeholder: 'Type your question',
       enviar: 'Send',
@@ -148,7 +150,8 @@
   caja.setAttribute('aria-label', T.placeholder);
   enviar.setAttribute('aria-label', T.enviar);
 
-  T.sugerencias.forEach(function (s) {
+  var enWebs = /^\/webs\//.test(location.pathname);
+  (enWebs ? T.sugerencias : T.sugerenciasPortada).forEach(function (s) {
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = s;
@@ -223,7 +226,7 @@
         pintar('asistente', respuesta, d && d.fuentes, d && d.contacto);
         medir({ accion: 'pregunta', tipo: (d && d.tipo) || 'error' });
         // Solo las respuestas de verdad entran en el historial que se reenvía.
-        if (d && d.tipo === 'ok') {
+        if (d && (d.tipo === 'ok' || d.tipo === 'preparada')) {
           historial.push({ rol: 'usuario', texto: texto }, { rol: 'asistente', texto: respuesta });
         }
       })
