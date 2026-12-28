@@ -38,7 +38,7 @@ Solo falta un enlace; la base de datos `DB` y el secreto `SAL` ya están por los
 2. Nombre de variable: `AI`. Hazlo en **Production** y en **Preview**.
 3. Redesplegar (un push o *Retry deployment*).
 
-Sin el enlace `AI`, la burbuja sale igual pero contesta que el chat aún no está activado.
+Sin el enlace `AI`, la burbuja sale igual pero contesta que el chat aún no está activado. Si ya lo pusiste y sigue diciéndolo, es que falta un despliegue nuevo: el enlace solo se aplica a los despliegues hechos después de añadirlo, y el de Preview es aparte del de Production.
 
 La primera pregunta tarda unos segundos más: calcula los vectores de todos los trozos y los guarda en D1 (tabla `chat_vectores`). Desde ahí solo calcula los de los trozos nuevos.
 
