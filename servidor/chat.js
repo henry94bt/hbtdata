@@ -76,6 +76,9 @@ Si la persona tiene un negocio o muestra interés en una web, un chat como este,
 
 Estilo: responde en el idioma de la pregunta. En español, usa el español de Canarias (tuteo, "ustedes" en vez de "vosotros"), cercano y claro, sin coletillas. Como mucho 80 palabras, texto plano, sin markdown ni listas largas.`;
 
+const TAREA = /\b(hazme|escr[ií]beme|progr[aá]ma(me)?|c[oó]digo|script|traduce|trad[uú]ceme|redacta|red[aá]ctame|res[uú]meme|deberes|ejercicio|ensayo|write me|code|translate|summari[sz]e|homework|essay)\b/i;
+const DE_HBTDATA = /\b(webs?|p[aá]gina|chat|tienda|landing|presupuesto|dashboard|informe|negocio|henry|hbtdata|website|business)\b/i;
+
 // Preguntas de alguien que podría ser cliente: el chat enseña el botón de contacto.
 const INTERES = /\b(presupuesto|precio|cu[aá]nto (cuesta|vale|cobras)|tarifa|contratar|encargar|web para|p[aá]gina web|tienda online|mi negocio|mi empresa|mi restaurante|mi tienda|chat(bot)?|automatiz|proceso|propuesta|contact|hablar con henry|reuni[oó]n|llamada|quote|price|cost|hire|my business|website for)\w*/i;
 
@@ -93,10 +96,12 @@ export async function responde(contexto) {
   if (pregunta.length > LIMITES.pregunta) return responder(t.largo, 'largo');
   if (pareceCodigo(pregunta)) return responder(t.codigo, 'codigo', { contacto: true });
   if (esSaludo(pregunta)) return responder(t.saludo, 'saludo');
+  // Encargos que no son de hbtdata («hazme un script», «tradúceme», «resúmeme…»): texto fijo, sin IA.
+  if (TAREA.test(pregunta) && !DE_HBTDATA.test(pregunta)) return responder(t.codigo, 'codigo', { contacto: true });
 
   // Lo que más pregunta un cliente tiene respuesta preparada (servidor/chat-respuestas.js): sin IA y siempre igual.
   const fija = preparada(pregunta, idioma);
-  if (fija) return json({ respuesta: fija.textos[idioma], fuentes: [fija.fuente], tipo: 'preparada', contacto: true });
+  if (fija) return json({ respuesta: fija.textos[idioma], fuentes: [fija.fuente], tipo: 'preparada', contacto: fija.contacto !== false });
 
   if (!env.AI) return responder(t.apagado, 'apagado');
 

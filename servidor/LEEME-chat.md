@@ -7,7 +7,7 @@ navegador (assets/chat.js)
    │  POST /api/chat {pregunta, historial, idioma}
    ▼
 Pages Function (functions/api/chat.js → servidor/chat.js)
-   1. ¿mismo origen? ¿pregunta corta? ¿pinta de código? ¿saludo?
+   1. ¿mismo origen? ¿pregunta corta? ¿pinta de código o de encargo («hazme», «tradúceme»)? ¿saludo?
    1b. ¿es una pregunta típica de cliente (precio, plazo, un chat así…)? → respuesta preparada, SIN IA
    2. límites del día: 30 preguntas por conexión y 300 en total (tabla limites de D1)
    3. embedding de la pregunta (Workers AI, bge-m3) y parecido con cada trozo de la web
@@ -27,7 +27,7 @@ No guarda conversaciones ni cookies. Está contado en `/privacidad/`.
 | `assets/chat.js` | La burbuja. Se añade a una página con `<script defer src="../assets/chat.js"></script>` (en inglés, `data-idioma="en"`). |
 | `functions/api/chat.js` | La ruta `/api/chat`. |
 | `servidor/chat.js` | La lógica: textos, reglas del modelo (`SISTEMA`), filtros y `AJUSTES` (modelos, umbral, límites). |
-| `servidor/chat-respuestas.js` | Las **respuestas preparadas**: lo que más pregunta un cliente (precio, plazo, un chat así, otras islas, inglés, Google, dominio, mantenimiento, cómo se trabaja, contacto). Se contestan siempre igual, con el texto de la web, sin gastar IA. Aquí se cambian los textos. |
+| `servidor/chat-respuestas.js` | Las **respuestas preparadas**: 26 preguntas típicas: de cliente (precio, plazo, un chat así, servicios, rediseño, página de campaña, dashboards, procesos con IA, qué hace la IA, sectores, webs hechas, por qué Henry, textos y fotos, datos del cliente, otras islas, inglés, Google, dominio, mantenimiento, cómo se trabaja, contacto), de empresas que contratan (oferta de trabajo, experiencia) y de la web (quién es Henry, proyectos, juegos, recursos). Gana la primera que encaje, en orden. Se contestan siempre igual, con el texto de la web, sin gastar IA. Aquí se cambian los textos. |
 | `servidor/chat-trozos.js` | Los trozos de la web que conoce el chat. **Se genera**, no se edita a mano. |
 | `servidor/chat-indexar.mjs` | Genera los trozos a partir de las páginas, `llms.txt` y los textos de `EXTRA`. |
 | `servidor/pruebas/chat.mjs` | Pruebas sin Cloudflare (IA simulada): `node servidor/pruebas/chat.mjs`. |

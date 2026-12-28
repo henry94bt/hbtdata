@@ -51,7 +51,7 @@ const db = d1();
 const base = { DB: db, SAL: 'sal-de-pruebas', ADMIN: 'clave-de-pruebas-larga-123' };
 
 // 1. Sin enlace AI: avisa de que no está activado, sin romper. Las preparadas funcionan igual.
-let r = await pregunta({ ...base }, '¿Qué webs has hecho?');
+let r = await pregunta({ ...base }, '¿De dónde salen los datos del Gas Tracker?');
 assert.equal(r.tipo, 'apagado');
 r = await pregunta({ ...base }, '¿Cuánto cuesta una web?');
 assert.equal(r.tipo, 'preparada');
@@ -71,13 +71,22 @@ for (const [q, idioma, id] of casos) {
   const { RESPUESTAS } = await import('../chat-respuestas.js');
   assert.equal(x.respuesta, RESPUESTAS.find((r) => r.id === id).textos[idioma], q);
 }
+for (const [q, id] of [['Tengo una oferta de trabajo para ti', 'empleo'], ['¿Haces webs para peluquerías?', 'sectores'], ['¿Qué proyectos ha hecho Henry?', 'proyectos'], ['¿Qué son los juegos?', 'juegos']]) {
+  const x = await pregunta({ ...base, AI: aiFalso() }, q);
+  assert.equal(x.tipo, 'preparada', q);
+  const { RESPUESTAS } = await import('../chat-respuestas.js');
+  assert.equal(x.respuesta, RESPUESTAS.find((r) => r.id === id).textos.es, q);
+  assert.equal(x.contacto, !['empleo', 'proyectos', 'juegos'].includes(id), q);
+}
+r = await pregunta({ ...base, AI: aiFalso() }, 'Hazme un script en Python que ordene una lista');
+assert.equal(r.tipo, 'codigo');
 r = await pregunta({ ...base, AI: aiFalso() }, '¿Cuánto cuesta la gasolina en Tenerife?');
 assert.notEqual(r.tipo, 'preparada');
 console.log('✔ respuestas preparadas');
 
 // 2. Pregunta de la web: responde, con fuentes y botón de contacto. Primera vez: calcula los vectores de todos los trozos.
 let ai = aiFalso();
-r = await pregunta({ ...base, AI: ai }, '¿Qué webs has hecho para negocios?');
+r = await pregunta({ ...base, AI: ai }, '¿Con qué herramientas está hecho el Gas Tracker?');
 assert.equal(r.tipo, 'ok', JSON.stringify(r));
 assert.ok(r.fuentes.length >= 1 && r.fuentes.every((f) => f.url.startsWith('/')), JSON.stringify(r.fuentes));
 const guardados = (await db.prepare('SELECT COUNT(*) n FROM chat_vectores').first()).n;
@@ -86,7 +95,7 @@ console.log(`✔ responde con contexto (${guardados} trozos indexados en D1, fue
 
 // 3. Segunda pregunta: ya no recalcula los trozos (solo el embedding de la pregunta).
 ai = aiFalso();
-await pregunta({ ...base, AI: ai }, '¿Qué proyectos de datos tienes?');
+await pregunta({ ...base, AI: ai }, '¿Qué es Historia para Gandules?');
 assert.equal(ai.llamadas.textos, 1);
 console.log('✔ reutiliza los vectores guardados');
 
@@ -100,7 +109,7 @@ console.log('✔ fuera de tema no gasta modelo');
 // 5. Código en la pregunta o en la respuesta.
 r = await pregunta({ ...base, AI: aiFalso() }, 'def ordena(lista): return sorted(lista)');
 assert.equal(r.tipo, 'codigo');
-r = await pregunta({ ...base, AI: aiFalso({ respuesta: '```python\nprint("hola")\n```' }) }, '¿Qué procesos con IA haces para negocios?');
+r = await pregunta({ ...base, AI: aiFalso({ respuesta: '```python\nprint("hola")\n```' }) }, '¿Cómo se actualiza el Gas Tracker?');
 assert.equal(r.tipo, 'codigo');
 console.log('✔ filtra código');
 
@@ -112,27 +121,27 @@ assert.equal(ai.llamadas.emb, 0);
 
 // 7. Modelo principal vacío → reserva.
 ai = aiFalso({ fallaPrincipal: true });
-r = await pregunta({ ...base, AI: ai }, '¿Qué webs has hecho para negocios?');
+r = await pregunta({ ...base, AI: ai }, '¿Con qué herramientas está hecho el Gas Tracker?');
 assert.equal(r.tipo, 'ok');
 assert.deepEqual(ai.llamadas.modelo, [AJUSTES.modelo, AJUSTES.modeloReserva]);
 console.log('✔ modelo de reserva');
 
 // 8. Cupo de Workers AI agotado.
-r = await pregunta({ ...base, AI: aiFalso({ cupo: true }) }, '¿Qué webs has hecho?');
+r = await pregunta({ ...base, AI: aiFalso({ cupo: true }) }, '¿De dónde salen los datos del Gas Tracker?');
 assert.equal(r.tipo, 'cupo');
 assert.equal(r.estado, 503);
 
 // 9. Límite por conexión.
 const env = { ...base, AI: aiFalso() };
-for (let i = 0; i < AJUSTES.porConexion; i++) await pregunta(env, '¿Qué webs haces?', { ip: '9.9.9.9' });
-r = await pregunta(env, '¿Qué webs haces?', { ip: '9.9.9.9' });
+for (let i = 0; i < AJUSTES.porConexion; i++) await pregunta(env, '¿Qué es Abre tu sobre?', { ip: '9.9.9.9' });
+r = await pregunta(env, '¿Qué es Abre tu sobre?', { ip: '9.9.9.9' });
 assert.equal(r.tipo, 'limite');
 assert.equal(r.estado, 429);
 console.log('✔ límite por conexión');
 
 // 10. Límite total del día.
 await db.prepare("UPDATE limites SET n = ? WHERE clave = 'chat-total'").bind(AJUSTES.alDia).run();
-r = await pregunta(env, '¿Qué webs haces?');
+r = await pregunta(env, '¿Qué es Abre tu sobre?');
 assert.equal(r.tipo, 'cupo');
 console.log('✔ límite total del día');
 
