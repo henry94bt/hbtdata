@@ -21,8 +21,8 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-v.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-h.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-		<script type="module" crossorigin src="/lascanteras/assets/index-DhXmE9Kv.js"></script>
-		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-BqNzVvB4.css">
+		<script type="module" crossorigin src="/lascanteras/assets/index-D5lIU884.js"></script>
+		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-BwYw0EbW.css">
 		<script src="/assets/medicion.js" defer></script>
 	</head>
 	<body>
@@ -61,7 +61,7 @@
 		<div id="disparo"><button id="dejafoto" type="button">Guardar cámara</button><button id="foto" type="button" title="Cámara (F)">Foto</button></div>
 		<div id="marcador"><output id="crono"></output><span id="falta"></span><button id="rendirse" type="button">Dejarlo</button></div>
 		<div id="vuelo"><div class="tablero"><output id="cuantoqueda"></output><p><b id="puntos">0</b> puntos <span id="racha"></span></p><button id="aterriza" type="button">Dejarlo</button></div><p id="guiavuelo" role="status"></p><button id="suelta" type="button">¡Suelta!</button></div>
-		<div id="buceo"><div id="gafas" aria-hidden="true"><i></i><span id="quees"></span></div><div class="tablero"><p><b id="cuantasvan"></b></p><p id="basura"></p><p id="hondura"></p><div id="aire" role="img" aria-label="Aire"><i></i></div><button id="saldelagua" type="button">Salir del agua</button></div><div id="ficha" role="status" hidden><b></b><i></i><p></p></div><p id="guiabuceo" role="status"></p><p id="pista" aria-hidden="true"><i>➤</i><span></span></p><button id="subir" type="button">Subir</button><button id="fotomar" type="button" title="Foto (F)">Foto</button></div>
+		<div id="buceo"><div id="gafas" aria-hidden="true"><i></i><span id="quees"></span></div><div class="tablero"><p><b id="cuantasvan"></b></p><p id="basura"></p><p id="hondura"></p><div id="aire" role="img" aria-label="Aire"><i></i></div><button class="veralbum" type="button">Mi álbum</button><button id="saldelagua" type="button">Salir del agua</button></div><div id="marca" aria-hidden="true"><i></i><span></span></div><div id="ficha" role="status" hidden><b></b><i></i><p></p><small></small></div><p id="guiabuceo" role="status"></p><p id="pista" aria-hidden="true"><i>➤</i><span></span></p><button id="subir" type="button">Subir</button><button id="fotomar" type="button" title="Foto (F)">Foto</button></div>
 		<div id="fogonazo"></div>
 
 		<dialog id="menu" aria-label="Menú">
@@ -84,7 +84,7 @@
 			<footer><p>Toca cualquier punto del paseo y apareces allí. En amarillo, las postales que te faltan.</p>
 				<div class="reto"><div><h3>¡Que se va la guagua!</h3><p>Todo recto hasta la meta, cogiendo pellas de gofio.</p><ol class="tiempos"></ol></div><div class="dos"><button id="correr" type="button">Correr</button><button id="ranking2" type="button">Ranking</button></div></div>
 				<div class="reto"><div><h3>Ser gaviota</h3><p>Un minuto haciendo lo que hacen las gaviotas, o un paseo por el aire sin molestar a nadie.</p></div><div class="dos"><button class="volar" type="button">Volar</button><button class="planear" type="button">Paseo</button><button id="rankingave" type="button">Ranking</button></div></div>
-				<div class="reto solobuceo" hidden><div><h3>Gafas y tubo</h3><p>Fotos bajo el agua, entre la orilla y La Barra. Hay dieciocho fichas y alguna botella que sobra.</p></div><button class="bucear" type="button">Al agua</button></div>
+				<div class="reto solobuceo" hidden><div><h3>Gafas y tubo</h3><p>Fotos bajo el agua, entre la orilla y La Barra. Hay dieciocho fichas y alguna botella que sobra.</p></div><div class="dos"><button class="veralbum suave" type="button">Mi álbum</button><button class="bucear" type="button">Al agua</button></div></div>
 				<div class="reto"><div><h3>¡Que se vuela Paco!</h3><p>Una sombrilla suelta y mucho viento. Píllala antes de que acabe en el agua.</p><ol class="tiempos tiempospaco"></ol></div><button class="apaco" type="button">Perseguir</button></div></footer>
 		</dialog>
 		<dialog id="como">
@@ -134,8 +134,12 @@
 			<div class="pie"><p class="van">Toca una que te falte y te llevo hasta allí. La foto la haces tú.</p><button id="colecciona" class="principal" type="button" hidden>Compartir mi colección</button></div>
 			<h3>La gente del paseo <span id="cuantagente"></span></h3>
 			<div id="gentes"></div>
-			<h3 class="solobuceo" hidden>Bajo el agua <span id="cuantafauna"></span></h3>
-			<div id="faunas" class="solobuceo" hidden></div>
+			<div class="reto solobuceo" hidden><div><h3>Álbum del mar</h3><p>Lo que vas encontrando bajo el agua.</p></div><button class="veralbum" type="button">Abrir</button></div>
+		</dialog>
+		<dialog id="fauna" aria-label="Tu álbum del mar">
+			<header><h2>Tu álbum del mar</h2><button class="cierra" type="button">Cerrar</button></header>
+			<p class="van"><b id="cuantafauna"></b> <span id="dicefauna"></span></p>
+			<div id="faunas"></div>
 		</dialog>
 		<dialog id="postal">
 			<img alt="" />
