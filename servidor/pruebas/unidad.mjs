@@ -112,6 +112,16 @@ const tk = await S.firmaReto(env, RG, '2026-12-16');
 ok((await S.compruebaReto(env, tk, RG, S.RECORDS[RG].duracionMax)).ms >= 0, 'firma de la partida válida');
 let otro = null; try { await S.compruebaReto(env, tk, 'test'); } catch (e) { otro = e; } ok(otro && otro.estado === 400, 'esa firma no sirve para otro juego');
 
+console.log('# Un minuto de gaviota (Las Canteras)');
+{
+  const GA = 'gaviota-canteras', no = (...a) => { try { S.compruebaRecord(GA, ...a); return false; } catch (e) { return e.estado === 400; } };
+  ok(!no(1565, 60, 63000) && !no(6840, 60, 60000) && !no(10, 60, 58000), 'un vuelo normal vale');
+  ok(no(6845, 60, 63000) && no(1563, 60, 63000) && no(100, 30, 63000) && no(100, 60, 20000) && no(0, 60, 63000), 'puntos imposibles, vuelos a medias o antes de tiempo, no');
+  await S.guardaRecord(db, ana, GA, '2026-12-28', 300, 60000); await S.guardaRecord(db, ben, GA, '2026-12-28', 450, 60000); await S.guardaRecord(db, ana, GA, '2026-12-28', 120, 60000);
+  const r = await S.rankingRecord(ctx, GA, '2026-12-28', ana, fresca);
+  ok(r.semana.top.map((f) => f.alias + f.puntos).join() === 'Ben450,Ana300' && r.semana.yo.puesto === 2, 'gana quien más puntos hace y un vuelo peor no estropea el tuyo');
+}
+
 console.log('# Contrarreloj (Las Canteras)');
 const CC = 'carrera-canteras';
 const corre = (j, f, s) => S.guardaRecord(db, j, CC, f, S.puntosTiempo(s), Math.round(s * 1000));

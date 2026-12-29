@@ -5,7 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="theme-color" content="#12333f" />
 		<title>Postales de Las Canteras: la playa de Las Palmas en 3D</title>
-		<meta name="description" content="Pasea por Las Canteras, en Las Palmas de Gran Canaria, reconstruida en 3D a tamaño real con datos abiertos. Encuentra las ocho postales y corre, que se va la guagua. Gratis y en el navegador." />
+		<meta name="description" content="Pasea por Las Canteras, en Las Palmas de Gran Canaria, reconstruida en 3D a tamaño real con datos abiertos. Encuentra las doce postales y corre, que se va la guagua. Gratis y en el navegador." />
 		<link rel="canonical" href="https://hbtdata.es/lascanteras" />
 		<link rel="icon" type="image/svg+xml" href="/lascanteras/favicon.svg" />
 		<meta property="og:type" content="website" />
@@ -13,7 +13,7 @@
 		<meta property="og:locale" content="es_ES" />
 		<meta property="og:url" content="https://hbtdata.es/lascanteras" />
 		<meta property="og:title" content="Postales de Las Canteras" />
-		<meta property="og:description" content="La playa de Las Palmas en 3D, a tamaño real y en tu móvil. Ocho postales por encontrar y una guagua que no espera." />
+		<meta property="og:description" content="La playa de Las Palmas en 3D, a tamaño real y en tu móvil. Doce postales por encontrar y una guagua que no espera." />
 		<meta property="og:image" content="https://hbtdata.es/lascanteras/comparte.jpg" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
@@ -21,8 +21,8 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-v.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-h.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-		<script type="module" crossorigin src="/lascanteras/assets/index-BLcICld4.js"></script>
-		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-CF5SSmjd.css">
+		<script type="module" crossorigin src="/lascanteras/assets/index-DROuZmkL.js"></script>
+		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-BqNzVvB4.css">
 		<script src="/assets/medicion.js" defer></script>
 	</head>
 	<body>
@@ -32,11 +32,12 @@
 			<picture><source srcset="/lascanteras/entrada-v.webp" media="(max-aspect-ratio: 1/1)" /><img src="/lascanteras/entrada-h.webp" alt="" /></picture>
 			<div class="titulo">
 				<h1>Postales de <em>Las Canteras</em></h1>
-				<p>La playa de Las Palmas, en 3D y a tamaño real. Ocho postales por encontrar y una guagua que no espera.</p>
+				<p>La playa de Las Palmas, en 3D y a tamaño real. Doce postales por encontrar y una guagua que no espera.</p>
 			</div>
 			<div class="entrada">
 				<button id="entrar" type="button"><span id="avance"></span><b>Bajar a la playa</b></button>
 				<p id="estado" role="status">Subiendo la persiana…</p>
+				<button id="recarga" type="button" hidden>Recargar</button>
 				<p class="firma">Un juego de <a href="https://hbtdata.es/">hbtdata.es</a>, Canarias en datos</p>
 			</div>
 		</div>
@@ -54,9 +55,13 @@
 		<button id="objetivo" type="button"><span></span><b></b></button>
 		<div id="visor" aria-hidden="true"><i></i></div>
 		<p id="busca" role="status"></p>
+		<button id="habla" type="button" hidden><span></span><kbd>E</kbd></button>
+		<div id="charla" role="status" hidden><b></b><p></p><button type="button">Sigue</button></div>
 		<button id="arranca" type="button">¡Correr a por la guagua!</button>
 		<div id="disparo"><button id="dejafoto" type="button">Guardar cámara</button><button id="foto" type="button" title="Cámara (F)">Foto</button></div>
 		<div id="marcador"><output id="crono"></output><span id="falta"></span><button id="rendirse" type="button">Dejarlo</button></div>
+		<div id="vuelo"><div class="tablero"><output id="cuantoqueda"></output><p><b id="puntos">0</b> puntos <span id="racha"></span></p><button id="aterriza" type="button">Dejarlo</button></div><p id="guiavuelo" role="status"></p><button id="suelta" type="button">¡Suelta!</button></div>
+		<div id="buceo"><div id="gafas" aria-hidden="true"><i></i><span id="quees"></span></div><div class="tablero"><p><b id="cuantasvan"></b></p><p id="basura"></p><p id="hondura"></p><div id="aire" role="img" aria-label="Aire"><i></i></div><button id="saldelagua" type="button">Salir del agua</button></div><div id="ficha" role="status" hidden><b></b><i></i><p></p></div><p id="guiabuceo" role="status"></p><p id="pista" aria-hidden="true"><i>➤</i><span></span></p><button id="subir" type="button">Subir</button><button id="fotomar" type="button" title="Foto (F)">Foto</button></div>
 		<div id="fogonazo"></div>
 
 		<dialog id="menu" aria-label="Menú">
@@ -65,6 +70,8 @@
 				<button id="luz" type="button" title="Cambiar la luz (L)"><span>Luz</span><b></b></button>
 				<button id="marea" type="button" title="Cambiar la marea (N)"><span>Marea</span><b></b></button>
 				<button id="verranking" class="ancho" type="button"><span>La carrera de la guagua</span><b>Ver el ranking</b></button>
+				<button class="volar ancho" type="button"><span>Un minuto volando</span><b>Ser gaviota</b></button>
+				<button class="planear ancho" type="button"><span>Sin reloj y sin ensuciar a nadie</span><b>Volar tranquilamente</b></button>
 				<button id="ayudame" type="button" title="Cómo se juega (H)"><b>Cómo se juega</b></button>
 				<button id="invita" type="button"><b>Compartir el juego</b></button>
 			</div>
@@ -73,39 +80,62 @@
 		</dialog>
 		<dialog id="mapa" aria-label="Mapa del paseo">
 			<header><h2>¿Adónde vas?</h2><button class="cierra" type="button">Cerrar</button></header>
-			<div class="corredera"><div id="pliego"><canvas id="hoja"></canvas></div></div>
-			<footer><p>Toca un sitio, o cualquier punto del paseo, y apareces allí. Los puntos amarillos son postales por encontrar.</p>
-				<div class="reto"><div><h3>¡Que se va la guagua!</h3><p>De La Cícer a la meta de la avenida, todo recto y cogiendo pellas de gofio.</p><ol class="tiempos"></ol></div><div class="dos"><button id="correr" type="button">Correr</button><button id="ranking2" type="button">Ranking</button></div></div></footer>
+			<div class="corredera"><div id="pliego"><canvas id="hoja"></canvas></div></div><p class="desliza" aria-hidden="true">← Desliza para ver toda la playa →</p>
+			<footer><p>Toca cualquier punto del paseo y apareces allí. En amarillo, las postales que te faltan.</p>
+				<div class="reto"><div><h3>¡Que se va la guagua!</h3><p>Todo recto hasta la meta, cogiendo pellas de gofio.</p><ol class="tiempos"></ol></div><div class="dos"><button id="correr" type="button">Correr</button><button id="ranking2" type="button">Ranking</button></div></div>
+				<div class="reto"><div><h3>Ser gaviota</h3><p>Un minuto haciendo lo que hacen las gaviotas, o un paseo por el aire sin molestar a nadie.</p></div><div class="dos"><button class="volar" type="button">Volar</button><button class="planear" type="button">Paseo</button><button id="rankingave" type="button">Ranking</button></div></div>
+				<div class="reto solobuceo" hidden><div><h3>Gafas y tubo</h3><p>Fotos bajo el agua, entre la orilla y La Barra. Hay dieciocho fichas y alguna botella que sobra.</p></div><button class="bucear" type="button">Al agua</button></div>
+				<div class="reto"><div><h3>¡Que se vuela Paco!</h3><p>Una sombrilla suelta y mucho viento. Píllala antes de que acabe en el agua.</p><ol class="tiempos tiempospaco"></ol></div><button class="apaco" type="button">Perseguir</button></div></footer>
 		</dialog>
 		<dialog id="como">
 			<header><h2>Cómo se juega</h2><button class="cierra" type="button">Cerrar</button></header>
 			<div class="pasos">
-				<section><h3>Busca las ocho postales</h3><ol><li>Sigue la <b>chincheta amarilla</b>, o toca <b>Llévame</b> y vas directo.</li><li>Al llegar, saca la cámara: <span class="raton">tecla <kbd>F</kbd> o </span>botón <b>Foto</b>.</li><li>Mueve la vista hasta que el marco se ponga amarillo y ponga <b>¡Ahora!</b> Dale otra vez a la foto.</li></ol></section>
+				<section><h3>Busca las doce postales</h3><ol><li>Sigue la <b>chincheta amarilla</b>, o toca <b>Llévame</b> y vas directo.</li><li>Al llegar, saca la cámara: <span class="raton">tecla <kbd>F</kbd> o </span>botón <b>Foto</b>.</li><li>Mueve la vista hasta que el marco se ponga amarillo y ponga <b>¡Ahora!</b> Dale otra vez a la foto.</li></ol></section>
 				<section><h3>Que no se te vaya la guagua</h3><ol><li>Abre el mapa y dale a <b>Correr</b>.</li><li>Coge las bolas de gofio: corres el doble unos segundos.</li><li>Todo recto hasta el arco de <b>META</b>, antes de que se acabe el tiempo.</li><li>Ponle un alias a tu tiempo y sales en el <b>ranking</b>.</li></ol></section>
+				<section><h3>Un minuto de gaviota</h3><ol><li>Abre el mapa y dale a <b>Volar</b>.</li><li>Vuela bajo y busca gente. La diana del suelo dice dónde cae.</li><li>Cuando se ponga amarilla, <b>¡suelta!</b> Quien va corriendo vale más, y acertar seguido multiplica.</li><li>¿Solo quieres mirar? Dale a <b>Paseo</b>: sin reloj, y te posas donde quieras.</li></ol></section>
 				<section class="teclas raton"><h3>Teclas</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> andar · <kbd>Mayús</kbd> correr · <kbd>F</kbd> foto · <kbd>M</kbd> mapa · <kbd>P</kbd> postales · <kbd>V</kbd> cambiar la vista · <kbd>L</kbd> luz · <kbd>N</kbd> marea</p></section>
 				<section class="teclas dedo"><h3>Con el dedo</h3><p>El pulgar izquierdo anda y, si lo llevas lejos, corre. El derecho mira. El mapa se abre tocando el pequeño.</p></section>
 			</div>
 			<div class="pie"><span class="van">Y hay secretos sueltos por el paseo. Esos no te los cuento.</span><button class="cierra principal" type="button">¡Vamos!</button></div>
 		</dialog>
 		<dialog id="final">
-			<h2></h2><p id="tufinal"></p>
-			<section id="tabla" hidden>
-				<p id="pique" role="status"></p><button id="reintenta" type="button" hidden>Reintentar</button>
-				<form id="apuntame" hidden><label><span>Tu alias</span><input name="alias" autocomplete="nickname" spellcheck="false" required /></label><button class="principal" type="submit">Salir en el ranking</button><p class="error" role="alert"></p><p class="nota">Sin registro ni correo. <button id="yatengo" class="suave" type="button">Ya tengo alias</button> · <a href="https://hbtdata.es/privacidad/" target="_blank" rel="noopener">Qué se guarda</a></p></form>
+			<h2 tabindex="-1" autofocus></h2><p id="tufinal"></p>
+			<section id="tabla" class="tabla" hidden>
+				<p id="pique" class="pique" role="status"></p><button id="reintenta" class="reintenta" type="button" hidden>Reintentar</button>
+				<form id="apuntame" class="apuntame" hidden><label><span>Tu alias</span><input name="alias" autocomplete="nickname" spellcheck="false" required /></label><button class="principal" type="submit">Salir en el ranking</button><p class="error" role="alert"></p><p class="nota">Sin registro ni correo. <button id="yatengo" class="yatengo suave" type="button">Ya tengo alias</button> · <a href="https://hbtdata.es/privacidad/" target="_blank" rel="noopener">Qué se guarda</a></p></form>
 				<div class="ranking"></div>
 			</section>
 			<details><summary>Tus tiempos en este móvil</summary><ol class="tiempos"></ol></details>
-			<div class="pie"><button id="otra" class="principal" type="button" autofocus>Otra vez</button><button id="presume" type="button">Compartir</button><button class="cierra" type="button">Seguir paseando</button></div>
+			<div class="pie"><button id="otra" class="principal" type="button">Otra vez</button><button id="presume" type="button">Compartir</button><button class="cierra" type="button">Seguir paseando</button></div>
+		</dialog>
+		<dialog id="volado" aria-label="Fin de la persecución">
+			<h2 tabindex="-1" autofocus></h2><p id="tupaco"></p>
+			<details><summary>Tus mejores rescates</summary><ol class="tiempospaco"></ol></details>
+			<div class="pie"><button class="apaco principal" type="button">Otra vez</button><button id="presumepaco" type="button">Compartir</button><button class="cierra" type="button">Seguir paseando</button></div>
+		</dialog>
+		<dialog id="nido" aria-label="Fin del vuelo">
+			<h2 tabindex="-1" autofocus></h2><p id="tuvuelo"></p>
+			<details><summary>Tus mejores vuelos</summary><ol></ol></details>
+			<div class="pie"><button class="volar principal" type="button">Otra vez</button><button id="presumevuelo" type="button">Compartir</button><button class="cierra" type="button">Seguir paseando</button></div>
 		</dialog>
 		<dialog id="clasifica" aria-label="Ranking de la carrera">
 			<header><h2>Los más rápidos</h2><button class="cierra" type="button">Cerrar</button></header>
 			<div class="ranking"></div>
 			<div class="pie"><p class="van">La de la semana se reinicia el domingo a medianoche.</p><button id="corre2" class="principal" type="button">Correr</button></div>
 		</dialog>
+		<dialog id="clasificave" class="clasifica" aria-label="Ranking de la gaviota">
+			<header><h2>Las más temidas</h2><button class="cierra" type="button">Cerrar</button></header>
+			<div class="ranking"></div>
+			<div class="pie"><p class="van">La de la semana se reinicia el domingo a medianoche.</p><button class="volar principal" type="button">Volar</button></div>
+		</dialog>
 		<dialog id="album" aria-label="Tus postales">
 			<header><h2>Tus postales</h2><button class="cierra" type="button">Cerrar</button></header>
 			<div id="rejilla"></div>
 			<div class="pie"><p class="van">Toca una que te falte y te llevo hasta allí. La foto la haces tú.</p><button id="colecciona" class="principal" type="button" hidden>Compartir mi colección</button></div>
+			<h3>La gente del paseo <span id="cuantagente"></span></h3>
+			<div id="gentes"></div>
+			<h3 class="solobuceo" hidden>Bajo el agua <span id="cuantafauna"></span></h3>
+			<div id="faunas" class="solobuceo" hidden></div>
 		</dialog>
 		<dialog id="postal">
 			<img alt="" />

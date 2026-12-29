@@ -33,6 +33,9 @@ export const RECORDS = {
   // Contrarreloj de /lascanteras: gana quien tarda menos. minMs: ni con todas las pellas de gofio se baja de 34 s
   // (290 m a 9,2 m/s). maxMs: a los 49 s se va la guagua. Si cambia el recorrido en el juego, cambiar aquí.
   'carrera-canteras': { nombre: 'La carrera de la guagua', duracionMax: 60 * 60 * 1000, tiempo: true, minMs: 33000, maxMs: 52000 },
+  // Un minuto de gaviota, también en /lascanteras. Salen como mucho 57 tiros (3 de salida y uno cada 1,1 s) y el que más
+  // da son 120 puntos (30 a quien corre, por 4 de racha). Los puntos van de 5 en 5.
+  'gaviota-canteras': { nombre: 'Un minuto de gaviota', duracionMax: 60 * 60 * 1000, segundos: 60, maxPuntos: 57 * 120, paso: 5 },
 };
 const ZONA = 'Atlantic/Canary';
 const DURACION_MAX = 2 * 60 * 60 * 1000;     // un reto empezado vale durante 2 horas
@@ -512,6 +515,12 @@ export function compruebaTiempo(juego, segundos, ms) {
 }
 export function compruebaRecord(juego, puntos, segundos, ms) {
   if (!Number.isInteger(puntos) || puntos < 1 || typeof segundos !== 'number' || !isFinite(segundos) || segundos <= 0) throw new Fallo(400, 'Partida no válida.');
+  const r = RECORDS[juego];
+  if (r.maxPuntos) {                                // partidas de duración fija, con su propio tope
+    if (puntos > r.maxPuntos || puntos % r.paso || segundos !== r.segundos) throw new Fallo(400, 'Partida no válida.');
+    if (r.segundos * 1000 > ms + 3000) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
+    return;
+  }
   // El tiempo de juego nunca corre más que el reloj (las pausas solo lo atrasan).
   if (segundos * 1000 > ms + 3000 || puntos > maxPasajeros(segundos)) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
 }
