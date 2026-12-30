@@ -36,6 +36,9 @@ export const RECORDS = {
   // Un minuto de gaviota, también en /lascanteras. Salen como mucho 57 tiros (3 de salida y uno cada 1,1 s) y el que más
   // da son 120 puntos (30 a quien corre, por 4 de racha). Los puntos van de 5 en 5.
   'gaviota-canteras': { nombre: 'Un minuto de gaviota', duracionMax: 60 * 60 * 1000, segundos: 60, maxPuntos: 57 * 120, paso: 5 },
+  // Palas y toques, en la arena de /lascanteras. Cuentan los golpes; entre uno y el siguiente pasan como poco 0,49 s.
+  'palas-canteras': { nombre: 'Echar unas palas', duracionMax: 2 * 60 * 60 * 1000, msPorPunto: 480 },
+  'toques-canteras': { nombre: 'Dar toques', duracionMax: 2 * 60 * 60 * 1000, msPorPunto: 480 },
 };
 const ZONA = 'Atlantic/Canary';
 const DURACION_MAX = 2 * 60 * 60 * 1000;     // un reto empezado vale durante 2 horas
@@ -519,6 +522,10 @@ export function compruebaRecord(juego, puntos, segundos, ms) {
   if (r.maxPuntos) {                                // partidas de duración fija, con su propio tope
     if (puntos > r.maxPuntos || puntos % r.paso || segundos !== r.segundos) throw new Fallo(400, 'Partida no válida.');
     if (r.segundos * 1000 > ms + 3000) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
+    return;
+  }
+  if (r.msPorPunto) {                               // cada punto cuesta un tiempo mínimo
+    if (segundos * 1000 > ms + 3000 || puntos * r.msPorPunto > segundos * 1000) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
     return;
   }
   // El tiempo de juego nunca corre más que el reloj (las pausas solo lo atrasan).
