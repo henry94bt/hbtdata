@@ -132,6 +132,16 @@ for (const J of ['palas-canteras', 'toques-canteras']) {
   ok(r.semana.top.map((f) => f.alias + f.puntos).join() === 'Ana40,Ben26' && r.semana.yo.puesto === 2, J + ': gana quien más aguanta');
 }
 
+console.log('# Parapente (Las Canteras)');
+{
+  const J = 'parapente-canteras', no = (...a) => { try { S.compruebaRecord(J, ...a); return false; } catch (e) { return e.estado === 400; } };
+  ok(!no(545, 210.4, 220000) && !no(1000, 570, 600000) && !no(20, 40, 41000), 'un vuelo normal vale');
+  ok(no(1005, 600, 620000) && no(543, 210, 220000) && no(500, 30, 220000) && no(500, 210, 60000) && no(0, 100, 100000), 'puntos imposibles, sueltos, demasiado rápidos o antes de tiempo, no');
+  await S.guardaRecord(db, ana, J, '2026-12-30', 545, 210000); await S.guardaRecord(db, ben, J, '2026-12-30', 430, 200000); await S.guardaRecord(db, ana, J, '2026-12-30', 120, 170000);
+  const r = await S.rankingRecord(ctx, J, '2026-12-30', ben, fresca);
+  ok(r.semana.top.map((f) => f.alias + f.puntos).join() === 'Ana545,Ben430' && r.semana.yo.puesto === 2, 'gana quien más puntos junta');
+}
+
 console.log('# Contrarreloj (Las Canteras)');
 const CC = 'carrera-canteras';
 const corre = (j, f, s) => S.guardaRecord(db, j, CC, f, S.puntosTiempo(s), Math.round(s * 1000));

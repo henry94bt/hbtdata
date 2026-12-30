@@ -38,6 +38,8 @@ export const RECORDS = {
   'gaviota-canteras': { nombre: 'Un minuto de gaviota', duracionMax: 60 * 60 * 1000, segundos: 60, maxPuntos: 57 * 120, paso: 5 },
   // Palas y toques, en la arena de /lascanteras. Cuentan los golpes; entre uno y el siguiente pasan como poco 0,49 s.
   'palas-canteras': { nombre: 'Echar unas palas', duracionMax: 2 * 60 * 60 * 1000, msPorPunto: 480 },
+  // Parapente de Los Giles a La Cícer: 300 de térmicas, 200 de altura, 400 de diana y 100 por posarse suave. De 5 en 5.
+  'parapente-canteras': { nombre: 'Parapente desde Los Giles', duracionMax: 2 * 60 * 60 * 1000, msPorPunto: 100, maxPuntos: 1000, paso: 5 },
   'toques-canteras': { nombre: 'Dar toques', duracionMax: 2 * 60 * 60 * 1000, msPorPunto: 480 },
 };
 const ZONA = 'Atlantic/Canary';
@@ -519,12 +521,13 @@ export function compruebaTiempo(juego, segundos, ms) {
 export function compruebaRecord(juego, puntos, segundos, ms) {
   if (!Number.isInteger(puntos) || puntos < 1 || typeof segundos !== 'number' || !isFinite(segundos) || segundos <= 0) throw new Fallo(400, 'Partida no válida.');
   const r = RECORDS[juego];
-  if (r.maxPuntos) {                                // partidas de duración fija, con su propio tope
+  if (r.maxPuntos && r.segundos) {                                // partidas de duración fija, con su propio tope
     if (puntos > r.maxPuntos || puntos % r.paso || segundos !== r.segundos) throw new Fallo(400, 'Partida no válida.');
     if (r.segundos * 1000 > ms + 3000) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
     return;
   }
   if (r.msPorPunto) {                               // cada punto cuesta un tiempo mínimo
+    if (puntos > (r.maxPuntos ?? Infinity) || puntos % (r.paso ?? 1)) throw new Fallo(400, 'Partida no válida.');
     if (segundos * 1000 > ms + 3000 || puntos * r.msPorPunto > segundos * 1000) throw new Fallo(400, 'Demasiado rápido para ser verdad.');
     return;
   }
