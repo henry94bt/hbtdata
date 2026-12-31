@@ -21,8 +21,8 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-v.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 		<link rel="preload" as="image" href="/lascanteras/entrada-h.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-		<script type="module" crossorigin src="/lascanteras/assets/index-ISXHjVv7.js"></script>
-		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-BwYw0EbW.css">
+		<script type="module" crossorigin src="/lascanteras/assets/index-C7Xdjj3l.js"></script>
+		<link rel="stylesheet" crossorigin href="/lascanteras/assets/index-BPL7aW3Q.css">
 		<script src="/assets/medicion.js" defer></script>
 	</head>
 	<body>
@@ -44,6 +44,7 @@
 
 		<div id="mandos">
 			<button id="sonido" class="redondo" type="button" aria-pressed="false" aria-label="Sonido" title="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path class="ondas" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="tacha" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+			<button class="averjuegos" type="button" title="Juegos (J)">Juegos</button>
 			<button id="postales" type="button" title="Tus postales (P)">Postales</button>
 			<button id="abremenu" class="redondo" type="button" aria-label="Menú" title="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M5 12h14M5 16.5h14"/></svg></button>
 		</div>
@@ -62,6 +63,10 @@
 		<div id="marcador"><output id="crono"></output><span id="falta"></span><button id="rendirse" type="button">Dejarlo</button></div>
 		<div id="vuelo"><div class="tablero"><output id="cuantoqueda"></output><p><b id="puntos">0</b> puntos <span id="racha"></span></p><button id="aterriza" type="button">Dejarlo</button></div><p id="guiavuelo" role="status"></p><button id="suelta" type="button">¡Suelta!</button></div>
 		<div id="buceo"><div id="gafas" aria-hidden="true"><i></i><span id="quees"></span></div><div class="tablero"><p><b id="cuantasvan"></b></p><p id="basura"></p><p id="hondura"></p><div id="aire" role="img" aria-label="Aire"><i></i></div><button class="veralbum" type="button">Mi álbum</button><button id="saldelagua" type="button">Salir del agua</button></div><div id="marca" aria-hidden="true"><i></i><span></span></div><div id="ficha" role="status" hidden><b></b><i></i><p></p><small></small></div><p id="guiabuceo" role="status"></p><p id="pista" aria-hidden="true"><i>➤</i><span></span></p><button id="subir" type="button">Subir</button><button id="fotomar" type="button" title="Foto (F)">Foto</button></div>
+		<div id="cancha"><div class="tablero"><p><b id="llevas">0</b> <span id="quellevas"></span></p><p id="abatir"></p><p id="bolas" role="img" aria-label="Bolas que te quedan"></p><div id="pulso" role="img" aria-label="Equilibrio"><i></i></div><button id="dejapelota" type="button">Dejarlo</button></div><div id="aro" aria-hidden="true"><i></i><b></b></div><p id="nota" aria-hidden="true"></p><p id="guiapelota" role="status"></p></div>
+		<div id="para"><div class="tablero"><p id="paraaltura"></p><p id="paravario"></p><p id="parallega"></p><p id="parapuntos"></p><p id="parabatir"></p><button id="dejaparapente" type="button">Dejarlo</button></div><p id="paradiana" aria-hidden="true"><b></b><span></span></p><p id="paratermica" aria-hidden="true"><b></b><span></span></p><svg id="pararadar" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="57"/><circle class="aire" r="34"/><g><path d="M0-13 10 11 0 6-10 11z"/></g></svg><p id="guiapara" role="status"></p></div>
+		<div id="llano"><button id="dejaconfital" type="button">Volver a Las Canteras</button><p id="guiaconfital" role="status"></p><div id="cartela" role="status" hidden><b></b><p></p><small></small></div></div>
+		<div id="subida"><b role="status">Subiendo a Los Giles…</b><ol id="asisevuela"><li><svg viewBox="0 0 96 72" aria-hidden="true"><g fill="none" stroke="#e59a1c" stroke-width="3.5"><ellipse cx="48" cy="58" rx="30" ry="8"/><ellipse cx="48" cy="38" rx="30" ry="8"/><ellipse cx="48" cy="18" rx="30" ry="8"/></g><g fill="#b3432b"><path d="m26 49 6 8h-4v7h-4v-7h-4zM70 49l6 8h-4v7h-4v-7h-4zM48 25l6 8h-4v8h-4v-8h-4z"/></g></svg><b>Ve a los aros</b><span>Por dentro, el aire caliente sube. Es una térmica.</span></li><li><svg viewBox="0 0 96 72" aria-hidden="true"><circle cx="48" cy="36" r="29" fill="#cfe8d2" stroke="#2f7d4d" stroke-width="3"/><path d="M48 18a18 18 0 1 1-17 12" fill="none" stroke="#12333f" stroke-width="4" stroke-linecap="round"/><path d="m22 34 9-13 7 13z" fill="#12333f"/></svg><b>Gira y no pares</b><span>Mantente dentro del círculo y ganas altura en cada vuelta.</span></li><li><svg viewBox="0 0 96 72" aria-hidden="true"><path d="M8 12c24 0 46 8 62 34" fill="none" stroke="#12333f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/><g transform="translate(70 58)"><ellipse rx="24" ry="10" fill="#1f5fa8"/><ellipse rx="16" ry="6.6" fill="#f6f3ea"/><ellipse rx="8" ry="3.4" fill="#d8372c"/></g></svg><b>Cruza a la diana</b><span>Cuando ponga «Llegas», tira para La Cícer y frena al tocar.</span></li></ol><div class="dos"><button id="vuelaya" class="principal" type="button">¡A volar!</button><button id="dejasubida" type="button">Mejor no</button></div></div>
 		<div id="fogonazo"></div>
 
 		<dialog id="menu" aria-label="Menú">
@@ -69,6 +74,7 @@
 			<div class="opciones">
 				<button id="luz" type="button" title="Cambiar la luz (L)"><span>Luz</span><b></b></button>
 				<button id="marea" type="button" title="Cambiar la marea (N)"><span>Marea</span><b></b></button>
+				<button class="averjuegos ancho" type="button"><span data-estreno="palas">Palas, toques, la guagua, Paco…</span><span data-cerrado="palas">La guagua, la gaviota, Paco…</span><b>¿A qué jugamos?</b></button>
 				<button id="verranking" class="ancho" type="button"><span>La carrera de la guagua</span><b>Ver el ranking</b></button>
 				<button class="volar ancho" type="button"><span>Un minuto volando</span><b>Ser gaviota</b></button>
 				<button class="planear ancho" type="button"><span>Sin reloj y sin ensuciar a nadie</span><b>Volar tranquilamente</b></button>
@@ -76,15 +82,17 @@
 				<button id="invita" type="button"><b>Compartir el juego</b></button>
 			</div>
 			<p class="firma">Hecho con datos abiertos por <a href="https://hbtdata.es/">hbtdata.es</a>. Hay <a href="https://hbtdata.es/juegos/">más juegos</a> canarios.</p>
-			<p class="fuentes">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Alturas de los edificios: Dirección General del Catastro. Base técnica de Mr.doob (MIT).</p>
+			<p class="fuentes">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Alturas de los edificios: Dirección General del Catastro.<span data-estreno="parapente"> Relieve y foto aérea de Los Giles y El Rincón: CC BY 4.0 <a href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a>.</span><span data-estreno="confital"> Relieve y foto aérea de El Confital: CC BY 4.0 <a href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a>.</span> Base técnica de Mr.doob (MIT).</p>
 		</dialog>
+		<div id="recuerdo" role="status" hidden><b></b><p></p><button type="button">Cerrar</button></div>
 		<dialog id="mapa" aria-label="Mapa del paseo">
 			<header><h2>¿Adónde vas?</h2><button class="cierra" type="button">Cerrar</button></header>
 			<div class="corredera"><div id="pliego"><canvas id="hoja"></canvas></div></div><p class="desliza" aria-hidden="true">← Desliza para ver toda la playa →</p>
-			<footer><p>Toca cualquier punto del paseo y apareces allí. En amarillo, las postales que te faltan.</p>
+			<footer><p>Toca cualquier punto del paseo y apareces allí. En amarillo, las postales que te faltan. Con el perrito, los sitios con historia.</p>
 				<div class="reto"><div><h3>¡Que se va la guagua!</h3><p>Todo recto hasta la meta, cogiendo pellas de gofio.</p><ol class="tiempos"></ol></div><div class="dos"><button id="correr" type="button">Correr</button><button id="ranking2" type="button">Ranking</button></div></div>
 				<div class="reto"><div><h3>Ser gaviota</h3><p>Un minuto haciendo lo que hacen las gaviotas, o un paseo por el aire sin molestar a nadie.</p></div><div class="dos"><button class="volar" type="button">Volar</button><button class="planear" type="button">Paseo</button><button id="rankingave" type="button">Ranking</button></div></div>
 				<div class="reto solobuceo" hidden><div><h3>Gafas y tubo</h3><p>Fotos bajo el agua, entre la orilla y La Barra. Hay dieciocho fichas y alguna botella que sobra.</p></div><div class="dos"><button class="veralbum suave" type="button">Mi álbum</button><button class="bucear" type="button">Al agua</button></div></div>
+				<div class="reto" data-estreno="confital"><div><h3>El Confital</h3><p>Más allá de La Puntilla, al pie de La Isleta: la pasarela, el risco y la ola.</p></div><button class="alconfital" type="button">Ir</button></div>
 				<div class="reto"><div><h3>¡Que se vuela Paco!</h3><p>Una sombrilla suelta y mucho viento. Píllala antes de que acabe en el agua.</p><ol class="tiempos tiempospaco"></ol></div><button class="apaco" type="button">Perseguir</button></div></footer>
 		</dialog>
 		<dialog id="como">
@@ -93,7 +101,9 @@
 				<section><h3>Busca las doce postales</h3><ol><li>Sigue la <b>chincheta amarilla</b>, o toca <b>Llévame</b> y vas directo.</li><li>Al llegar, saca la cámara: <span class="raton">tecla <kbd>F</kbd> o </span>botón <b>Foto</b>.</li><li>Mueve la vista hasta que el marco se ponga amarillo y ponga <b>¡Ahora!</b> Dale otra vez a la foto.</li></ol></section>
 				<section><h3>Que no se te vaya la guagua</h3><ol><li>Abre el mapa y dale a <b>Correr</b>.</li><li>Coge las bolas de gofio: corres el doble unos segundos.</li><li>Todo recto hasta el arco de <b>META</b>, antes de que se acabe el tiempo.</li><li>Ponle un alias a tu tiempo y sales en el <b>ranking</b>.</li></ol></section>
 				<section><h3>Un minuto de gaviota</h3><ol><li>Abre el mapa y dale a <b>Volar</b>.</li><li>Vuela bajo y busca gente. La diana del suelo dice dónde cae.</li><li>Cuando se ponga amarilla, <b>¡suelta!</b> Quien va corriendo vale más, y acertar seguido multiplica.</li><li>¿Solo quieres mirar? Dale a <b>Paseo</b>: sin reloj, y te posas donde quieras.</li></ol></section>
-				<section class="teclas raton"><h3>Teclas</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> andar · <kbd>Mayús</kbd> correr · <kbd>F</kbd> foto · <kbd>M</kbd> mapa · <kbd>P</kbd> postales · <kbd>V</kbd> cambiar la vista · <kbd>L</kbd> luz · <kbd>N</kbd> marea</p></section>
+				<section data-estreno="palas"><h3>Palas y toques</h3><ol><li>Dale a <b>Juegos</b>, o acércate a quien esté jugando en la orilla.</li><li>Un aro se va cerrando donde llega la bola. Dale <b>cuando se cierre</b>.</li><li>A las palas, además, por el lado por el que viene.</li></ol></section>
+				<section data-estreno="parapente"><h3>Parapente</h3><ol><li>Sales de Los Giles, encima de Casa Ayala.</li><li>Ve a los <b>aros amarillos</b>: por dentro, el aire sube. Es una térmica.</li><li>Una vez dentro, <b>gira y no pares</b>. En cada vuelta ganas altura. Pegado al risco también se sube.</li><li>Cuando ponga <b>Llegas</b>, cruza y aterriza en la <b>diana de La Cícer</b>, frenando justo antes de tocar.</li><li>Si te sobra altura, sigue: se puede recorrer la playa entera, hasta La Puntilla.</li><li>¿Solo quieres mirar? En <b>Parapente libre</b> no hay puntos y bajas donde quieras.</li></ol></section>
+				<section class="teclas raton"><h3>Teclas</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> andar · <kbd>Mayús</kbd> correr · <kbd>F</kbd> foto · <kbd>M</kbd> mapa · <kbd>J</kbd> juegos · <kbd>P</kbd> postales · <kbd>V</kbd> cambiar la vista · <kbd>L</kbd> luz · <kbd>N</kbd> marea</p></section>
 				<section class="teclas dedo"><h3>Con el dedo</h3><p>El pulgar izquierdo anda y, si lo llevas lejos, corre. El derecho mira. El mapa se abre tocando el pequeño.</p></section>
 			</div>
 			<div class="pie"><span class="van">Y hay secretos sueltos por el paseo. Esos no te los cuento.</span><button class="cierra principal" type="button">¡Vamos!</button></div>
@@ -113,6 +123,32 @@
 			<details><summary>Tus mejores rescates</summary><ol class="tiempospaco"></ol></details>
 			<div class="pie"><button class="apaco principal" type="button">Otra vez</button><button id="presumepaco" type="button">Compartir</button><button class="cierra" type="button">Seguir paseando</button></div>
 		</dialog>
+		<dialog id="salon" aria-label="Juegos">
+			<header><h2>¿A qué jugamos?</h2><button class="cierra" type="button">Cerrar</button></header>
+			<div class="fichas">
+				<button class="parapente" data-ficha="parapente" data-estreno="parapente" type="button"><img src="/lascanteras/juegos/parapente.webp" width="400" height="225" loading="lazy" alt="" /><b>Parapente</b><span>Sal de Los Giles, coge altura en el risco y aterriza en La Cícer.</span><em></em></button>
+				<button class="paralibre" data-estreno="parapente" type="button"><img src="/lascanteras/juegos/parapente-libre.webp" width="400" height="225" loading="lazy" alt="" /><b>Parapente libre</b><span>Sin puntos ni prisa: la playa entera desde arriba.</span><em class="nada">Baja donde quieras</em></button>
+				<button class="alconfital" data-ficha="confital" data-estreno="confital" type="button"><img src="/lascanteras/juegos/confital.webp" width="400" height="225" loading="lazy" alt="" /><b>El Confital</b><span>La pasarela, el risco y la ola. Un paseo, sin reloj.</span><em></em></button>
+				<button data-juega="palas" data-ficha="palas" data-estreno="palas" type="button"><img src="/lascanteras/juegos/palas.webp" width="400" height="225" loading="lazy" alt="" /><b>Echar unas palas</b><span>Tres bolas y alguien enfrente que no perdona.</span><em></em></button>
+				<button data-juega="toques" data-ficha="toques" data-estreno="toques" type="button"><img src="/lascanteras/juegos/toques.webp" width="400" height="225" loading="lazy" alt="" /><b>Dar toques</b><span>Que no se te caiga el balón. La gente mira.</span><em></em></button>
+				<button  data-ficha="guagua" type="button"><img src="/lascanteras/juegos/guagua.webp" width="400" height="225" loading="lazy" alt="" /><b>¡Que se va la guagua!</b><span>Todo recto hasta la meta, cogiendo gofio.</span><em></em></button>
+				<button class="volar" data-ficha="gaviota" type="button"><img src="/lascanteras/juegos/gaviota.webp" width="400" height="225" loading="lazy" alt="" /><b>Ser gaviota</b><span>Un minuto haciendo lo que hacen las gaviotas.</span><em></em></button>
+				<button class="apaco" data-ficha="paco" type="button"><img src="/lascanteras/juegos/paco.webp" width="400" height="225" loading="lazy" alt="" /><b>¡Que se vuela Paco!</b><span>Una sombrilla suelta y mucho viento.</span><em></em></button>
+				<button class="bucear solobuceo" hidden data-ficha="buceo" type="button"><img src="/lascanteras/juegos/buceo.webp" width="400" height="225" loading="lazy" alt="" /><b>Gafas y tubo</b><span>Dieciocho fichas por fotografiar bajo el agua.</span><em></em></button>
+				<button  data-ficha="postales" type="button"><img src="/lascanteras/juegos/postales.webp" width="400" height="225" loading="lazy" alt="" /><b>Las doce postales</b><span>Sin prisa: busca el sitio y saca la foto.</span><em></em></button>
+			</div>
+			<div class="tablas"><h3>Rankings</h3><button data-estreno="parapente" data-ranking="#rankingparapente" type="button">Parapente</button><button data-estreno="palas" data-ranking="#rankingpalas" type="button">Palas</button><button data-estreno="toques" data-ranking="#rankingtoques" type="button">Toques</button><button data-ranking="#ranking2" type="button">La guagua</button><button data-ranking="#rankingave" type="button">Gaviota</button></div>
+		</dialog>
+		<dialog id="pelotazo" aria-label="Fin de la partida">
+			<h2 tabindex="-1" autofocus></h2><p id="tupelota"></p>
+			<details><summary>Tus mejores marcas</summary><ol></ol></details>
+			<div class="pie"><button id="otrapelota" class="principal" type="button">Otra vez</button><button id="presumepelota" type="button">Compartir</button><button id="rankingpalas" type="button" hidden></button><button id="rankingtoques" type="button" hidden></button><button class="averjuegos" type="button">Otro juego</button><button class="cierra" type="button">Seguir paseando</button></div>
+		</dialog>
+		<dialog id="tierra" aria-label="Fin del vuelo en parapente">
+			<h2 tabindex="-1" autofocus></h2><p id="tuaterrizaje"></p><ul id="cuentavuelo"></ul>
+			<details><summary>Tus mejores vuelos</summary><ol></ol></details>
+			<div class="pie"><button class="parapente principal" type="button">Otra vez</button><button id="presumeparapente" type="button">Compartir</button><button id="rankingparapente" type="button" hidden></button><button class="averjuegos" type="button">Otro juego</button><button class="cierra" type="button">Seguir paseando</button></div>
+		</dialog>
 		<dialog id="nido" aria-label="Fin del vuelo">
 			<h2 tabindex="-1" autofocus></h2><p id="tuvuelo"></p>
 			<details><summary>Tus mejores vuelos</summary><ol></ol></details>
@@ -127,6 +163,21 @@
 			<header><h2>Las más temidas</h2><button class="cierra" type="button">Cerrar</button></header>
 			<div class="ranking"></div>
 			<div class="pie"><p class="van">La de la semana se reinicia el domingo a medianoche.</p><button class="volar principal" type="button">Volar</button></div>
+		</dialog>
+		<dialog id="clasipalas" class="clasifica" aria-label="Ranking de palas">
+			<header><h2>La mejor mano</h2><button class="cierra" type="button">Cerrar</button></header>
+			<div class="ranking"></div>
+			<div class="pie"><p class="van">La de la semana se reinicia el domingo a medianoche.</p><button class="principal" data-juega="palas" type="button">Echar unas palas</button></div>
+		</dialog>
+		<dialog id="clasitoques" class="clasifica" aria-label="Ranking de toques">
+			<header><h2>El mejor pie</h2><button class="cierra" type="button">Cerrar</button></header>
+			<div class="ranking"></div>
+			<div class="pie"><p class="van">La de la semana se reinicia el domingo a medianoche.</p><button class="principal" data-juega="toques" type="button">Dar toques</button></div>
+		</dialog>
+		<dialog id="clasiparapente" class="clasifica" aria-label="Ranking de parapente">
+			<header><h2>Los que mejor vuelan</h2><button class="cierra" type="button">Cerrar</button></header>
+			<div class="ranking"></div>
+			<div class="pie"><p class="van">La de la semana se reinicia el domingo a medianoche.</p><button class="parapente principal" type="button">Volar</button></div>
 		</dialog>
 		<dialog id="album" aria-label="Tus postales">
 			<header><h2>Tus postales</h2><button class="cierra" type="button">Cerrar</button></header>
